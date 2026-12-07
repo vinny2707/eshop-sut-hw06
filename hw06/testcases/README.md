@@ -1,10 +1,29 @@
 # HW06 — Test cases
 
-| File | Nội dung |
-| --- | --- |
-| `23120409_HW06_TestCases.xlsx` | File nộp: sheet FR01, FR09, FR17 và sheet Summary (_TODO_) |
-| `FR01_ai_generated.md`, `FR09_ai_generated.md`, `FR17_ai_generated.md` | Output AI nguyên văn (bước Generate) |
-| `FR01_audited.md`, `FR09_audited.md`, `FR17_audited.md` | Sau audit + test bổ sung (bước Audit, Extend) |
+```
+testcases/
+├── ai_generated/                Output skill api-test-generator (bước Generate), giữ nguyên sau khi duyệt
+│   ├── FR01/  01_analysis.md, 02_domain.md, 03_state.md, 04_security.md, 05_schema.md, 06_summary.md,
+│   │          07_export.md, 07_items.json, 08_run.md (giai đoạn 7–8, gọi riêng sau khi audit)
+│   ├── FR09/  (cùng cấu trúc)
+│   └── FR17/  (cùng cấu trúc)
+├── audited/                     Bước Audit + Extend do sinh viên làm
+│   ├── FR01_audited.md          Copy từ ai_generated/FR01/06_summary.md, gán nhãn, sửa, thêm TC-FR01-EXT-NN
+│   ├── FR09_audited.md
+│   └── FR17_audited.md
+└── 23120409_HW06_TestCases.xlsx File nộp: sheet FR01, FR09, FR17 và sheet Summary, tổng hợp từ audited/ (_TODO_)
+```
+
+| Giai đoạn skill | File | Nội dung | ID |
+| --- | --- | --- | --- |
+| 1 Phân tích | `01_analysis.md` | Tham số, ràng buộc, mã phản hồi, FR/SEC, GAP spec↔README | `GAP-NN` |
+| 2 Domain | `02_domain.md` | EP + BVA từng tham số | `D-NN` |
+| 3 State / nghiệp vụ | `03_state.md` | Test phụ thuộc trạng thái dữ liệu | `ST-NN` |
+| 4 Security | `04_security.md` | SEC-01→07 áp dụng được | `SE-NN` |
+| 5 Schema | `05_schema.md` | Cấu trúc response thành công / lỗi | `SC-NN` |
+| 6 Tổng hợp | `06_summary.md` | Loại trùng, ID chính thức, kiểm quota (theo FR, phân bổ theo endpoint) | `TC-FR0x-NNN` (+ cột ID tạm) |
+| 7 Export (sau audit) | `07_export.md`, `07_items.json` | Test VALID + EXT trong `audited/FR0x_audited.md` → folder FR trong Postman collection; ánh xạ test → request, test bỏ qua | `TC-FR0x-NNN`, `PRE TC-FR0x-NNN` |
+| 8 Run | `08_run.md` | Reset dữ liệu (xác nhận), chạy folder FR bằng Newman, tóm tắt `results.json` bằng `summarize_run.js`; Pass/Fail, status thực tế, phân loại sơ bộ test fail | — |
 
 ## Cột của bảng test case
 
@@ -22,3 +41,5 @@
 | Lý do audit | |
 | Kết quả chạy | Pass / Fail |
 | Bug ID | |
+
+`07_items.json` là mảng request Postman v2.1 do giai đoạn 7 sinh ra, được gộp vào folder FR của collection bằng `.claude/skills/api-test-generator/scripts/merge_folder.js`. Kết quả chạy giai đoạn 8 nằm trong `hw06/newman/reports/<thời điểm>_fr0x/` (`report.html`, `results.json`, `cli.txt`, `environment.json`).

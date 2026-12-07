@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Run the HW06 Postman collection with Newman and save CLI + HTML (htmlextra) reports.
+  Run the HW06 Postman collection with Newman and save CLI, HTML (htmlextra) and JSON reports.
 
 .EXAMPLE
   ./hw06/newman/run_newman.ps1                       # whole collection
@@ -8,7 +8,7 @@
   ./hw06/newman/run_newman.ps1 -Folder "FR-09 Apply Coupon" -Data hw06/postman/data/fr09.csv
 
   "00 Setup" always runs first when -Folder is given, so tokens are fresh.
-  Output: hw06/newman/reports/<yyyyMMdd-HHmmss>_<label>/ (report.html, cli.txt, environment.json)
+  Output: hw06/newman/reports/<yyyyMMdd-HHmmss>_<label>/ (report.html, results.json, cli.txt, environment.json)
 #>
 param(
     [string[]]$Folder = @(),
@@ -28,8 +28,9 @@ New-Item -ItemType Directory -Force $outDir | Out-Null
 $newmanArgs = @(
     "run", $collection,
     "-e", $environment,
-    "-r", "cli,htmlextra",
+    "-r", "cli,htmlextra,json",
     "--reporter-htmlextra-export", (Join-Path $outDir "report.html"),
+    "--reporter-json-export", (Join-Path $outDir "results.json"),
     "--reporter-htmlextra-title", "HW06 API Testing - 23120409 - $Label",
     "--reporter-htmlextra-logs",
     "--export-environment", (Join-Path $outDir "environment.json")
