@@ -38,13 +38,14 @@ I use AI tools for the following tasks (tôi có dùng công cụ AI cho các vi
 | (1) Prompt + Công cụ | (2) Output AI | (3) Verdict | (4) Lý do | (5) Bản SV sửa |
 | --- | --- | --- | --- | --- |
 | **ART-001** — AI-004, Claude Code (Claude Opus 5.5), 2026-12-07 21:46: “Dựng bộ khung tài liệu cho bài tập này dựa trên các bài tập trước”. Sửa tiếp ở AI-005 (điền giờ prompt log). | Khung tài liệu `hw06/README.md`, `report/*.md`, `report/ai/*.md`, `testcases/README.md`, `agent-skill/README.md` | **VALID** | Khung phủ đủ các thành phần nộp bài ở mục 14 của đề (báo cáo chính, CI/CD report, Excel test case, Newman report, danh sách tính năng Postman, sơ đồ + pseudocode test generator, bug report, AI Critique, AI Audit, git log, README có bảng tự đánh giá và test summary); bảng tự đánh giá đúng mục 15 (30/30/30/10); mỗi API có đủ 5 bước generate, audit, extend, execute, bug theo mục 6; quy ước phụ lục AI giống HW05. Giờ trong prompt log khớp timestamp transcript (AI-005). | Không sửa khung. Sinh viên tự điền nội dung: mục 2.3 GAP-01 → GAP-04 (quy ước README là test oracle, kết luận bug/không bug), hostname `VINNY2707` và workspace Postman `HW06-23120409` ở mục 3.1 |
+| **ART-002** — AI-008, Claude Code (Claude Opus 5.5), 2026-12-07 22:25: “Đã commit tiếp theo setup môi trường cho postman, newman” | Environment `23120409_HW06_local.postman_environment.json`; collection `23120409_HW06_API_Testing.postman_collection.json` (pre-request `X-Student-Id`, test chung, folder `00 Setup`, 3 folder FR trống); `newman/run_newman.ps1`; `.gitignore`; báo cáo mục 3.2. Smoke run 2 request, 6 assertion pass | **VALID** | Pre-request script cấp collection gắn header `X-Student-Id: 23120409` cho mọi request, đúng mục 6.4 của đề; test chung xác nhận header sau mỗi request; Setup dùng đúng tài khoản seed trong `backend/database.js`; Newman chạy trên `localhost`, hostname VINNY2707 khớp mục 11 của đề. Kiểm chứng bằng smoke run (2 request, 6/6 assertion pass) và ảnh Postman Console do sinh viên tự chụp. | Không sửa nội dung AI sinh. Sinh viên bổ sung: dòng Host và thời điểm chạy ở đầu `cli.txt` trong `run_newman.ps1`; ảnh `evidence/x-student-id/postman_console_check.png` và các mục evidence trong báo cáo chính |
 
 ## 4. Tổng kết độ chính xác AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 | --- | --- | --- |
-| Tổng artifact AI sinh đã audit | 1 (ART-001) | 100 % |
-| VALID | 1 (ART-001) | 100 % |
+| Tổng artifact AI sinh đã audit | 2 (ART-001 → ART-002) | 100 % |
+| VALID | 2 (ART-001, 002) | 100 % |
 | INVALID | 0 | 0 % |
 | INCOMPLETE | 0 | 0 % |
 

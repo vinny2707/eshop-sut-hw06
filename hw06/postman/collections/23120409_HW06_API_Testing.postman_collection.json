@@ -1,0 +1,128 @@
+{
+  "info": {
+    "_postman_id": "9e3b2c71-2306-4a6d-8f10-23120409c006",
+    "name": "23120409_HW06_API_Testing",
+    "description": "HW06 — API Testing on EShop (MSSV 23120409). APIs: FR-01 POST /api/register, FR-09 POST /api/apply-coupon, FR-17 /api/admin/coupons + GET /api/coupons.\n\nCollection-level pre-request script adds header `X-Student-Id: {{studentId}}` to every request and logs it to the console. Folder `00 Setup` logs in the seed admin and user accounts and stores their tokens.\n\nNote: the backend drops and re-seeds the database on every start, and three wrong logins in a row lock the account for 3 minutes, so Setup must use the correct seed credentials.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// HW06: every request must carry X-Student-Id",
+          "const studentId = pm.environment.get('studentId') || pm.collectionVariables.get('studentId');",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: studentId });",
+          "console.log(`[X-Student-Id] ${pm.request.method} ${pm.variables.replaceIn(pm.request.url.toString())} -> X-Student-Id: ${pm.request.headers.get('X-Student-Id')}`);"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('[Common] Request carries X-Student-Id header', function () {",
+          "    const studentId = pm.environment.get('studentId') || pm.collectionVariables.get('studentId');",
+          "    pm.expect(pm.request.headers.get('X-Student-Id')).to.eql(studentId);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    { "key": "studentId", "value": "23120409" }
+  ],
+  "item": [
+    {
+      "name": "00 Setup",
+      "description": "Log in the seed accounts (database.js) and store tokens for later folders.",
+      "item": [
+        {
+          "name": "SETUP-01 Login admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns token and admin role', () => {",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "    pm.expect(body.user.role).to.eql('admin');",
+                  "});",
+                  "pm.environment.set('adminToken', body.token);",
+                  "pm.environment.set('adminId', body.user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            }
+          }
+        },
+        {
+          "name": "SETUP-02 Login user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Returns token and user role', () => {",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "    pm.expect(body.user.role).to.eql('user');",
+                  "});",
+                  "pm.environment.set('userToken', body.token);",
+                  "pm.environment.set('userId', body.user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "FR-01 Register",
+      "description": "POST /api/register — test cases are added after the Generate / Audit / Extend steps.",
+      "item": []
+    },
+    {
+      "name": "FR-09 Apply Coupon",
+      "description": "POST /api/apply-coupon — test cases are added after the Generate / Audit / Extend steps.",
+      "item": []
+    },
+    {
+      "name": "FR-17 Coupon Management",
+      "description": "POST /api/admin/coupons, DELETE /api/admin/coupons/:id, GET /api/coupons — test cases are added after the Generate / Audit / Extend steps.",
+      "item": []
+    }
+  ]
+}

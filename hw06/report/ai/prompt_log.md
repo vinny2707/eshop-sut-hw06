@@ -155,3 +155,52 @@ Sửa `report/ai/AI_Audit_Report.md`: ghi verdict VALID cho ART-001 theo quyết
 ### Output (tóm tắt)
 
 ART-001 = VALID (khung phủ đủ mục 6, 14, 15 của đề; không sửa khung; sinh viên tự điền GAP-01 → GAP-04, hostname, workspace). Tổng kết: 1 artifact, 1 VALID (100 %), 0 INVALID, 0 INCOMPLETE.
+
+## AI-008
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-07 22:25 (UTC+07:00)
+
+**Loại:** Tạo file — ART-002.
+
+### Prompt
+
+````text
+Đã commit tiếp theo setup môi trường cho postman, newman
+````
+
+### Hành động công cụ
+
+Đọc `backend/database.js` (tài khoản seed, coupon seed, DB bị DROP và seed lại mỗi lần khởi động) và `backend/server.js` (route, `authenticateToken`, login lockout). Chạy `npm ci` trong `backend/`, khởi động `node server.js`, chạy smoke Newman 2 lần.
+
+### Output (tóm tắt)
+
+- `hw06/postman/environments/23120409_HW06_local.postman_environment.json`: `baseUrl`, `studentId`, tài khoản seed admin/user, biến `adminToken`, `userToken`, `adminId`, `userId`.
+- `hw06/postman/collections/23120409_HW06_API_Testing.postman_collection.json`: pre-request script cấp collection gắn và log header `X-Student-Id`; test chung kiểm tra header; folder `00 Setup` (SETUP-01 login admin, SETUP-02 login user, lưu token); 3 folder trống FR-01, FR-09, FR-17.
+- `hw06/newman/run_newman.ps1`: chạy Newman với `cli,htmlextra`, tham số `-Folder`, `-Label`, `-Data`; luôn chạy `00 Setup` trước folder được chọn; lưu `report.html`, `cli.txt`, `environment.json` vào `hw06/newman/reports/<thời điểm>_<label>/`.
+- `.gitignore`: thêm `node_modules/` và thư mục report nháp `*_scratch*`.
+- Báo cáo chính mục 3.2: vị trí và nội dung script `X-Student-Id`.
+- Smoke run trên host VINNY2707: 2 request, 6 assertion, 0 fail. Lưu ý: một lần login sai khóa tài khoản 3 phút (`login_attempts + 2`), nên Setup phải dùng đúng mật khẩu seed.
+
+## AI-009
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-07 22:45 (UTC+07:00)
+
+**Loại:** Sửa file — ghi verdict ART-002 do sinh viên quyết định.
+
+### Prompt
+
+````text
+mình đã điền các phần evidence rồi. mục này mình đánh giá valid
+````
+
+### Hành động công cụ
+
+Kiểm tra `evidence/x-student-id/postman_console_check.png` và dòng bằng chứng trong báo cáo chính mục 3.2. Sửa `report/ai/AI_Audit_Report.md`: ghi verdict VALID cho ART-002, lý do, phần sinh viên bổ sung và bảng tổng kết.
+
+### Output (tóm tắt)
+
+ART-002 = VALID. Tổng kết: 2 artifact, 2 VALID (100 %), 0 INVALID, 0 INCOMPLETE.
