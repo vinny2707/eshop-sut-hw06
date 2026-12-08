@@ -3192,6 +3192,380 @@
               ]
             }
           }
+        },
+        {
+          "name": "PRE TC-FR01-EXT-01 Đăng ký mật khẩu 80 ký tự",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('ext01_pre_ok', 'no');",
+                  "pm.collectionVariables.set('ext01Email', 'ext01.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-EXT-01 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('ext01_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{ext01Email}}\",\n  \"password\": \"Aa1!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n  \"confirm_password\": \"Aa1!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-EXT-01 Mật khẩu dài hơn 72 byte, đổi phần đuôi thì không đăng nhập được",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('ext01_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-EXT-01 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-EXT-01 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-EXT-01 không phải 200 (nếu 200: chỉ so 72 byte đầu)', () => pm.expect(pm.response.code).to.not.eql(200));",
+                  "  pm.test('TC-FR01-EXT-01 không có token', () => { let b = {}; try { b = pm.response.json(); } catch (e) {} pm.expect(b.token).to.be.undefined; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{ext01Email}}\",\n  \"password\": \"Aa1!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyyyyy\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-EXT-02 email sai kiểu (mảng)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-EXT-02 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-EXT-02 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.test('TC-FR01-EXT-02 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-EXT-02 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": [\n    \"ext02.{{$timestamp}}@domain.com\"\n  ],\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-EXT-03 password và confirm_password là null",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-EXT-03 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-EXT-03 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.test('TC-FR01-EXT-03 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-EXT-03 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"ext03.{{$timestamp}}@domain.com\",\n  \"password\": null,\n  \"confirm_password\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-EXT-04 Body rỗng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-EXT-04 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-EXT-04 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.test('TC-FR01-EXT-04 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-EXT-04 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-EXT-05 Content-Type text/plain với body JSON hợp lệ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-EXT-05 status thuộc [400, 415]', () => pm.expect(pm.response.code).to.be.oneOf([400, 415]));",
+                  "pm.test('TC-FR01-EXT-05 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"ext05.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-EXT-06 Đăng ký tên tiếng Việt có dấu",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('ext06_pre_ok', 'no');",
+                  "pm.collectionVariables.set('ext06Email', 'ext06.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-EXT-06 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('ext06_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Văn Ánh\",\n  \"email\": \"{{ext06Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-EXT-06 Tên tiếng Việt có dấu lưu nguyên văn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('ext06_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-EXT-06 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-EXT-06 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-EXT-06 status 200', () => pm.response.to.have.status(200));",
+                  "  const list = pm.response.json();",
+                  "  pm.test('TC-FR01-EXT-06 response là mảng (giả định GĐ-6.1)', () => pm.expect(list).to.be.an('array'));",
+                  "  const u = Array.isArray(list) ? list.find((x) => x && x.email === pm.collectionVariables.get('ext06Email')) : undefined;",
+                  "  pm.test('TC-FR01-EXT-06 có tài khoản vừa đăng ký', () => pm.expect(u, 'không thấy email ' + pm.collectionVariables.get('ext06Email')).to.be.an('object'));",
+                  "  pm.test('TC-FR01-EXT-06 name đúng từng ký tự', () => pm.expect(u && u.name).to.eql('Nguyễn Văn Ánh'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          }
         }
       ]
     },

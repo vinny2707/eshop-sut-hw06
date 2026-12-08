@@ -2,19 +2,20 @@
 
 | Mục | Giá trị |
 | --- | --- |
-| Đầu vào | `hw06/testcases/audited/FR01_audited.md` (50 test AI: 27 VALID, 23 INCOMPLETE, 0 INVALID; mục 5 EXT chưa có test) |
+| Đầu vào | `hw06/testcases/audited/FR01_audited.md` (50 test AI: 27 VALID, 23 INCOMPLETE, 0 INVALID; mục 5: 6 test EXT `TC-FR01-EXT-01` → `06`) |
 | Collection | `hw06/postman/collections/23120409_HW06_API_Testing.postman_collection.json`, folder `FR-01 Register` |
-| Items | `hw06/testcases/ai_generated/FR01/07_items.json` (65 request) |
-| merge_folder.js | `Requests : before 0 -> after 65 (PRE: 10, TC: 55)`; `JSON valid : yes (re-parsed after write)` |
+| Items | `hw06/testcases/ai_generated/FR01/07_items.json` (73 request) |
+| merge_folder.js | Lần export 2: `Requests : before 65 -> after 73 (PRE: 12, TC: 61)`; `JSON valid : yes (re-parsed after write)` (lần 1: `before 0 -> after 65 (PRE: 10, TC: 55)`) |
 | Data file | Không dùng (TC-FR01-019 → 025 là 7 request riêng theo bản audit) |
 | JSON hợp lệ | Có (đã parse lại sau khi ghi). Đã so với bản commit: `info`, script cấp collection (`X-Student-Id`), biến collection, `00 Setup`, `FR-09 Apply Coupon`, `FR-17 Coupon Management` giữ nguyên; chỉ folder `FR-01 Register` thay đổi |
-| Trạng thái | Đã duyệt (2026-12-08 09:18) |
+| Trạng thái | Đã duyệt (lần export 2: 2026-12-08 09:28; lần export 1: 2026-12-08 09:18) |
 
 Cách dựng request:
 - **Không đọc `backend/`**; request và assertion lấy từ cột Request / Kết quả mong đợi của file audited (bản đã sửa với test INCOMPLETE).
 - **Email biến:** test nhiều bước sinh email một lần trong pre-request (`pm.collectionVariables.set('st04Email', 'st04.' + Date.now() + '@domain.com')`) và mọi bước sau dùng `{{st04Email}}`; test một bước dùng `{{$timestamp}}` như bản audit. TC-FR01-031 tạo `{{st04EmailUpper}}` bằng `.toUpperCase()` trong pre-request.
 - **Request `PRE TC-FR01-NNN`** đặt ngay trước test, kiểm status kỳ vọng của bước chuẩn bị và đặt cờ `tcNNN_pre_ok = 'yes'` khi đạt (cờ được reset `'no'` ở pre-request mỗi lần chạy).
 - **Tiền điều kiện không đạt:** nếu cờ không phải `'yes'`, request test chỉ ghi **một** assertion fail tên `TC-FR01-NNN tiền điều kiện không đạt — không kết luận` thay cho các assertion thật. Lý do: `summarize_run.js` tính assertion bị `skip` là pass, nên dùng fail có tên rõ để giai đoạn 8 nhận ra và phân loại "tiền điều kiện không đạt", không coi là bug SUT. TC-FR01-044 áp dụng cùng cách khi chính request trả khác 400.
+- **EXT:** export mọi test `TC-FR01-EXT-NN` theo SKILL.md (cột Nhãn audit của EXT để trống — không dùng làm điều kiện). Cờ tiền điều kiện của EXT: `ext01_pre_ok`, `ext06_pre_ok`. TC-FR01-EXT-01 dựng mật khẩu bằng code (`'Aa1!' + 'x'×76` và `'Aa1!' + 'x'×68 + 'y'×8`, đã kiểm 80 ký tự, 72 ký tự đầu trùng nhau) và khớp chuỗi trong file audited. TC-FR01-EXT-05 gửi header `Content-Type: text/plain`, không kiểm `Content-Type` response (bản audit không yêu cầu JSON).
 - **Kiểm tra sau** (TC-FR01-041, 042, 043, 045): request riêng tên `TC-FR01-NNN [kiểm tra sau] ...` (cùng ID nên `summarize_run.js` hiện thành nhiều dòng cùng ID test). Bước đăng ký đặt cờ `tcNNN_main_ok` / `tc043_registered`; bước kiểm tra sau fail "tiền điều kiện không đạt" (041, 045) hoặc bị bỏ qua bằng `pm.execution.skipRequest()` (042, 043 — theo bản audit "kiểm tra sau (nếu 200)").
 - **Token:** `{{adminToken}}` lấy từ `SETUP-01 Login admin` (folder `00 Setup`, `run_newman.ps1 -Folder` tự thêm). Không có request nào đăng nhập sai trên `admin@eshop.com` / `test@eshop.com`. TC-FR01-043 lưu token tài khoản mới vào `{{se08Token}}`.
 - **Header `X-Student-Id`** không khai báo trong request; script cấp collection tự gắn.
@@ -74,26 +75,32 @@ Cách dựng request:
 | TC-FR01-048 | `TC-FR01-048 Đăng ký lại email vừa đăng ký` | `PRE TC-FR01-048 Đăng ký email sc04` | status thuộc [400, 409]; Content-Type JSON; response là JSON | không dùng |
 | TC-FR01-049 | `TC-FR01-049 Login tài khoản mới, schema LOGIN_200` | `PRE TC-FR01-049 Đăng ký email sc05` | status 200; Content-Type JSON; schema LOGIN_200 | không dùng |
 | TC-FR01-050 | `TC-FR01-050 Danh sách admin, schema ADMIN_USERS_200` | `PRE TC-FR01-050 Đăng ký email sc06` | status 200; Content-Type JSON; schema ADMIN_USERS_200 (giả định) | không dùng |
+| TC-FR01-EXT-01 | `TC-FR01-EXT-01 Mật khẩu dài hơn 72 byte, đổi phần đuôi thì không đăng nhập được` | `PRE TC-FR01-EXT-01 Đăng ký mật khẩu 80 ký tự` | không phải 200 (nếu 200: chỉ so 72 byte đầu); không có token | không dùng |
+| TC-FR01-EXT-02 | `TC-FR01-EXT-02 email sai kiểu (mảng)` | — | status 400; không 5xx; Content-Type JSON; response là JSON | không dùng |
+| TC-FR01-EXT-03 | `TC-FR01-EXT-03 password và confirm_password là null` | — | status 400; không 5xx; Content-Type JSON; response là JSON | không dùng |
+| TC-FR01-EXT-04 | `TC-FR01-EXT-04 Body rỗng` | — | status 400; không 5xx; Content-Type JSON; response là JSON | không dùng |
+| TC-FR01-EXT-05 | `TC-FR01-EXT-05 Content-Type text/plain với body JSON hợp lệ` | — | status thuộc [400, 415]; không 5xx | không dùng |
+| TC-FR01-EXT-06 | `TC-FR01-EXT-06 Tên tiếng Việt có dấu lưu nguyên văn` | `PRE TC-FR01-EXT-06 Đăng ký tên tiếng Việt có dấu` | status 200; response là mảng (giả định GĐ-6.1); có tài khoản vừa đăng ký; name đúng từng ký tự | không dùng |
 
 ## 2. Test bị bỏ qua
 
 | ID test | Nhãn audit | Lý do bỏ qua |
 | --- | --- | --- |
-| — | — | Không có: 50/50 test có nhãn VALID hoặc INCOMPLETE; không có test INVALID hay chưa có nhãn. Mục 5 (EXT) của file audited chưa có test nào nên chưa export test `TC-FR01-EXT-NN` |
+| — | — | Không có: 50/50 test AI có nhãn VALID hoặc INCOMPLETE, không có INVALID hay chưa có nhãn; 6/6 test EXT được export |
 
-Test lỗi chỉ kiểm status + JSON vì **spec không quy định body lỗi** (GAP-05): TC-FR01-002 → 012, 015 → 018, 026 → 028, 030, 039, 047, 048 (status + `Content-Type` JSON + parse JSON), 044 (thêm không chứa mật khẩu), 040 (200/400, parse JSON). TC-FR01-029 (JSON sai cú pháp) chỉ kiểm 400 và không 5xx, không ép body JSON (theo bản audit).
+Test lỗi chỉ kiểm status + JSON vì **spec không quy định body lỗi** (GAP-05): TC-FR01-002 → 012, 015 → 018, 026 → 028, 030, 039, 047, 048 (status + `Content-Type` JSON + parse JSON), 044 (thêm không chứa mật khẩu), 040 (200/400, parse JSON). TC-FR01-EXT-02 → EXT-04 cũng chỉ kiểm status 400 + không 5xx + JSON; EXT-05 chỉ kiểm 400/415 + không 5xx. TC-FR01-029 (JSON sai cú pháp) chỉ kiểm 400 và không 5xx, không ép body JSON (theo bản audit).
 
-Assertion phụ thuộc giả định **GĐ-6.1** (response `GET /api/admin/users` là mảng user có `id`, `email`, `name`): TC-FR01-035, 041, 045, 050. Nếu giả định sai, các test này fail ở assertion "response là mảng (giả định GĐ-6.1)" / schema — cần xét lại giả định trước khi ghi bug.
+Assertion phụ thuộc giả định **GĐ-6.1** (response `GET /api/admin/users` là mảng user có `id`, `email`, `name`): TC-FR01-035, 041, 045, 050, EXT-06. Nếu giả định sai, các test này fail ở assertion "response là mảng (giả định GĐ-6.1)" / schema — cần xét lại giả định trước khi ghi bug.
 
 ## 3. Thống kê
 
 | Tổng trong audited | Export | Bỏ qua | Request PRE | Request dùng data file |
 | --- | --- | --- | --- | --- |
-| 50 (+ 0 EXT) | 50 test → 55 request test (5 request "kiểm tra sau") | 0 | 10 | 0 |
+| 50 + 6 EXT | 56 test → 61 request test (5 request "kiểm tra sau") | 0 | 12 | 0 |
 
 ## Ghi chú cho giai đoạn trước
 
-- Khi người dùng thêm test `TC-FR01-EXT-NN` vào mục 5 của file audited, cần chạy lại `/api-test-generator export FR-01` để đưa EXT vào folder (merge_folder.js thay toàn bộ folder `FR-01 Register`).
+- Lần export 2 do người dùng gọi lại `/api-test-generator export FR-01` sau khi thêm 6 test EXT vào mục 5 của file audited; file này được cập nhật lại cho lần export mới (lượt duyệt của lần 1 giữ nguyên bên dưới). Bảng 50 test AI và nhãn không đổi so với lần 1 (27 VALID, 23 INCOMPLETE).
 
 ## Phản hồi người duyệt
 
@@ -102,3 +109,17 @@ Assertion phụ thuộc giả định **GĐ-6.1** (response `GET /api/admin/user
 > Duyệt
 
 Thay đổi đã áp dụng: không có. Giai đoạn 7 đã duyệt; file và collection không sửa thêm. Chờ người dùng gọi `/api-test-generator run FR-01`.
+
+### Lần export 2 — 2026-12-08 09:26
+
+> /api-test-generator export FR-01
+
+Thay đổi đã áp dụng:
+- Thêm 6 test EXT (`TC-FR01-EXT-01` → `06`) vào `07_items.json`: 8 request (2 PRE, 6 test); gộp lại folder `FR-01 Register` bằng `merge_folder.js` (65 → 73 request). Các request TC-FR01-001 → 050 không đổi.
+- Cập nhật bảng đầu file, mục 1 (thêm 6 dòng EXT), mục 2, mục 3, ghi chú. Trạng thái về "Chờ duyệt".
+
+### Lượt 2 — 2026-12-08 09:28
+
+> Duyệt
+
+Thay đổi đã áp dụng: không có. Lần export 2 đã duyệt; file và collection không sửa thêm. Chờ người dùng gọi `/api-test-generator run FR-01`.

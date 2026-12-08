@@ -917,3 +917,50 @@ Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generat
 
 - File: `hw06/testcases/ai_generated/FR01/07_export.md` đã duyệt (2026-12-08 09:18); folder `FR-01 Register` giữ 65 request.
 - Chờ người dùng gọi `/api-test-generator run FR-01`.
+
+## AI-031
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 09:26 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 7 (Export), FR-01
+
+### Prompt
+
+````text
+/api-test-generator export FR-01
+````
+
+### Hành động công cụ
+
+Đọc lại `hw06/testcases/audited/FR01_audited.md` (nhãn 50 test AI không đổi; mục 5 có 6 test EXT); thêm EXT vào script sinh, tạo lại `ai_generated/FR01/07_items.json`, gộp vào collection **chỉ bằng** `merge_folder.js`; so collection với bản commit để xác nhận chỉ folder FR-01 thay đổi; cập nhật `ai_generated/FR01/07_export.md` cho lần export 2. Không đọc `backend/`, không gọi API, không chạy Newman.
+
+### Output (tóm tắt)
+
+- Files: `hw06/testcases/ai_generated/FR01/07_items.json`, `hw06/testcases/ai_generated/FR01/07_export.md` (chờ duyệt lần export 2); collection `hw06/postman/collections/23120409_HW06_API_Testing.postman_collection.json` (folder `FR-01 Register`: 65 → 73 request, 12 PRE, 61 request test).
+- Export 50 test AI + 6 test EXT (`TC-FR01-EXT-01` → `06`); bỏ qua 0. Không dùng data file.
+- EXT-01 (mật khẩu > 72 byte) và EXT-06 (tên tiếng Việt, giả định GĐ-6.1) có request PRE; EXT-05 gửi `Content-Type: text/plain`, kỳ vọng 400/415.
+
+## AI-032
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 09:28 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 7 (Export), FR-01
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt lần export 2 vào mục "Phản hồi người duyệt" của `ai_generated/FR01/07_export.md` và đổi trạng thái thành đã duyệt. Không sửa collection, không chạy Newman.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/07_export.md` đã duyệt (lần export 2, 2026-12-08 09:28); folder `FR-01 Register` giữ 73 request (50 test AI + 6 EXT).
+- Chờ người dùng gọi `/api-test-generator run FR-01`.
