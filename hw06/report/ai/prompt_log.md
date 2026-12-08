@@ -476,3 +476,373 @@ mình đã điền các audit cập nhật lại bảng thống kê
 ### Output (tóm tắt)
 
 Tổng kết: 5 artifact (ART-001 → ART-005); VALID 2 (ART-001, 002) — 40 %; INVALID 0; INCOMPLETE 3 (ART-003, 004, 005) — 60 %. Bảng thống kê test case để trống cho đến khi sinh test.
+
+## AI-014
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-07 23:51 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 1 (Phân tích), FR-01
+
+### Prompt
+
+````text
+/api-test-generator POST /api/register FR-01
+````
+
+### Hành động công cụ
+
+Đọc `api_specification.md` mục 1.1, 1.2 và `README.md` (tài khoản mặc định, FR-01, FR-02, FR-04, FR-19, SEC-01→07). Không đọc `backend/`, không gọi API. Ghi `ai_generated/FR01/01_analysis.md`.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/01_analysis.md`.
+- Tham số: header `Content-Type`; body `name` (bắt buộc), `email` (định dạng, duy nhất), `password` (≥ 8 ký tự, hoa, thường, số, ký tự đặc biệt thuộc `@ $ ! % * ? &`), trường xác nhận mật khẩu (theo README, tên field chưa xác định).
+- Mã phản hồi: thành công 200 + `{message, id}` theo spec; lỗi theo quy ước HTTP (400; email trùng 409 hoặc 400), không được 5xx; spec không quy định body lỗi.
+- FR/SEC: áp dụng FR-01, SEC-01, SEC-05; một phần SEC-04; gián tiếp FR-02, FR-04, FR-19, SEC-03, SEC-06; không áp dụng SEC-02, SEC-07.
+- 5 GAP: GAP-01 spec thiếu trường xác nhận mật khẩu (tên giả định `confirmPassword`, cần duyệt); GAP-02 spec không mô tả mã/body lỗi; GAP-03 spec không nêu ràng buộc; GAP-04 field `role` khi đăng ký; GAP-05 mã thành công 200 theo spec.
+
+
+## AI-015
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-07 23:56 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 1 (Phân tích), FR-01
+
+### Prompt
+
+````text
+Sửa:
+1. Giữ GAP-01; đánh số lại GAP-02→05 thành GAP-05→08 vì report §2.3 đã dùng GAP-02/03/04 cho FR-09/FR-17.
+2. Tên field xác nhận mật khẩu dùng `confirm_password` (khớp report GAP-01), không dùng `confirmPassword`.
+3. Ghi rõ "diễn giải" cho: tập ký tự đặc biệt coi là danh sách đóng (`#` không hợp lệ); `name` chỉ khoảng trắng coi là thiếu.
+4. Thêm điểm mở: email trùng khác hoa thường — README không quy định.
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR01/01_analysis.md` theo 4 điểm phản hồi; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/01_analysis.md` (vẫn chờ duyệt).
+- GAP-01 giữ nguyên; GAP-02 → 05 đánh số lại thành GAP-05 → 08 (tránh trùng GAP-02/03/04 của báo cáo chính mục 2.3).
+- Tên field xác nhận mật khẩu: `confirm_password`.
+- Thêm diễn giải DG-01 (tập ký tự đặc biệt là danh sách đóng, `#` không hợp lệ), DG-02 (`name` chỉ khoảng trắng coi là thiếu).
+- Thêm mục 5 "Diễn giải và điểm mở" với OPEN-01: email trùng khác hoa thường, README không quy định.
+
+## AI-016
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-07 23:58 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 2 (Domain), FR-01
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR01/01_analysis.md` (Trạng thái: Đã duyệt; mục "Phản hồi người duyệt" Lượt 2). Dựa trên `01_analysis.md` đã duyệt, ghi `ai_generated/FR01/02_domain.md`. Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/02_domain.md`.
+- Bảng phân vùng 28 lớp cho `name` (5), `email` (6), `password` (11), `confirm_password` (4), body JSON (2).
+- 24 test D-01 → D-24: 5 kỳ vọng 200 (D-01 cơ sở, D-13/D-14 biên 8/9 ký tự, D-20 data-driven 7 ký tự đặc biệt), 19 kỳ vọng 400 (thiếu field, rỗng, chỉ khoảng trắng DG-02, sai kiểu, email sai định dạng 4 dạng, mật khẩu 7 ký tự, thiếu từng loại ký tự, `#` ngoài tập DG-01, `confirm_password` thiếu / khác / chỉ khác hoa thường, JSON sai cú pháp).
+- Quota Domain 14 → thực tế 24 (ghi lý do). Không có GAP mới.
+
+
+## AI-017
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 00:03 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 2 (Domain), FR-01
+
+### Prompt
+
+````text
+Sửa:
+1. D-07→D-10: thêm {{$timestamp}} vào giá trị email sai (giữ đúng lớp lỗi), ví dụ `d07.{{$timestamp}}domain.com`, `@d08{{$timestamp}}.com`, `d09.{{$timestamp}}@`, `d10 {{$timestamp}}@domain.com` — tránh pass giả do trùng email khi chạy lại.
+2. Tách D-20 thành 7 test riêng (mỗi ký tự @ $ ! % * ? & một test), đánh số lại các test sau cho liền mạch; cập nhật bảng phân vùng và kiểm quota.
+3. Thống nhất cột Tiền điều kiện: các test có email trong body ghi "Email chưa tồn tại".
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR01/02_domain.md` theo 3 điểm phản hồi bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/02_domain.md` (vẫn chờ duyệt).
+- D-07 → D-10: email sai định dạng có `{{$timestamp}}`, giữ nguyên lớp lỗi.
+- D-20 tách thành D-20 → D-26 (mỗi ký tự `@ $ ! % * ? &` một test, kỳ vọng 200); bảng phân vùng P11.1 → P11.7.
+- Đánh số lại D-21 → D-24 thành D-27 → D-30.
+- Tiền điều kiện thống nhất "Email chưa tồn tại" cho mọi test có email trong body (D-06, D-30 giữ "—").
+- Tổng 30 test Domain (quota 14), 11 kỳ vọng 200, 19 kỳ vọng 400.
+
+## AI-018
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 00:06 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 3 (State / nghiệp vụ), FR-01
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generated/FR01/02_domain.md` và đổi trạng thái thành đã duyệt; sinh `ai_generated/FR01/03_state.md` từ `01_analysis.md` đã duyệt (chỉ dựa trên `api_specification.md` mục 1.1, 1.2, 6.1 và `README.md`). Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/03_state.md` (chờ duyệt); `02_domain.md` đã duyệt (2026-12-08 00:06).
+- 8 test State (quota 6): ST-01 đăng ký rồi đăng nhập; ST-02 đăng ký lại email vừa tạo; ST-03 trùng email tài khoản mặc định `test@eshop.com`; ST-04 email khác hoa thường (test quan sát, OPEN-01); ST-05 đăng ký bị từ chối thì login thất bại; ST-06 email của lần bị từ chối vẫn đăng ký được; ST-07 hai lần đăng ký nhận `id` khác nhau; ST-08 tài khoản mới xuất hiện trong `GET /api/admin/users`, không lộ mật khẩu.
+- Không có GAP mới. ST-08 chồng một phần với SEC-01 — ghi nhận để giai đoạn 6 xử lý trùng.
+
+## AI-019
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 00:11 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 3 (State / nghiệp vụ), FR-01
+
+### Prompt
+
+````text
+Sửa:
+1. Các test nhiều bước (ST-01, 02, 04, 05, 06, 08): ở bước 1 sinh email một lần và lưu vào biến (vd `{{st02Email}}`), các bước sau dùng biến đó thay vì viết lại `{{$timestamp}}` (vì $timestamp tính lại mỗi request → có thể lệch giây). ST-04: bước 2 dùng email đã lưu chuyển sang chữ hoa trong pre-request.
+2. ST-06: đổi lý do từ chối ở bước 1 sang mật khẩu yếu (vd `Abc12!x`) để không phụ thuộc GAP-01. ST-05, ST-06: ghi rõ nếu bước 1 không trả 400 thì là "tiền điều kiện không đạt", không kết luận test.
+3. ST-08: ghi chú "spec 6.1 không mô tả response — giả định mảng user có `id`, `email`".
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR01/03_state.md` theo 3 điểm phản hồi; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/03_state.md` (vẫn chờ duyệt), vẫn 8 test ST-01 → ST-08.
+- ST-01, 02, 04, 05, 06, 08: email sinh một lần, lưu `{{stNNEmail}}`, các bước sau dùng biến; ST-04 thêm `{{st04EmailUpper}}` tạo trong pre-request; ST-08 lưu thêm `{{st08Id}}`.
+- ST-06: bước 1 từ chối bằng mật khẩu yếu `Abc12!x`, không còn phụ thuộc GAP-01.
+- ST-05, ST-06: bước 1 không trả 400 → "tiền điều kiện không đạt", không kết luận test (thêm thành quy ước chung).
+- ST-08: ghi chú spec 6.1 không mô tả response, giả định mảng user có `id`, `email`.
+
+## AI-020
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 00:13 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 4 (Security), FR-01
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR01/03_state.md` và đổi trạng thái thành đã duyệt; sinh `ai_generated/FR01/04_security.md` từ `01_analysis.md` đã duyệt (mục 3 FR/SEC, GAP-05, GAP-07), chỉ dựa trên `api_specification.md` mục 1.1, 1.2, 6.1 và `README.md` (FR-01, FR-02, FR-04, FR-19, SEC-01 → SEC-07). Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/04_security.md` (chờ duyệt); `03_state.md` đã duyệt (2026-12-08 00:13).
+- Bảng áp dụng SEC: SEC-01, SEC-05 có; SEC-03 dùng làm oracle kiểm tra sau; SEC-04 một phần; SEC-02, SEC-06, SEC-07 không (SEC-06 thay bằng GAP-07).
+- 10 test Security (quota 10): SE-01 → SE-03, SE-09 (SEC-01: không trả/lặp lại mật khẩu gốc); SE-04 → SE-07 (SEC-05: SQL injection trong `email`, `name`, `password`); SE-08 (`role: admin` khi đăng ký, kiểm tra bằng API admin → 403); SE-10 (payload script trong `name`, SEC-04 một phần).
+- Không có GAP mới. Ghi chú cho giai đoạn trước: ST-08 và SE-03 bổ sung nhau, giai đoạn 6 xem xét gộp; giả định response spec 6.1 nêu lại ở giai đoạn 5.
+
+## AI-021
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 00:18 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 4 (Security), FR-01
+
+### Prompt
+
+````text
+Sửa:
+1. SE-09: không dùng confirm_password lệch (phụ thuộc GAP-01). Đổi sang password = confirm_password = `se09plain!9` (thiếu chữ hoa) → 400; body không chứa `se09plain!9`. Áp dụng "tiền điều kiện không đạt"; bỏ GAP-01 khỏi Nguồn.
+2. SE-06: thay payload phá hủy `DROP TABLE users` bằng payload không phá hủy làm vỡ cú pháp nếu nối chuỗi, vd `O'Brien'); --`; kỳ vọng 200 + lưu nguyên văn, không 5xx.
+3. SE-07: ghi diễn giải mới DG-03 (mật khẩu được phép chứa ký tự ngoài tập như `'` và khoảng trắng — README không quy định), hoặc bỏ khoảng trắng khỏi payload.
+4. SE-05: thay bằng email đúng định dạng có dấu nháy đơn, vd `se05'{{$timestamp}}@domain.com` → kỳ vọng không 5xx (200 hoặc 400). SE-04 ghi rõ là kiểm lớp validate, không chứng minh SEC-05.
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR01/04_security.md` theo 4 điểm phản hồi bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/04_security.md` (vẫn chờ duyệt), vẫn 10 test SE-01 → SE-10.
+- SE-09: mật khẩu yếu `se09plain!9` ở cả hai field → 400, body không chứa mật khẩu; áp dụng "tiền điều kiện không đạt"; bỏ GAP-01.
+- SE-06: payload `name` không phá hủy `O'Brien'); --`, kỳ vọng 200, lưu nguyên văn, không 5xx.
+- SE-07: thêm diễn giải mới DG-03 (mật khẩu được chứa ký tự ngoài tập, README không quy định) và bỏ khoảng trắng khỏi payload (`Abcd123!'OR'1'='1`).
+- SE-05: email đúng định dạng `se05'{{$timestamp}}@domain.com`, kỳ vọng 200 hoặc 400, không 5xx. SE-04: ghi chú chỉ kiểm lớp validate, không chứng minh SEC-05.
+- GAP mới: không; diễn giải mới: DG-03.
+
+## AI-022
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 00:21 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 4 (Security), FR-01
+
+### Prompt
+
+````text
+hình như SE 9 tham chiếu sai test domain thì phải
+````
+
+### Hành động công cụ
+
+Đối chiếu SE-09 với `ai_generated/FR01/02_domain.md` (D-15 thiếu chữ hoa, D-16 thiếu chữ thường); sửa tham chiếu trong `04_security.md` và ghi phản hồi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/04_security.md` (vẫn chờ duyệt), vẫn 10 test.
+- SE-09: tham chiếu sửa từ D-16 thành D-15 (cùng lớp lỗi thiếu chữ hoa với `se09plain!9`).
+
+## AI-023
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 00:22 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 5 (Schema), FR-01
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR01/04_security.md` và đổi trạng thái thành đã duyệt; sinh `ai_generated/FR01/05_schema.md` từ `01_analysis.md` đã duyệt (mã phản hồi, GAP-05, GAP-08), chỉ dựa trên `api_specification.md` mục 1.1, 1.2, 6.1 và `README.md`. Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/05_schema.md` (chờ duyệt); `04_security.md` đã duyệt (2026-12-08 00:22).
+- Bảng schema mong đợi và 3 JSON Schema cho giai đoạn 7: `REGISTER_200` (spec liệt kê đủ field → `additionalProperties: false`), `LOGIN_200` (`user` không đặt required, không có `password`), `ADMIN_USERS_200` (giả định spec 6.1).
+- 6 test Schema (quota 5): SC-01 `Content-Type` JSON; SC-02 schema đăng ký thành công; SC-03, SC-04 response lỗi validate / trùng email chỉ kiểm status + JSON (spec không quy định body lỗi); SC-05 schema đăng nhập; SC-06 schema danh sách admin (giả định).
+- Không có GAP mới. Ghi chú cho giai đoạn 6: các cặp trùng SC-01/02–D-01, SC-04–ST-02, SC-05–ST-01/SE-02, SC-06–ST-08/SE-03.
+
+## AI-024
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 00:27 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 5 (Schema), FR-01
+
+### Prompt
+
+````text
+Sửa: LOGIN_200 bỏ ràng buộc `"not": {"required": ["password"]}` của `user` — README không cấm field password ở response login (SEC-01 nói về lưu trữ, FR-19 chỉ cho danh sách admin); việc lộ mật khẩu gốc ở login đã được SE-02 kiểm theo giá trị. Bảng mục 1 bỏ dòng `user.password` (hoặc ghi "không kiểm ở schema — xem SE-02"); SC-05 chỉ kiểm `token` khuôn JWT và `user` là object. Giữ nguyên ràng buộc không có `password` ở ADMIN_USERS_200 (FR-19).
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR01/05_schema.md` theo phản hồi bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/05_schema.md` (vẫn chờ duyệt), vẫn 6 test SC-01 → SC-06.
+- `LOGIN_200`: `user` chỉ còn `{"type": "object"}`; bảng mục 1 ghi `user.password` "không kiểm ở schema — xem SE-02".
+- SC-05: chỉ kiểm `token` khuôn JWT và `user` là object; bỏ SEC-01 khỏi Nguồn yêu cầu.
+- `ADMIN_USERS_200` giữ ràng buộc không có `password` (FR-19).
+
+## AI-025
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 08:21 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 6 (Tổng hợp), FR-01
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR01/05_schema.md` và đổi trạng thái thành đã duyệt; đọc bảng test của `02_domain.md` → `05_schema.md` (đã duyệt), gộp bằng script, loại trùng, đánh ID chính thức và ghi `ai_generated/FR01/06_summary.md`. Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/06_summary.md` (chờ duyệt); `05_schema.md` đã duyệt (2026-12-08 08:21).
+- 54 test tạm → 50 test chính thức TC-FR01-001 → TC-FR01-050 (Domain 001–029, State 030–035, Security 036–045, Schema 046–050), giữ cột "ID tạm".
+- Gộp 4 cặp cùng request, oracle bao trùm: SC-01 → SC-02, D-18 → SC-03, ST-02 → SC-04, ST-01 → SC-05. Giữ riêng các test cùng request nhưng oracle khác (D-01/SE-01/SC-02, D-15/SE-09, SC-05/SE-02, ST-08/SE-03/SC-06).
+- Quota: Domain 29/14, State 6/6, Security 10/10, Schema 5/5, tổng 50/35.
+- Mục 0 tổng hợp quy ước, GAP-01/05/06/07/08, DG-01/02/03, OPEN-01, giả định spec 6.1 (GĐ-6.1) và 3 JSON Schema cho giai đoạn 7. Không có GAP mới.
+
+## AI-026
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 08:30 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 6 (Tổng hợp), FR-01
+
+### Prompt
+
+````text
+Sửa:
+1. TC-FR01-036: bỏ "FR-19" khỏi Nguồn yêu cầu (FR-19 chỉ áp dụng danh sách admin), giữ SEC-01. TC-FR01-046: bỏ "SEC-01 (không field thừa như password)" — additionalProperties: false căn cứ spec 1.1.
+2. TC-FR01-035: bỏ assertion "phần tử đó không có field mật khẩu" (bị TC-FR01-050 bao trùm trên cùng request); chỉ giữ kiểm tài khoản mới có trong danh sách với đúng id/email. Cập nhật mục 2 "Giữ riêng" cho khớp.
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR01/06_summary.md` theo 2 điểm phản hồi bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/06_summary.md` (vẫn chờ duyệt), vẫn 50 test.
+- TC-FR01-036: bỏ FR-19 khỏi Nguồn yêu cầu. TC-FR01-046: Nguồn yêu cầu căn cứ spec 1.1 cho `additionalProperties: false`, bỏ SEC-01.
+- TC-FR01-035: bỏ assertion không có field mật khẩu (TC-FR01-050 bao trùm), chỉ kiểm có mặt với đúng `id` / `email`; cập nhật mục 2 "Giữ riêng".
+
+## AI-027
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 08:33 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 6 (Tổng hợp), FR-01
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generated/FR01/06_summary.md` và đổi trạng thái thành đã duyệt. Không sinh giai đoạn mới (giai đoạn 7 chỉ chạy khi có file audited và lệnh `export`). Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/06_summary.md` đã duyệt (2026-12-08 08:33); 50 test TC-FR01-001 → TC-FR01-050.
+- Giai đoạn 1 → 6 của FR-01 hoàn tất; chờ người dùng audit vào `hw06/testcases/audited/FR01_audited.md` rồi gọi `/api-test-generator export FR-01`.
