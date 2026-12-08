@@ -38,7 +38,7 @@ Kiểm chứng thứ tự: chạy thử bộ chọn FR-01 với `baseUrl` trỏ 
 
 | FR | API | File danh sách | Test trong CI | Request trong CI | Run kiểm chứng | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-01 | `POST /api/register` | `hw06/ci/regression_FR01.txt` | 23 / 56 (50 AI + 6 EXT) | 32 + 2 request `00 Setup` | [run #1](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/47990377409) (commit `3bd71d0`): 34 request, 134 assertion, 0 fail; `X-Student-Id` có ở mọi request | Nguồn: run `20261208-093537_fr01`. Loại 32 test fail (có trong Bug Report) và TC-FR01-031 (pass nhưng không kết luận). Run #1 chạy Node 26 do workflow dùng `node-version: lts/*`; đã chốt Node 24 ở commit sau |
+| FR-01 | `POST /api/register` | `hw06/ci/regression_FR01.txt` | 23 / 56 (50 AI + 6 EXT) | 32 + 2 request `00 Setup` | [run #1](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/47990377409) (commit `3bd71d0`): 34 request, 134 assertion, 0 fail; `X-Student-Id` có ở mọi request | Nguồn: run `20261208-093537_fr01`. Loại 32 test fail (có trong Bug Report) và TC-FR01-031 (pass nhưng không kết luận). Run #1 chạy Node 26 do workflow dùng `node-version: lts/*`; đã chốt Node 24 ở commit sau. [Run #2](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/47996852102) (commit `cf356c3`, Node v24.22.3, action v7): 34 request, 134 assertion, 0 fail; không còn cảnh báo Node 20 |
 | FR-09 | `POST /api/apply-coupon` | — | Chưa tích hợp | — | — | Thêm sau khi chạy xong Newman cho FR-09 |
 | FR-17 | `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`, `GET /api/coupons` | — | Chưa tích hợp | — | — | Thêm sau khi chạy xong Newman cho FR-17 |
 

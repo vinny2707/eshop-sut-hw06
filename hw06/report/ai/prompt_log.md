@@ -1562,3 +1562,51 @@ Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generat
 
 - File: `hw06/testcases/ai_generated/FR09/06_summary.md` đã duyệt (2026-12-08 13:39); 39 test TC-FR09-001 → TC-FR09-039.
 - Giai đoạn 1 → 6 của FR-09 hoàn tất; chờ người dùng audit vào `hw06/testcases/audited/FR09_audited.md` rồi gọi `/api-test-generator export FR-09`.
+
+## AI-055
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:46 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 7 (Export), FR-09
+
+### Prompt
+
+````text
+/api-test-generator export FR-09
+````
+
+### Hành động công cụ
+
+Đọc `hw06/testcases/audited/FR09_audited.md` (39 test AI có nhãn, 6 test EXT); sinh `07_items.json` bằng script tạm (mã hóa tay từ bảng audited, bản đã sửa với test INCOMPLETE); kiểm cú pháp script, tên trùng và biến dùng trước khi đặt (0 lỗi); gộp vào folder `FR-09 Apply Coupon` chỉ bằng `merge_folder.js`; so collection với bản commit (chỉ folder FR-09 đổi). Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/07_items.json` (130 request: 85 PRE, 45 test), `hw06/testcases/ai_generated/FR09/07_export.md`.
+- Collection: `hw06/postman/collections/23120409_HW06_API_Testing.postman_collection.json`, folder `FR-09 Apply Coupon` 0 → 130 request; JSON hợp lệ; `00 Setup`, `FR-01 Register`, `FR-17 Coupon Management`, script / biến cấp collection không đổi.
+- Export 45 test (32 VALID, 7 INCOMPLETE, 6 EXT); bỏ qua 0. Không dùng data file.
+- Điểm đáng chú ý: TC-FR09-030 đổi ký tự cuối chữ ký theo XOR 32 trên bảng base64url (tránh chỉ đổi bit đệm); TC-FR09-025 lấy `id` coupon từ response hoặc `GET /api/coupons`; TC-FR09-034 kế thừa cờ tiền điều kiện của 033.
+
+## AI-056
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:57 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 7 (Export), FR-09
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generated/FR09/07_export.md` và đổi trạng thái thành đã duyệt. Không sửa collection, không chạy Newman (giai đoạn 8 chỉ chạy khi người dùng gọi `run`). Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/07_export.md` đã duyệt (2026-12-08 13:57); folder `FR-09 Apply Coupon` giữ 130 request (45 test, 85 PRE).
+- Chờ người dùng gọi `/api-test-generator run FR-09`.
