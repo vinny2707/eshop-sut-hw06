@@ -22,14 +22,15 @@
 
 ### 1.1. Vì sao CI chạy regression subset
 
-SUT có bug thật (Bug Report: BUG-FR01-01 → 08), nên chạy toàn bộ folder FR thì run không bao giờ pass hết, trong khi đề yêu cầu một run pass toàn bộ. CI vì vậy chỉ chạy `00 Setup` và các test **đang pass** ở lần chạy Newman đã duyệt, kèm request PRE và `[kiểm tra sau]` của chúng. Đây là bộ regression: nó bảo vệ các hành vi đúng hiện có. Test đang fail đã được báo cáo trong Bug Report và vẫn nằm trong collection để chạy local đầy đủ bằng `run_newman.ps1 -Folder "<FR folder>"`.
+SUT có bug thật (Bug Report: 15 bug — BUG-FR01-01 → 08, BUG-FR09-01 → 04, BUG-FR17-01 → 03), nên chạy toàn bộ folder FR thì run không bao giờ pass hết, trong khi đề yêu cầu một run pass toàn bộ. CI vì vậy chỉ chạy `00 Setup` và các test **đang pass** ở lần chạy Newman đã duyệt, kèm request PRE và `[kiểm tra sau]` của chúng. Đây là bộ regression: nó bảo vệ các hành vi đúng hiện có. Test đang fail đã được báo cáo trong Bug Report và vẫn nằm trong collection để chạy local đầy đủ bằng `run_newman.ps1 -Folder "<FR folder>"`.
 
 Cách chọn test không đổi cấu trúc collection:
 
-- Mỗi FR có một file `hw06/ci/regression_FR0x.txt`, mỗi dòng là **tên nguyên văn** một request; dòng `#` là chú thích (ghi lý do loại hoặc giữ test).
+- Mỗi FR có một file `hw06/ci/regression_FRxx.txt` (`FR01`, `FR09`, `FR17`), mỗi dòng là **tên nguyên văn** một request; dòng `#` là chú thích (ghi lý do loại hoặc giữ test).
 - `run_newman.ps1 -ListFile` đọc các file này và truyền mỗi tên thành một `--folder`. Newman (postman-runtime, chiến lược `multipleIdOrName`) chấp nhận cả tên folder lẫn tên request. Request được chạy **theo thứ tự trong collection**, không theo thứ tự trong file, nên PRE luôn chạy trước test của nó. Tên không tồn tại thì Newman báo `Invalid entrypoint` và dừng, nên danh sách gõ sai không thể âm thầm chạy thiếu.
 - Không nhân bản request, không đổi request hay assertion; collection dùng chung cho chạy local và CI.
-- Workflow đọc mọi `hw06/ci/regression_*.txt`, nên khi thêm FR-09, FR-17 chỉ cần thêm file danh sách, không sửa workflow.
+- Workflow đọc mọi `hw06/ci/regression_*.txt`, nên khi thêm FR-09, FR-17 chỉ cần thêm file danh sách, không sửa workflow. Thực tế FR-09 (commit `833f9bb`) và FR-17 (commit `0a3ff36`) đều được thêm mà không đổi workflow.
+- Test quan sát (không có kỳ vọng cứng) cũng bị loại, vì chúng pass với mọi hành vi của server nên không bảo vệ được hành vi nào.
 - Danh sách do skill `api-test-generator` đề xuất ở bước cuối giai đoạn 8. Sinh viên duyệt rồi mới ghi file.
 
 Kiểm chứng thứ tự: chạy thử bộ chọn FR-01 với `baseUrl` trỏ tới cổng không có server. Newman thực thi `SETUP-01`, `SETUP-02`, rồi từng PRE đứng ngay trước test của nó (ví dụ `PRE TC-FR01-034` → `TC-FR01-034`, `TC-FR01-041` → `TC-FR01-041 [kiểm tra sau]`).
@@ -40,7 +41,7 @@ Kiểm chứng thứ tự: chạy thử bộ chọn FR-01 với `baseUrl` trỏ 
 | --- | --- | --- | --- | --- | --- | --- |
 | FR-01 | `POST /api/register` | `hw06/ci/regression_FR01.txt` | 23 / 56 (50 AI + 6 EXT) | 32 + 2 request `00 Setup` | [run #3](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48011871711) (commit `833f9bb`, Node v24.22.3): 75 request, 265 assertion, 0 fail (chạy chung FR-01 + FR-09); FR-01 vẫn pass khi thêm FR-09 | Nguồn: run `20261208-093537_fr01`. Loại 32 test fail (có trong Bug Report) và TC-FR01-031 (pass nhưng không kết luận). [Run #1](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/47990377409) (commit `3bd71d0`): 34 request, 134 assertion, 0 fail; `X-Student-Id` có ở mọi request; chạy Node 26 do workflow dùng `node-version: lts/*`, đã chốt Node 24 ở commit sau. [Run #2](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/47996852102) (commit `cf356c3`, Node v24.22.3, action v7): 34 request, 134 assertion, 0 fail; không còn cảnh báo Node 20 |
 | FR-09 | `POST /api/apply-coupon` | `hw06/ci/regression_FR09.txt` | 18 / 45 (39 AI + 6 EXT) | 42 + 2 request `00 Setup` | [run #3](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48011871711) (commit `833f9bb`, Node v24.22.3): 75 request, 265 assertion, 0 fail (chạy chung FR-01 + FR-09); 41 request FR-09 chạy, 1 PRE dự phòng của TC-FR09-025 tự bỏ qua | Nguồn: run `20261208-141833_fr09` (lần chạy 2, sau khi sửa 010, 017, 027 trong bản audit). Loại 25 test fail (B9-1 → B9-4, BUG-FR01-08, phụ thuộc DG-04, tiền điều kiện không đạt) và TC-FR09-012, 026 (test quan sát, không có kỳ vọng cứng). 013, 021 → 025 dựng coupon qua API admin FR-17. Chạy thử cục bộ FR-01 + FR-09 (`20261208-143046_ci-local`): 75 request, 265 assertion, 0 fail; `X-Student-Id` có ở mọi request |
-| FR-17 | `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`, `GET /api/coupons` | — | Chưa tích hợp | — | — | Thêm sau khi chạy xong Newman cho FR-17 |
+| FR-17 | `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`, `GET /api/coupons` | `hw06/ci/regression_FR17.txt` | 21 / 57 (51 AI + 6 EXT) | 52 + 2 request `00 Setup` | [run #10](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48099743635) (commit `0a3ff36`, artifact `newman-report-10`): 120 request, 429 assertion, 0 fail (chạy chung FR-01 + FR-09 + FR-17: Setup 2, FR-01 32, FR-09 41, FR-17 45). 45 request FR-17 chạy thật; 7 PRE dự phòng "lấy `id` qua `GET /api/coupons`" tự bỏ qua vì bước tạo coupon đã trả `id`. FR-01, FR-09 vẫn pass sau khi thêm FR-17 | Nguồn: run `20261208-222738_fr17` (lần chạy 2, sau khi export lại 039, 042, EXT-05 và sửa 048). Loại 30 test fail (BUG-FR17-01 → 03, BUG-FR01-07, BUG-FR01-08) và 6 test quan sát 008, 014, 021, 029, 033, 034 (không có kỳ vọng cứng). Không test nào xóa hay gửi `id` của 4 mã mẫu, nên bộ FR-09 (dùng `SAVE10`, `BIGBUY`, `VIP100`) không bị ảnh hưởng dù FR-17 chạy chung. Chạy thử cục bộ cả 3 file (`20261208-225414_ci-local`): 120 request, 429 assertion, 0 fail; `X-Student-Id` có ở mọi request |
 
 ### 1.3. Workflow
 
@@ -115,10 +116,19 @@ jobs:
 
 | Run | Commit | Mục đích | Kết quả | Link run | Ảnh |
 | --- | --- | --- | --- | --- | --- |
-| Run 1 | _TODO_ | Tất cả API test case pass | | | `evidence/cicd/run-pass.png` |
+| Run 1 | `0a3ff36` | Tất cả API test case pass | Success, 35 s; 120 request, 429 assertion, 0 fail | [#10](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48099743635) | `evidence/cicd/run-pass.png` |
 | Run 2 | _TODO_ | Đúng 1 test case fail | | | `evidence/cicd/run-fail.png` |
 
 ### 2.1. Run 1 — tất cả pass
+
+- Run [#10](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48099743635): trigger `push` vào `main`, commit `0a3ff36` ("ci(hw06): add FR-17 regression subset (21 tests) and local verification run"). Status Success, tổng thời gian 35 s, job `api-tests` 29 s.
+- Phạm vi: `00 Setup` và cả 3 file regression (FR-01 23 test, FR-09 18 test, FR-17 21 test), tổng 62 test case.
+- Kết quả: 120 request (Setup 2, FR-01 32, FR-09 41, FR-17 45), 429 assertion, 0 fail. Mọi request mang `X-Student-Id: 23120409`.
+- Artifact: `newman-report-10` (279 KB), gồm `report.html`, `results.json`, `cli.txt`, `environment.json` và `backend_ci.log`.
+- Kết quả khớp lần chạy cục bộ cùng lệnh `newman/reports/20261208-225414_ci-local/`.
+- Ảnh trang run: `evidence/cicd/run-pass.png`.
+
+![Run #10 — Success](../evidence/cicd/run-pass.png)
 
 ### 2.2. Run 2 — một test case fail
 
