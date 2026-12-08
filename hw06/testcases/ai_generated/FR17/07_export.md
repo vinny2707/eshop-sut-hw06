@@ -8,7 +8,7 @@
 | merge_folder.js | Lần export 2: `Requests : before 105 -> after 105 (PRE: 31, TC: 74)`; `JSON valid : yes (re-parsed after write)` (lần 1: `before 0 -> after 105`; TC = 57 request test + 17 `[kiểm tra sau]`) |
 | Data file | Không dùng (mỗi test Domain đổi một trường khác nhau và có `code` sinh động riêng, không chung một khuôn request) |
 | JSON hợp lệ | Có (đã parse lại sau khi ghi). Đã so với bản commit: `info`, script cấp collection (`X-Student-Id`), biến collection, `00 Setup`, `FR-01 Register`, `FR-09 Apply Coupon` giữ nguyên; chỉ folder `FR-17 Coupon Management` thay đổi |
-| Trạng thái | Lần export 2 chờ duyệt (2026-12-08 22:24, theo phản hồi 08_run lượt 1); lần export 1 đã duyệt (2026-12-08 22:07) |
+| Trạng thái | Đã duyệt (lần export 2: chấp nhận cùng lần chạy 2 của 08_run, 2026-12-08 22:30; lần export 1: 2026-12-08 22:07) |
 
 Cách dựng request:
 - **Không đọc `backend/`**; request và assertion lấy từ cột Request / Kết quả mong đợi của file audited (5 test INCOMPLETE dùng bản đã sửa ở điểm dừng duyệt: 004 PRE kiểm chưa có `code` rỗng; 031 thêm đối chứng dương 60 000; 046 tập `[200, 204, 400, 404]`, kết luận SEC-05 chỉ ở bước kiểm sau; 047 thêm kiểm `is_active` qua E3; 048 đủ schema chỉ cho 4 mã mẫu).

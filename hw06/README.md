@@ -29,7 +29,7 @@
 - [AI Use Disclosure Form — mẫu AI-03, Phụ lục B](report/ai/AI_Disclosure_Form.md)
 - [Privacy Checklist — mẫu AI-05, Phụ lục C](report/ai/AI_Privacy_Checklist.md)
 - [AI Critique — đoạn văn 200–300 từ](report/ai/AI_Critique_Report.md)
-- Git commit log: [git-commit-log.txt](git-commit-log.txt) (_TODO: xuất lúc nộp_)
+- Git commit log: [git-commit-log.txt](git-commit-log.txt) (`git log --stat --date=iso`)
 
 ## 3. API được chọn
 

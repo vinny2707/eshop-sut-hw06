@@ -1,0 +1,633 @@
+commit 28e0930fc138825a04a0373c51eaf346e44d007a
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-09 04:28:37 +0700
+
+    docs(hw06): complete conclusion, self-assessment, AI documents and group table; note optional video
+
+ hw06/README.md                         | 11 ++++----
+ hw06/agent-skill/README.md             |  1 +
+ hw06/report/23120409_HW06_Report.md    | 37 +++++++++++++++++++++---
+ hw06/report/ai/AI_Audit_Report.md      | 12 ++++----
+ hw06/report/ai/AI_Critique_Report.md   |  8 +++---
+ hw06/report/ai/AI_Disclosure_Form.md   | 51 +++++++++++++++++++++-------------
+ hw06/report/ai/AI_Privacy_Checklist.md | 46 +++++++++++++++---------------
+ 7 files changed, 104 insertions(+), 62 deletions(-)
+
+commit c6fccc6e2c97c68bd338785131ff8d8ef4d3a8bf
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-09 03:55:32 +0700
+
+    docs(hw06): fill README test summary, bugs, Newman links and folder tree; fix lockout note
+
+ hw06/README.md                                     | 85 +++++++++++++++-------
+ hw06/agent-skill/README.md                         |  1 -
+ ...120409_HW06_API_Testing.postman_collection.json |  2 +-
+ hw06/report/23120409_HW06_Report.md                |  2 +
+ hw06/testcases/README.md                           |  7 +-
+ 5 files changed, 68 insertions(+), 29 deletions(-)
+
+commit 03d128a60f03231003478383930db3f72b73b02a
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-09 03:45:24 +0700
+
+    docs(hw06): add agent skill design (Graphviz diagram + pseudocode)
+
+ hw06/agent-skill/README.md                    |  15 +++-
+ hw06/agent-skill/design/ai_test_generator.md  | 122 ++++++++++++++++++++++++++
+ hw06/agent-skill/design/ai_test_generator.png | Bin 0 -> 586053 bytes
+ 3 files changed, 133 insertions(+), 4 deletions(-)
+
+commit dc1285d7a9c7a87a28055c637a291e02cdaf6697
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-09 03:34:00 +0700
+
+    docs(hw06): add test case workbook and build script; audit it (ART-020)
+
+ hw06/report/ai/AI_Audit_Report.md           |   7 +-
+ hw06/report/ai/prompt_log.md                |  56 +++++
+ hw06/testcases/23120409_HW06_TestCases.xlsx | Bin 0 -> 44088 bytes
+ hw06/testcases/scripts/build_excel.py       | 334 ++++++++++++++++++++++++++++
+ 4 files changed, 394 insertions(+), 3 deletions(-)
+
+commit e876152b7a158b75ed3ac78a64b6f535e69ef17f
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-09 03:20:59 +0700
+
+    docs(hw06): list Postman features with evidence (OpenAPI import, mock server)
+
+ hw06/evidence/postman/environments.png      | Bin 0 -> 113521 bytes
+ hw06/evidence/postman/mock-response.png     | Bin 0 -> 271735 bytes
+ hw06/evidence/postman/mock-server.png       | Bin 0 -> 290289 bytes
+ hw06/evidence/postman/newman-report.png     | Bin 0 -> 146684 bytes
+ hw06/evidence/postman/openapi-import.png    | Bin 0 -> 255753 bytes
+ hw06/evidence/postman/schema-validation.png | Bin 0 -> 522621 bytes
+ hw06/evidence/postman/test-script-pre.png   | Bin 0 -> 370947 bytes
+ hw06/evidence/postman/test-script.png       | Bin 0 -> 379407 bytes
+ hw06/evidence/postman/variables.png         | Bin 0 -> 201902 bytes
+ hw06/evidence/postman/workspace.png         | Bin 0 -> 192271 bytes
+ hw06/report/23120409_HW06_Report.md         |  41 ++++++++++++++++++++--------
+ 11 files changed, 30 insertions(+), 11 deletions(-)
+
+commit 724d979caf896aa7bc40c47b875f8d1d8ff43cde
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-09 02:28:30 +0700
+
+    docs(hw06): add OpenAPI 3.0 spec for HW06 endpoints and audit it (ART-019)
+
+ hw06/openapi/eshop_hw06.openapi.yaml | 380 +++++++++++++++++++++++++++++++++++
+ hw06/report/ai/AI_Audit_Report.md    |   7 +-
+ hw06/report/ai/prompt_log.md         |  88 ++++++++
+ 3 files changed, 472 insertions(+), 3 deletions(-)
+
+commit 54a5cd9f21599681fe9f330127735ccb40f91bc7
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 23:30:42 +0700
+
+    docs(hw06): complete CI/CD report (recovery run #13, remarks)
+
+ hw06/report/CICD_Report.md | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+commit 23559b0491d4460d1c0d0caf9fc02d3d5267aae0
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 23:28:32 +0700
+
+    docs(hw06): add CI run 2 (1 failing test) evidence
+
+ hw06/evidence/cicd/run-fail.png | Bin 0 -> 91234 bytes
+ hw06/report/CICD_Report.md      |  18 +++++++++++++++---
+ 2 files changed, 15 insertions(+), 3 deletions(-)
+
+commit 9935543947f162c6ddfe30321912da7bc839ccba
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 23:26:58 +0700
+
+    ci(hw06): restore FR-17 regression subset after demo failing run (revert 6317735)
+
+ hw06/ci/regression_FR17.txt | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 6317735ba6b1f9b6be4f0fa89a874ad04597b892
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 23:23:54 +0700
+
+    ci(hw06): demo run with exactly 1 failing test (TC-FR17-025, BUG-FR17-03)
+
+ hw06/ci/regression_FR17.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 2639db868f6eb793b6032e23dc043bbbe7f5d3b4
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 23:23:26 +0700
+
+    docs(hw06): add FR-17 to CI/CD report and run 1 (all pass) evidence
+
+ hw06/evidence/cicd/run-pass.png | Bin 0 -> 84334 bytes
+ hw06/report/CICD_Report.md      |  20 +++++++++++++++-----
+ 2 files changed, 15 insertions(+), 5 deletions(-)
+
+commit bd67633bab9add33ebd88fec609b060408d0c66d
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 23:15:48 +0700
+
+    docs(hw06): add FR-17 to main report and AI audit report (ART-015..018)
+
+ hw06/report/23120409_HW06_Report.md | 161 +++++++++++++++++++++++++++++++-----
+ hw06/report/ai/AI_Audit_Report.md   |  18 ++--
+ hw06/report/ai/prompt_log.md        |  73 ++++++++++++++++
+ 3 files changed, 225 insertions(+), 27 deletions(-)
+
+commit 0a3ff369b9c41598092df368819b1103a047ae3e
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 22:56:30 +0700
+
+    ci(hw06): add FR-17 regression subset (21 tests) and local verification run
+
+ hw06/ci/regression_FR17.txt                        |    60 +
+ .../reports/20261208-225414_ci-local/cli.txt       |  1355 +
+ .../20261208-225414_ci-local/environment.json      |    62 +
+ .../reports/20261208-225414_ci-local/report.html   | 36084 +++++++
+ .../reports/20261208-225414_ci-local/results.json  | 94902 +++++++++++++++++++
+ 5 files changed, 132463 insertions(+)
+
+commit 07d44d79284562ad60051dc5d5558128f154c190
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 22:52:11 +0700
+
+    docs(hw06): add FR-17 run results, bug report, issues #13-#15 and evidence
+
+ hw06/evidence/bugs/FR-17/BUG-FR17-01.png          | Bin 0 -> 233878 bytes
+ hw06/evidence/bugs/FR-17/BUG-FR17-01_request.png  | Bin 0 -> 92588 bytes
+ hw06/evidence/bugs/FR-17/BUG-FR17-01_response.png | Bin 0 -> 89614 bytes
+ hw06/evidence/bugs/FR-17/BUG-FR17-02.png          | Bin 0 -> 242105 bytes
+ hw06/evidence/bugs/FR-17/BUG-FR17-02_request.png  | Bin 0 -> 96748 bytes
+ hw06/evidence/bugs/FR-17/BUG-FR17-02_response.png | Bin 0 -> 89535 bytes
+ hw06/evidence/bugs/FR-17/BUG-FR17-03.png          | Bin 0 -> 225681 bytes
+ hw06/evidence/bugs/FR-17/BUG-FR17-03_request.png  | Bin 0 -> 103627 bytes
+ hw06/evidence/bugs/FR-17/BUG-FR17-03_response.png | Bin 0 -> 103391 bytes
+ hw06/report/Bug_Report.md                         | 131 +++++++++++++++++-
+ hw06/testcases/audited/FR17_audited.md            | 154 ++++++++++++----------
+ 11 files changed, 208 insertions(+), 77 deletions(-)
+
+commit bf267f6302d7e7bc169690bdcae30e7cf0485702
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 22:33:29 +0700
+
+    test(hw06): run FR-17 tests (27 pass, 30 fail)
+
+ hw06/newman/reports/20261208-221109_fr17/cli.txt   |   1373 +
+ .../reports/20261208-221109_fr17/environment.json  |     62 +
+ .../reports/20261208-221109_fr17/report.html       |  30499 ++
+ .../reports/20261208-221109_fr17/results.json      | 415501 ++++++++++++++++++
+ hw06/newman/reports/20261208-222738_fr17/cli.txt   |   1374 +
+ .../reports/20261208-222738_fr17/environment.json  |     62 +
+ .../reports/20261208-222738_fr17/report.html       |  30978 ++
+ .../reports/20261208-222738_fr17/results.json      | 404751 +++++++++++++++++
+ ...120409_HW06_API_Testing.postman_collection.json |     97 +-
+ hw06/report/ai/prompt_log.md                       |    122 +
+ hw06/testcases/ai_generated/FR17/07_export.md      |     34 +-
+ hw06/testcases/ai_generated/FR17/07_items.json     |     97 +-
+ hw06/testcases/ai_generated/FR17/08_run.md         |    332 +
+ 13 files changed, 885214 insertions(+), 68 deletions(-)
+
+commit 2524fc3e36565f7412a28498f7d2328f8f954a01
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 22:09:24 +0700
+
+    test(hw06): export FR-17 tests to Postman collection (57 tests, 105 requests)
+
+ ...120409_HW06_API_Testing.postman_collection.json | 5460 +++++++++++++++++++-
+ hw06/report/ai/prompt_log.md                       |   73 +
+ hw06/testcases/ai_generated/FR17/07_export.md      |  136 +
+ hw06/testcases/ai_generated/FR17/07_items.json     | 5459 +++++++++++++++++++
+ 4 files changed, 11127 insertions(+), 1 deletion(-)
+
+commit 099ec813d89ab3502d9df73233dbfccae22e529b
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 21:53:08 +0700
+
+    test(hw06): audit FR-17 AI tests and add 6 EXT tests
+
+ hw06/testcases/audited/FR17_audited.md | 219 +++++++++++++++++++++++++++++++++
+ 1 file changed, 219 insertions(+)
+
+commit 9553c7efb54a9fda54e3ff9012f8cd41e8d27046
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 21:27:53 +0700
+
+    test(hw06): add AI-generated FR-17 test design stages 1-6 (51 tests)
+
+ hw06/report/ai/prompt_log.md                    | 306 ++++++++++++++++++++++++
+ hw06/testcases/ai_generated/FR17/01_analysis.md | 125 ++++++++++
+ hw06/testcases/ai_generated/FR17/02_domain.md   | 125 ++++++++++
+ hw06/testcases/ai_generated/FR17/03_state.md    |  70 ++++++
+ hw06/testcases/ai_generated/FR17/04_security.md |  82 +++++++
+ hw06/testcases/ai_generated/FR17/05_schema.md   | 107 +++++++++
+ hw06/testcases/ai_generated/FR17/06_summary.md  | 185 ++++++++++++++
+ 7 files changed, 1000 insertions(+)
+
+commit 3f466c55bb2dd39e9438a0f769111838004c0c55
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 17:11:58 +0700
+
+    docs(hw06): record GAP-04 run outcome for FR-09
+
+ hw06/report/23120409_HW06_Report.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit d01ffc64e00596abb5a61a7a9717657e911c929a
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 17:08:57 +0700
+
+    docs(hw06): add FR-09 bug report, issues #9-#12, evidence and run results
+
+ hw06/evidence/bugs/FR-09/BUG-FR09-01.png          | Bin 0 -> 241181 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-01_request.png  | Bin 0 -> 90246 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-01_response.png | Bin 0 -> 70192 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-02.png          | Bin 0 -> 230556 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-02_request.png  | Bin 0 -> 70754 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-02_response.png | Bin 0 -> 89391 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-03.png          | Bin 0 -> 230144 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-03_request.png  | Bin 0 -> 47278 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-03_response.png | Bin 0 -> 71734 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-04.png          | Bin 0 -> 223691 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-04_request.png  | Bin 0 -> 72009 bytes
+ hw06/evidence/bugs/FR-09/BUG-FR09-04_response.png | Bin 0 -> 84815 bytes
+ hw06/report/23120409_HW06_Report.md               | 105 +++++++++++++---
+ hw06/report/Bug_Report.md                         | 147 +++++++++++++++++++++-
+ hw06/testcases/audited/FR09_audited.md            | 115 ++++++++++-------
+ 15 files changed, 299 insertions(+), 68 deletions(-)
+
+commit d331b34f514afd48b806208736d1a34b067cca44
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 14:48:25 +0700
+
+    docs(hw06): add FR-09 CI run and AI audit entries ART-011 to ART-014
+
+ hw06/report/CICD_Report.md        |  4 +--
+ hw06/report/ai/AI_Audit_Report.md | 18 ++++++----
+ hw06/report/ai/prompt_log.md      | 71 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 84 insertions(+), 9 deletions(-)
+
+commit f610cde6864b88d49f28ee4d378e02425f29de06
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 14:36:41 +0700
+
+    test(hw06): add local verification run for CI regression subset
+
+ .../reports/20261208-143046_ci-local/cli.txt       |   825 +
+ .../20261208-143046_ci-local/environment.json      |    62 +
+ .../reports/20261208-143046_ci-local/report.html   | 23039 ++++++++
+ .../reports/20261208-143046_ci-local/results.json  | 52357 +++++++++++++++++++
+ 4 files changed, 76283 insertions(+)
+
+commit 833f9bb8cab2e3b9962cb1ee0bad12efb5d7436c
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 14:34:48 +0700
+
+    test(hw06): run FR-09 tests and add FR-09 regression subset to CI
+
+ hw06/ci/regression_FR09.txt                        |     50 +
+ hw06/newman/reports/20261208-140339_fr09/cli.txt   |   1601 +
+ .../reports/20261208-140339_fr09/environment.json  |     62 +
+ .../reports/20261208-140339_fr09/report.html       |  41135 ++
+ .../reports/20261208-140339_fr09/results.json      | 469134 ++++++++++++++++++
+ hw06/newman/reports/20261208-141833_fr09/cli.txt   |   1589 +
+ .../reports/20261208-141833_fr09/environment.json  |     62 +
+ .../reports/20261208-141833_fr09/report.html       |  41039 ++
+ .../reports/20261208-141833_fr09/results.json      | 445930 +++++++++++++++++
+ ...120409_HW06_API_Testing.postman_collection.json |     21 +-
+ hw06/report/CICD_Report.md                         |      2 +-
+ hw06/report/ai/prompt_log.md                       |    175 +
+ hw06/testcases/ai_generated/FR09/07_export.md      |     38 +-
+ hw06/testcases/ai_generated/FR09/07_items.json     |     21 +-
+ hw06/testcases/ai_generated/FR09/08_run.md         |    382 +
+ hw06/testcases/audited/FR09_audited.md             |     18 +-
+ 16 files changed, 1001222 insertions(+), 37 deletions(-)
+
+commit 7282667c0c7fb5b82d1fbe2839cc50709376e241
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 13:59:31 +0700
+
+    export(hw06): export audited FR-09 tests to Postman collection
+
+ ...120409_HW06_API_Testing.postman_collection.json | 6902 +++++++++++++++++++-
+ hw06/report/CICD_Report.md                         |    2 +-
+ hw06/report/ai/prompt_log.md                       |   48 +
+ hw06/testcases/ai_generated/FR09/07_export.md      |  103 +
+ hw06/testcases/ai_generated/FR09/07_items.json     | 6901 +++++++++++++++++++
+ 5 files changed, 13954 insertions(+), 2 deletions(-)
+
+commit fde58c1c3dbbc14fcf594df0722d74612a48fc4d
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 13:45:32 +0700
+
+    audit(hw06): audit FR-09 tests and add student test cases
+
+ hw06/testcases/audited/FR09_audited.md | 223 +++++++++++++++++++++++++++++++++
+ 1 file changed, 223 insertions(+)
+
+commit 558c003ae71ebe4acffdbb5979f7574752380d38
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 13:39:37 +0700
+
+    gen(hw06): generate FR-09 test cases with api-test-generator (stages 1-6)
+
+ hw06/report/ai/prompt_log.md                    | 353 ++++++++++++++++++++++++
+ hw06/testcases/ai_generated/FR09/01_analysis.md | 112 ++++++++
+ hw06/testcases/ai_generated/FR09/02_domain.md   | 100 +++++++
+ hw06/testcases/ai_generated/FR09/03_state.md    |  71 +++++
+ hw06/testcases/ai_generated/FR09/04_security.md |  76 +++++
+ hw06/testcases/ai_generated/FR09/05_schema.md   |  77 ++++++
+ hw06/testcases/ai_generated/FR09/06_summary.md  | 199 +++++++++++++
+ 7 files changed, 988 insertions(+)
+
+commit cf356c39d7acee42b1e56a15bae15d5f1a9c8613
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 12:46:13 +0700
+
+    ci(hw06): pin Node 24 and upgrade GitHub Actions to v7
+
+ .github/workflows/api-tests.yml   |  8 +++----
+ hw06/report/CICD_Report.md        | 20 ++++++++---------
+ hw06/report/ai/AI_Audit_Report.md |  8 +++----
+ hw06/report/ai/prompt_log.md      | 45 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 63 insertions(+), 18 deletions(-)
+
+commit 3bd71d0f2fb764609c3206a92576f4b028ba0f80
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 11:56:25 +0700
+
+    ci(hw06): add GitHub Actions Newman pipeline with FR-01 regression subset
+
+ .claude/skills/api-test-generator/SKILL.md         |     8 +-
+ .github/workflows/api-tests.yml                    |    64 +
+ hw06/agent-skill/README.md                         |     4 +-
+ hw06/agent-skill/api-test-generator/SKILL.md       |     8 +-
+ hw06/ci/regression_FR01.txt                        |    44 +
+ .../20261208-115044_fr01-regression/cli.txt        |   400 +
+ .../environment.json                               |    62 +
+ .../20261208-115044_fr01-regression/report.html    | 11000 +++++++
+ .../20261208-115044_fr01-regression/results.json   | 29535 +++++++++++++++++++
+ hw06/newman/run_newman.ps1                         |    16 +-
+ hw06/report/23120409_HW06_Report.md                |     2 +-
+ hw06/report/CICD_Report.md                         |   105 +-
+ hw06/report/ai/AI_Audit_Report.md                  |     1 +
+ hw06/report/ai/prompt_log.md                       |    77 +
+ 14 files changed, 41310 insertions(+), 16 deletions(-)
+
+commit cc59e4b334df774661dee3cf4ca63629d091c5fe
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 11:35:48 +0700
+
+    docs(hw06): fix prompt log table in report sections 4.1 and 5.1
+
+ hw06/report/23120409_HW06_Report.md | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+commit acc4f19ebce66b6c455cf41511dfb3c49e32c0a0
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 11:34:46 +0700
+
+    docs(hw06): audit FR-01 export and run artifacts
+
+ hw06/report/23120409_HW06_Report.md |  4 ++--
+ hw06/report/ai/AI_Audit_Report.md   |  9 ++++++---
+ hw06/report/ai/prompt_log.md        | 24 ++++++++++++++++++++++++
+ 3 files changed, 32 insertions(+), 5 deletions(-)
+
+commit 333c01dd47e672b24d302f56930cd778256949fa
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 11:26:24 +0700
+
+    bug(hw06): report FR-01 bugs with evidence and GitHub issues
+
+ hw06/evidence/bugs/FR-01/BUG-FR01-01.png       | Bin 0 -> 500491 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-01_repro.png | Bin 0 -> 252438 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-02.png       | Bin 0 -> 515516 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-02_repro.png | Bin 0 -> 253609 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-03.png       | Bin 0 -> 472654 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-03_repro.png | Bin 0 -> 256649 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-04.png       | Bin 0 -> 471697 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-04_repro.png | Bin 0 -> 258155 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-05.png       | Bin 0 -> 501685 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-05_repro.png | Bin 0 -> 253681 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-06.png       | Bin 0 -> 395900 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-06_repro.png | Bin 0 -> 97617 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-07.png       | Bin 0 -> 506601 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-07_repro.png | Bin 0 -> 219873 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-08.png       | Bin 0 -> 398531 bytes
+ hw06/evidence/bugs/FR-01/BUG-FR01-08_repro.png | Bin 0 -> 88003 bytes
+ hw06/report/23120409_HW06_Report.md            |  39 +++-
+ hw06/report/Bug_Report.md                      | 245 +++++++++++++++++++++++--
+ hw06/testcases/audited/FR01_audited.md         | 135 ++++++++------
+ 19 files changed, 349 insertions(+), 70 deletions(-)
+
+commit 90412f606d9f8fdcfcb3bc84bb42b8b9fb6dde85
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 10:21:07 +0700
+
+    exec(hw06): run FR-01 tests with Newman
+
+ hw06/newman/reports/20261208-093537_fr01/cli.txt   |   1025 +
+ .../reports/20261208-093537_fr01/environment.json  |     62 +
+ .../reports/20261208-093537_fr01/report.html       |  24438 ++
+ .../reports/20261208-093537_fr01/results.json      | 223015 ++++++++++++++++++
+ hw06/report/ai/prompt_log.md                       |     99 +
+ hw06/testcases/ai_generated/FR01/08_run.md         |    183 +
+ 6 files changed, 248822 insertions(+)
+
+commit 0775e84c53208e5eb9b48e8be8ebdf41bdf8a7c3
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 09:30:12 +0700
+
+    extend(hw06): add student test cases for FR-01 and re-export
+
+ ...120409_HW06_API_Testing.postman_collection.json | 374 +++++++++++++++++++++
+ hw06/report/23120409_HW06_Report.md                |   9 +-
+ hw06/report/ai/prompt_log.md                       |  47 +++
+ hw06/testcases/ai_generated/FR01/07_export.md      |  39 ++-
+ hw06/testcases/ai_generated/FR01/07_items.json     | 374 +++++++++++++++++++++
+ hw06/testcases/audited/FR01_audited.md             |   6 +
+ 6 files changed, 839 insertions(+), 10 deletions(-)
+
+commit 7664f104f80ccc5ea1f8a025f283c2e5ddd9b5a9
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 09:20:15 +0700
+
+    audit(hw06): audit FR-01 tests and export VALID+INCOMPLETE in skill
+
+ .claude/skills/api-test-generator/SKILL.md         |    2 +-
+ hw06/agent-skill/README.md                         |    2 +-
+ hw06/agent-skill/api-test-generator/SKILL.md       |    2 +-
+ ...120409_HW06_API_Testing.postman_collection.json | 3097 +++++++++++++++++++-
+ hw06/report/23120409_HW06_Report.md                |   59 +-
+ hw06/report/ai/AI_Audit_Report.md                  |   15 +-
+ hw06/report/ai/prompt_log.md                       |   71 +
+ hw06/testcases/README.md                           |    2 +-
+ hw06/testcases/ai_generated/FR01/07_export.md      |  104 +
+ hw06/testcases/ai_generated/FR01/07_items.json     | 3059 +++++++++++++++++++
+ hw06/testcases/audited/FR01_audited.md             |  195 ++
+ 11 files changed, 6576 insertions(+), 32 deletions(-)
+
+commit a00ea1ac565c94b118f9b30cc97d44e1784c4b4b
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-08 08:36:20 +0700
+
+    gen(hw06): generate FR-01 test cases with api-test-generator (stages 1-6)
+
+ hw06/report/ai/prompt_log.md                    | 370 ++++++++++++++++++++++++
+ hw06/testcases/ai_generated/FR01/01_analysis.md | 100 +++++++
+ hw06/testcases/ai_generated/FR01/02_domain.md   | 125 ++++++++
+ hw06/testcases/ai_generated/FR01/03_state.md    |  65 +++++
+ hw06/testcases/ai_generated/FR01/04_security.md |  93 ++++++
+ hw06/testcases/ai_generated/FR01/05_schema.md   | 122 ++++++++
+ hw06/testcases/ai_generated/FR01/06_summary.md  | 192 ++++++++++++
+ 7 files changed, 1067 insertions(+)
+
+commit 6547efffa8910ecc67c2d4b33d1a5f09e2a62e3d
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-07 23:41:53 +0700
+
+    skill(hw06): add api-test-generator skill with export and run tools
+
+ .claude/skills/api-test-generator/SKILL.md         | 149 ++++++++++
+ .../api-test-generator/reference/templates.md      | 304 +++++++++++++++++++++
+ .../api-test-generator/scripts/merge_folder.js     | 104 +++++++
+ .../api-test-generator/scripts/summarize_run.js    | 126 +++++++++
+ hw06/agent-skill/README.md                         |  41 ++-
+ hw06/agent-skill/api-test-generator/SKILL.md       | 149 ++++++++++
+ .../api-test-generator/reference/templates.md      | 304 +++++++++++++++++++++
+ .../api-test-generator/scripts/merge_folder.js     | 104 +++++++
+ .../api-test-generator/scripts/summarize_run.js    | 126 +++++++++
+ hw06/newman/run_newman.ps1                         |   7 +-
+ hw06/report/ai/AI_Audit_Report.md                  |   9 +-
+ hw06/report/ai/prompt_log.md                       | 272 ++++++++++++++++++
+ hw06/testcases/README.md                           |  31 ++-
+ 13 files changed, 1712 insertions(+), 14 deletions(-)
+
+commit d5fbbe609c4b0b5766ee365390052a83b0f0924f
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-07 22:47:44 +0700
+
+    chore(hw06): set up Postman collection, environment and Newman runner
+
+ .../x-student-id/postman_console_check.png         | Bin 0 -> 380868 bytes
+ hw06/newman/run_newman.ps1                         |  46 ++++++++
+ ...120409_HW06_API_Testing.postman_collection.json | 128 +++++++++++++++++++++
+ .../23120409_HW06_local.postman_environment.json   |  17 +++
+ hw06/report/23120409_HW06_Report.md                |  14 ++-
+ hw06/report/ai/AI_Audit_Report.md                  |   5 +-
+ hw06/report/ai/prompt_log.md                       |  49 ++++++++
+ 7 files changed, 254 insertions(+), 5 deletions(-)
+
+commit 66f585d986a18f573a5376a0a37c7a8037b09999
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-07 22:22:39 +0700
+
+    feat(hw06): init submission skeleton
+
+ hw06/README.md                         | 102 +++++++++++++++
+ hw06/agent-skill/README.md             |  29 +++++
+ hw06/agent-skill/design/.gitkeep       |   0
+ hw06/evidence/bugs/.gitkeep            |   0
+ hw06/evidence/cicd/.gitkeep            |   0
+ hw06/evidence/postman/.gitkeep         |   0
+ hw06/evidence/x-student-id/.gitkeep    |   0
+ hw06/newman/.gitkeep                   |   0
+ hw06/postman/collections/.gitkeep      |   0
+ hw06/postman/data/.gitkeep             |   0
+ hw06/postman/environments/.gitkeep     |   0
+ hw06/report/23120409_HW06_Report.md    | 226 +++++++++++++++++++++++++++++++++
+ hw06/report/Bug_Report.md              |  35 +++++
+ hw06/report/CICD_Report.md             |  39 ++++++
+ hw06/report/ai/AI_Audit_Report.md      |  84 ++++++++++++
+ hw06/report/ai/AI_Critique_Report.md   |  27 ++++
+ hw06/report/ai/AI_Disclosure_Form.md   |  96 ++++++++++++++
+ hw06/report/ai/AI_Privacy_Checklist.md |  57 +++++++++
+ hw06/report/ai/prompt_log.md           | 157 +++++++++++++++++++++++
+ hw06/testcases/README.md               |  24 ++++
+ 20 files changed, 876 insertions(+)
+
+commit 85af3ba875c88283615e22cb108f13e2fccaf0e9
+Author: ttbhanh-hcmus <ttbhanh@hcmus.edu.vn>
+Date:   2026-05-15 08:30:35 +0700
+
+    first upload
+
+ README.md                                 |  290 +-
+ api_specification.md                      |  214 +
+ backend/database.js                       |  119 +
+ backend/database.sqlite                   |  Bin 0 -> 36864 bytes
+ backend/package-lock.json                 | 1663 ++++++
+ backend/package.json                      |   20 +
+ backend/server.js                         |  572 ++
+ backend/test_profile.js                   |    8 +
+ frontend-admin/.gitignore                 |   24 +
+ frontend-admin/README.md                  |   16 +
+ frontend-admin/eslint.config.js           |   21 +
+ frontend-admin/index.html                 |   13 +
+ frontend-admin/package-lock.json          | 3681 ++++++++++++
+ frontend-admin/package.json               |   32 +
+ frontend-admin/postcss.config.js          |    6 +
+ frontend-admin/public/favicon.svg         |    1 +
+ frontend-admin/public/icons.svg           |   24 +
+ frontend-admin/src/App.css                |  184 +
+ frontend-admin/src/App.jsx                |  922 +++
+ frontend-admin/src/assets/hero.png        |  Bin 0 -> 13057 bytes
+ frontend-admin/src/assets/react.svg       |    1 +
+ frontend-admin/src/assets/vite.svg        |    1 +
+ frontend-admin/src/index.css              |    8 +
+ frontend-admin/src/main.jsx               |   10 +
+ frontend-admin/tailwind.config.js         |   11 +
+ frontend-admin/vite.config.js             |   11 +
+ frontend-mobile/.gitignore                |   41 +
+ frontend-mobile/App.js                    | 1300 +++++
+ frontend-mobile/app.json                  |   29 +
+ frontend-mobile/assets/adaptive-icon.png  |  Bin 0 -> 17547 bytes
+ frontend-mobile/assets/favicon.png        |  Bin 0 -> 1466 bytes
+ frontend-mobile/assets/icon.png           |  Bin 0 -> 22380 bytes
+ frontend-mobile/assets/splash-icon.png    |  Bin 0 -> 17547 bytes
+ frontend-mobile/index.js                  |    8 +
+ frontend-mobile/package-lock.json         | 8773 +++++++++++++++++++++++++++++
+ frontend-mobile/package.json              |   18 +
+ frontend-web/.gitignore                   |   24 +
+ frontend-web/README.md                    |   16 +
+ frontend-web/eslint.config.js             |   21 +
+ frontend-web/index.html                   |   13 +
+ frontend-web/package-lock.json            | 3681 ++++++++++++
+ frontend-web/package.json                 |   32 +
+ frontend-web/postcss.config.js            |    6 +
+ frontend-web/public/favicon.svg           |    1 +
+ frontend-web/public/icons.svg             |   24 +
+ frontend-web/src/App.css                  |  184 +
+ frontend-web/src/App.jsx                  |   71 +
+ frontend-web/src/assets/hero.png          |  Bin 0 -> 13057 bytes
+ frontend-web/src/assets/react.svg         |    1 +
+ frontend-web/src/assets/vite.svg          |    1 +
+ frontend-web/src/context/AuthContext.jsx  |   50 +
+ frontend-web/src/context/CartContext.jsx  |   36 +
+ frontend-web/src/index.css                |   14 +
+ frontend-web/src/main.jsx                 |   10 +
+ frontend-web/src/pages/Cart.jsx           |   79 +
+ frontend-web/src/pages/Checkout.jsx       |  151 +
+ frontend-web/src/pages/ForgotPassword.jsx |  100 +
+ frontend-web/src/pages/Home.jsx           |  116 +
+ frontend-web/src/pages/Login.jsx          |   69 +
+ frontend-web/src/pages/ProductDetail.jsx  |   73 +
+ frontend-web/src/pages/Profile.jsx        |  217 +
+ frontend-web/src/pages/Register.jsx       |   83 +
+ frontend-web/tailwind.config.js           |   11 +
+ frontend-web/vite.config.js               |    7 +
+ run_servers.sh                            |    5 +
+ setup_guide.md                            |  117 +
+ 66 files changed, 23232 insertions(+), 2 deletions(-)
+
+commit 2f9bf2bab45855abf211377a5d5eba10031649e3
+Author: Hanh Tran <ttbhanh@fit.hcmus.edu.vn>
+Date:   2026-05-15 08:27:44 +0700
+
+    Initial commit
+
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
