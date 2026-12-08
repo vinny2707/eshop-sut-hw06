@@ -11,7 +11,9 @@ testcases/
 │   ├── FR01_audited.md          Copy từ ai_generated/FR01/06_summary.md, gán nhãn, sửa, thêm TC-FR01-EXT-NN
 │   ├── FR09_audited.md
 │   └── FR17_audited.md
-└── 23120409_HW06_TestCases.xlsx File nộp: sheet FR01, FR09, FR17 và sheet Summary, tổng hợp từ audited/ (_TODO_)
+├── scripts/
+│   └── build_excel.py           Sinh file Excel từ audited/ + Bug_Report.md, đối chiếu báo cáo chính mục 8
+└── 23120409_HW06_TestCases.xlsx File nộp: sheet Summary, FR-01, FR-09, FR-17, Bugs (chạy lại: python hw06/testcases/scripts/build_excel.py)
 ```
 
 | Giai đoạn skill | File | Nội dung | ID |
@@ -30,6 +32,7 @@ testcases/
 | Cột | Ghi chú |
 | --- | --- |
 | ID | `TC-FR01-NNN`; test sinh viên bổ sung: `TC-FR01-EXT-NN` |
+| ID tạm | ID ở giai đoạn 2–5 (`D-NN`, `ST-NN`, `SE-NN`, `SC-NN`); test EXT ghi `—` |
 | Nhóm kỹ thuật | Domain / State / Security / Schema |
 | Tiêu đề | |
 | Tiền điều kiện | Dữ liệu seed, token, trạng thái coupon |
@@ -39,7 +42,7 @@ testcases/
 | Nguồn gốc | AI / SV |
 | Nhãn audit | VALID / INVALID / INCOMPLETE |
 | Lý do audit | |
-| Kết quả chạy | Pass / Fail |
+| Kết quả chạy | Pass / Fail kèm status thực tế; ghi rõ test quan sát, không kết luận, tiền điều kiện không đạt |
 | Bug ID | |
 
 `07_items.json` là mảng request Postman v2.1 do giai đoạn 7 sinh ra, được gộp vào folder FR của collection bằng `.claude/skills/api-test-generator/scripts/merge_folder.js`. Kết quả chạy giai đoạn 8 nằm trong `hw06/newman/reports/<thời điểm>_fr0x/` (`report.html`, `results.json`, `cli.txt`, `environment.json`).

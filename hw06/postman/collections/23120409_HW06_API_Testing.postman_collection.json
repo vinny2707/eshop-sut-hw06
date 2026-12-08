@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "9e3b2c71-2306-4a6d-8f10-23120409c006",
     "name": "23120409_HW06_API_Testing",
-    "description": "HW06 — API Testing on EShop (MSSV 23120409). APIs: FR-01 POST /api/register, FR-09 POST /api/apply-coupon, FR-17 /api/admin/coupons + GET /api/coupons.\n\nCollection-level pre-request script adds header `X-Student-Id: {{studentId}}` to every request and logs it to the console. Folder `00 Setup` logs in the seed admin and user accounts and stores their tokens.\n\nNote: the backend drops and re-seeds the database on every start, and three wrong logins in a row lock the account for 3 minutes, so Setup must use the correct seed credentials.",
+    "description": "HW06 — API Testing on EShop (MSSV 23120409). APIs: FR-01 POST /api/register, FR-09 POST /api/apply-coupon, FR-17 /api/admin/coupons + GET /api/coupons.\n\nCollection-level pre-request script adds header `X-Student-Id: {{studentId}}` to every request and logs it to the console. Folder `00 Setup` logs in the seed admin and user accounts and stores their tokens.\n\nNote: the backend drops and re-seeds the database on every start, and three wrong logins in a row lock the account for 30 seconds (README FR-02), so Setup must use the correct seed credentials.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "event": [
