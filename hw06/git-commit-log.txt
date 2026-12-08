@@ -1,3 +1,30 @@
+commit dad87bf4ba8dfb828df30e8c94a843484786d41a
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-09 04:40:39 +0700
+
+    docs(hw06): add PDF exports of main report, bug, CI/CD and AI documents
+
+ hw06/report/23120409_HW06_Report.pdf    | Bin 0 -> 735071 bytes
+ hw06/report/Bug_Report.pdf              | Bin 0 -> 6049413 bytes
+ hw06/report/CICD_Report.pdf             | Bin 0 -> 322067 bytes
+ hw06/report/ai/AI_Audit_Report.pdf      | Bin 0 -> 311232 bytes
+ hw06/report/ai/AI_Critique_Report.pdf   | Bin 0 -> 67575 bytes
+ hw06/report/ai/AI_Disclosure_Form.pdf   | Bin 0 -> 120668 bytes
+ hw06/report/ai/AI_Privacy_Checklist.pdf | Bin 0 -> 94823 bytes
+ hw06/report/ai/prompt_log.pdf           | Bin 0 -> 1205905 bytes
+ 8 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 79f236a2e69da7dba85c6263e1b43fa8353ad440
+Author: vinny2707 <khacvuong2707@gmail.com>
+Date:   2026-12-09 04:34:48 +0700
+
+    docs(hw06): add git commit log; mark FR-17 export 2 approved
+
+ hw06/README.md                                |   2 +-
+ hw06/git-commit-log.txt                       | 633 ++++++++++++++++++++++++++
+ hw06/testcases/ai_generated/FR17/07_export.md |   2 +-
+ 3 files changed, 635 insertions(+), 2 deletions(-)
+
 commit 28e0930fc138825a04a0373c51eaf346e44d007a
 Author: vinny2707 <khacvuong2707@gmail.com>
 Date:   2026-12-09 04:28:37 +0700
