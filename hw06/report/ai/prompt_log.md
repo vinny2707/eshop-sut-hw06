@@ -1063,3 +1063,27 @@ Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generat
 
 - File: `hw06/testcases/ai_generated/FR01/08_run.md` đã duyệt (2026-12-08 10:19). Giai đoạn 1 → 8 của FR-01 hoàn tất.
 - Việc còn lại thuộc người dùng: cập nhật cột Kết quả chạy / Bug ID trong `audited/FR01_audited.md`, quyết định tạo GitHub Issue cho B1–B5.
+
+## AI-037
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 11:27 (UTC+07:00)
+
+**Loại:** Sửa file — AI Audit Report, thêm mục audit cho sửa skill, export và run FR-01.
+
+### Prompt
+
+````text
+điền audit cho các bước làm trong phần này đi bạn
+````
+
+### Hành động công cụ
+
+Đọc `report/ai/AI_Audit_Report.md`, prompt log AI-027 → AI-036, mục "Phản hồi người duyệt" của `ai_generated/FR01/08_run.md` và `report/Bug_Report.md`; thêm 3 dòng vào bảng mục 3 và cập nhật bảng tổng kết mục 4.
+
+### Output (tóm tắt)
+
+- File: `hw06/report/ai/AI_Audit_Report.md`.
+- ART-007 (AI-028, sửa SKILL.md giai đoạn 7): VALID. ART-008 (AI-029 → AI-032, export FR-01): VALID. ART-009 (AI-033 → AI-036, run FR-01): INCOMPLETE — EXT-01 và TC-FR01-031 ghi Pass mà không nêu là không kết luận được, bỏ sót stack trace ở TC-FR01-029, B1 gộp quá thô (SV tách thành BUG-FR01-01 → 04).
+- Mục 4: 9 artifact — 4 VALID (44 %), 0 INVALID, 5 INCOMPLETE (56 %).
