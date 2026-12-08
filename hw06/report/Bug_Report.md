@@ -5,9 +5,13 @@
 | MSSV / Họ tên | 23120409 — Nguyễn Khắc Vượng |
 | GitHub Issues | [vinny2707/eshop-sut-hw06/issues](https://github.com/vinny2707/eshop-sut-hw06/issues) |
 | SUT / môi trường | Backend commit `85af3ba`, `http://localhost:3000`, Node.js v24.22.3, SQLite; Postman 12.40.0, Newman 6.2.3 |
-| Tổng số bug | 8 (FR-01) |
+| Tổng số bug | 12 (FR-01: 8, FR-09: 4) |
 
-Bằng chứng chạy: `hw06/newman/reports/20261208-093537_fr01/` (`report.html`, `results.json`, `cli.txt`; host `VINNY2707`, 2026-12-08 09:35:37, backend vừa khởi động lại). Request/response dưới đây chép từ `results.json` của lần chạy này; header `X-Student-Id: 23120409` có ở mọi request (gắn bởi pre-request script cấp collection). Oracle: `README.md` (FR-xx, SEC-xx); chỗ lệch với `api_specification.md` ghi ở báo cáo chính mục 2.3.
+Bằng chứng chạy (`report.html`, `results.json`, `cli.txt`; host `VINNY2707`, backend vừa khởi động lại trước mỗi lần chạy):
+- FR-01: `hw06/newman/reports/20261208-093537_fr01/` (2026-12-08 09:35:37).
+- FR-09: `hw06/newman/reports/20261208-141833_fr09/` (2026-12-08 14:18:33, lần chạy 2 sau khi sửa 3 test trong bản audit; lần chạy 1 `20261208-140339_fr09` cho cùng kết quả với các test bên dưới).
+
+Request/response dưới đây chép từ `results.json` của các lần chạy này (token rút gọn); header `X-Student-Id: 23120409` có ở mọi request (gắn bởi pre-request script cấp collection). Oracle: `README.md` (FR-xx, SEC-xx); chỗ lệch với `api_specification.md` ghi ở báo cáo chính mục 2.3.
 
 | ID | Tên bug | API | Loại | Severity | TC phát hiện | AI bỏ sót? | GitHub Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +22,11 @@ Bằng chứng chạy: `hw06/newman/reports/20261208-093537_fr01/` (`report.html
 | BUG-FR01-05 | Đăng ký không kiểm tra email trùng | `POST /api/register` | Business rule | High | TC-FR01-030, 048 | Không | [#5](https://github.com/vinny2707/eshop-sut-hw06/issues/5) |
 | BUG-FR01-06 | Mật khẩu lưu dạng plaintext, login trả về mật khẩu gốc | `POST /api/login` | Security (SEC-01) | Critical | TC-FR01-037 | Không | [#6](https://github.com/vinny2707/eshop-sut-hw06/issues/6) |
 | BUG-FR01-07 | API admin chấp nhận token của user thường | `GET /api/admin/users` | Security (SEC-03) | Critical | TC-FR01-043 | Không | [#7](https://github.com/vinny2707/eshop-sut-hw06/issues/7) |
-| BUG-FR01-08 | Lỗi đầu vào trả trang lỗi HTML lộ stack trace (500 khi body không phải JSON) | `POST /api/register` | Error handling / Information disclosure | Medium | TC-FR01-EXT-05, 029 | Có | [#8](https://github.com/vinny2707/eshop-sut-hw06/issues/8) |
+| BUG-FR01-08 | Lỗi đầu vào trả trang lỗi HTML lộ stack trace (500 khi body không phải JSON) | `POST /api/register`, `POST /api/apply-coupon` | Error handling / Information disclosure | Medium | TC-FR01-EXT-05, 029; TC-FR09-016 | Có | [#8](https://github.com/vinny2707/eshop-sut-hw06/issues/8) |
+| BUG-FR09-01 | Công thức giảm theo phần trăm sai: `discount_amount` âm, `final_amount` lớn hơn tổng tiền | `POST /api/apply-coupon` | Business rule (tính tiền) | Critical | TC-FR09-001, 015, 020, 037, EXT-01, EXT-02, EXT-05 | Không | [#9](https://github.com/vinny2707/eshop-sut-hw06/issues/9) |
+| BUG-FR09-02 | Tổng đơn bằng đúng ngưỡng tối thiểu bị từ chối (`>` thay vì `>=`) | `POST /api/apply-coupon` | Business rule (biên) | Medium | TC-FR09-003, 005, 007 | Không | [#10](https://github.com/vinny2707/eshop-sut-hw06/issues/10) |
+| BUG-FR09-03 | Áp mã giảm giá không cần JWT hợp lệ | `POST /api/apply-coupon` | Security (SEC-02) | High | TC-FR09-028 → 032, EXT-03 | Không | [#11](https://github.com/vinny2707/eshop-sut-hw06/issues/11) |
+| BUG-FR09-04 | Không kiểm kiểu / giá trị `total_amount` (chuỗi được nhận, `1e400` trả `null`) | `POST /api/apply-coupon` | Validation | Medium | TC-FR09-014, EXT-04 | Không | [#12](https://github.com/vinny2707/eshop-sut-hw06/issues/12) |
 
 ---
 
@@ -226,7 +234,7 @@ Bằng chứng chạy: `hw06/newman/reports/20261208-093537_fr01/` (`report.html
 ## BUG-FR01-08 — Lỗi đầu vào trả trang lỗi HTML lộ stack trace
 
 - **API / endpoint:** `POST /api/register`
-- **TC phát hiện:** TC-FR01-EXT-05 (`Content-Type: text/plain` → 500); TC-FR01-029 (JSON sai cú pháp → 400 đúng mã nhưng body là stack trace)
+- **TC phát hiện:** TC-FR01-EXT-05 (`Content-Type: text/plain` → 500); TC-FR01-029 (JSON sai cú pháp → 400 đúng mã nhưng body là stack trace); TC-FR09-016 (JSON sai cú pháp ở `POST /api/apply-coupon`, cùng triệu chứng)
 - **Yêu cầu vi phạm:** Lỗi đầu vào phải được xử lý như lỗi client (4xx), không trả 5xx (quy ước HTTP; `api_specification.md` không mô tả body lỗi — GAP-05). Body lộ đường dẫn mã nguồn và tên thư viện của server
 - **Tiền điều kiện:** Backend vừa khởi động
 - **Request:** (TC-FR01-EXT-05)
@@ -250,7 +258,138 @@ Bằng chứng chạy: `hw06/newman/reports/20261208-093537_fr01/` (`report.html
 
   TC-FR01-029 (body `{"name": "Nguyen Van A", "email": `) nhận 400 với `<pre>SyntaxError: Unexpected end of JSON input at JSON.parse … body-parser\lib\types\json.js:72:19 …</pre>`.
 
+  Cùng lỗi ở FR-09: TC-FR09-016 gửi `POST /api/apply-coupon` với body `{"code": "SAVE10", "total_amount": 500000,` → 400, `Content-Type: text/html`, body `<pre>SyntaxError: Expected double-quoted property name in JSON at position 42 … at parse (…\backend\node_modules\body-parser\lib\types\json.js:72:19) …</pre>`. Lỗi nằm ở tầng xử lý body chung của server nên được gộp vào bug này, không tạo bug mới.
+
 - **Severity / Priority:** Medium / P2 — server lỗi khi nhận body không phải JSON; stack trace lộ cấu trúc thư mục, file và dòng code, giúp kẻ tấn công dò hệ thống
 - **AI bỏ sót?** Có — AI luôn gửi đúng `Content-Type: application/json`, và TC-FR01-029 của AI chỉ kiểm status nên pass dù body lộ stack trace. Bug do test bổ sung EXT-05 của sinh viên phát hiện
 - **Bằng chứng tái hiện (Postman):** ![BUG-FR01-08 repro](../evidence/bugs/FR-01/BUG-FR01-08_repro.png)
 - **Bằng chứng GitHub Issue:** ![BUG-FR01-08](../evidence/bugs/FR-01/BUG-FR01-08.png)
+
+## BUG-FR09-01 — Công thức giảm theo phần trăm sai: `discount_amount` âm, `final_amount` lớn hơn tổng tiền
+
+- **API / endpoint:** `POST /api/apply-coupon`
+- **TC phát hiện:** TC-FR09-001 (`SAVE10`, 500 000), 015 (thiếu `user_id`), 020 (áp lại sau một lần bị từ chối), 037 (field thừa), EXT-01 (`user_id` không tồn tại), EXT-02 (SQLi trong `user_id`), EXT-05 (tổng 333 333). Cùng giá trị sai xuất hiện trong body của 014, 018, 028 → 032 và EXT-03
+- **Yêu cầu vi phạm:** README FR-09 — "Loại `percent`: `discount_amount = total × discount_value / 100`"; "`final_amount = total - discount_amount`"
+- **Tiền điều kiện:** Backend vừa khởi động; user mới `d01` (đăng ký + đăng nhập), chưa dùng `SAVE10` (`percent` 10 %, ngưỡng 300 000)
+- **Request:** (TC-FR09-001)
+
+  ```http
+  POST http://localhost:3000/api/apply-coupon
+  Content-Type: application/json
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9s…
+  X-Student-Id: 23120409
+
+  {"code": "SAVE10", "total_amount": 500000, "user_id": 3}
+  ```
+
+- **Kỳ vọng:** 200, `discount_amount` = 500 000 × 10 / 100 = 50 000, `final_amount` = 450 000
+- **Thực tế:** 200, giá trị sai: `final_amount` = 500 000 × 10 = 5 000 000 (gấp 10 lần tổng), `discount_amount` = 500 000 − 5 000 000 = −4 500 000
+
+  ```json
+  {"success": true, "coupon_id": 1, "discount_amount": -4500000, "final_amount": 5000000, "message": "Áp dụng thành công! Giảm 10%"}
+  ```
+
+  TC-FR09-EXT-05 (tổng 333 333) cho cùng quy luật: `discount_amount` −2 999 997, `final_amount` 3 333 330. Mã `fixed` tính đúng (TC-FR09-004: `VIP100`, 300 001 → 100 000 / 200 001; TC-FR09-022: coupon fixed 10 000, 100 000 → 10 000 / 90 000), nên lỗi chỉ ở nhánh `percent`.
+
+- **Severity / Priority:** Critical / P1 — mọi mã giảm theo phần trăm làm số tiền phải trả tăng gấp `discount_value` lần thay vì giảm; nếu checkout dùng kết quả này, khách bị tính sai tiền
+- **AI bỏ sót?** Không — TC-FR09-001 (test Domain cơ bản của AI) phát hiện; EXT-05 xác nhận với giá trị không nguyên (tổng giảm + còn lại vẫn bằng tổng tiền, chỉ giá trị giảm sai)
+- **Bằng chứng tái hiện (Newman htmlextra report):** request ![BUG-FR09-01 request](../evidence/bugs/FR-09/BUG-FR09-01_request.png) response ![BUG-FR09-01 response](../evidence/bugs/FR-09/BUG-FR09-01_response.png)
+- **Bằng chứng GitHub Issue:** ![BUG-FR09-01](../evidence/bugs/FR-09/BUG-FR09-01.png)
+
+## BUG-FR09-02 — Tổng đơn bằng đúng ngưỡng tối thiểu bị từ chối
+
+- **API / endpoint:** `POST /api/apply-coupon`
+- **TC phát hiện:** TC-FR09-003 (`VIP100`, tổng 300 000 = ngưỡng), 005 (`SAVE10`, 300 000), 007 (`BIGBUY`, 500 000). Trong lần chạy 1, bug này còn làm bước chuẩn bị của TC-FR09-017 thất bại (đã đổi sang tổng 300 001 để tách C5 khỏi C3)
+- **Yêu cầu vi phạm:** README FR-09 C3 — "Tổng đơn hàng **>= (lớn hơn hoặc bằng)** `min_order_amount`"
+- **Tiền điều kiện:** Backend vừa khởi động; user mới `d03` (đăng ký + đăng nhập), chưa dùng `VIP100` (`fixed` 100 000, ngưỡng 300 000, 2 lần/người)
+- **Request:** (TC-FR09-003)
+
+  ```http
+  POST http://localhost:3000/api/apply-coupon
+  Content-Type: application/json
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwicm9s…
+  X-Student-Id: 23120409
+
+  {"code": "VIP100", "total_amount": 300000, "user_id": 5}
+  ```
+
+- **Kỳ vọng:** 200, `discount_amount` = 100 000, `final_amount` = 200 000
+- **Thực tế:** 400
+
+  ```json
+  {"error": "Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"}
+  ```
+
+  Cùng mã với tổng 300 001 (TC-FR09-004) → 200, 100 000 / 200 001; tổng 299 999 (TC-FR09-002) → 400. Server so sánh `total > min_order_amount` thay vì `>=`.
+
+- **Severity / Priority:** Medium / P2 — khách có đơn đúng bằng ngưỡng (giá trị tròn, thường gặp) bị từ chối mã hợp lệ; thông báo lỗi còn mâu thuẫn ("chưa đủ 300,000 ₫" khi tổng đúng 300 000)
+- **AI bỏ sót?** Không — AI lập biên ngưỡng − 1 / ngưỡng / ngưỡng + 1 cho cả 3 mã mẫu (002 → 007)
+- **Bằng chứng tái hiện (Newman htmlextra report):** request ![BUG-FR09-02 request](../evidence/bugs/FR-09/BUG-FR09-02_request.png) response ![BUG-FR09-02 response](../evidence/bugs/FR-09/BUG-FR09-02_response.png)
+- **Bằng chứng GitHub Issue:** ![BUG-FR09-02](../evidence/bugs/FR-09/BUG-FR09-02.png)
+
+## BUG-FR09-03 — Áp mã giảm giá không cần JWT hợp lệ
+
+- **API / endpoint:** `POST /api/apply-coupon`
+- **TC phát hiện:** TC-FR09-028 (không có header `Authorization`), 029 (token rác), 030 (sửa chữ ký), 031 (`alg: none`), 032 (`Bearer ` với token rỗng), EXT-03 (token của user đã bị admin xóa). Hệ quả: không kiểm được user có được xác định từ token hay không (GAP-04) — phần này của TC-FR09-015, EXT-01 là "không kết luận"
+- **Yêu cầu vi phạm:** README FR-09 C4 — "Người dùng phải có JWT Token hợp lệ"; SEC-02 — "Các API có tính bảo mật phải yêu cầu JWT Token hợp lệ" (spec 5.1 không ghi header — GAP-09, theo README)
+- **Tiền điều kiện:** Backend vừa khởi động; user mới `se01` đã đăng ký (lấy `id` 20), không đăng nhập
+- **Request:** (TC-FR09-028)
+
+  ```http
+  POST http://localhost:3000/api/apply-coupon
+  Content-Type: application/json
+  X-Student-Id: 23120409
+
+  {"code": "SAVE10", "total_amount": 500000, "user_id": 20}
+  ```
+
+- **Kỳ vọng:** 401 (quy ước HTTP; README không nêu mã), không có `discount_amount`
+- **Thực tế:** 200, mã được áp như với user đã đăng nhập
+
+  ```json
+  {"success": true, "coupon_id": 1, "discount_amount": -4500000, "final_amount": 5000000, "message": "Áp dụng thành công! Giảm 10%"}
+  ```
+
+  Các token không hợp lệ đều cho cùng kết quả 200: token rác (029), token đổi một ký tự chữ ký (030), token header `{"alg":"none","typ":"JWT"}` không chữ ký (031), header `Authorization: Bearer ` rỗng (032). TC-FR09-EXT-03: admin xóa user `id` 33 (`DELETE /api/admin/users/33` → 200 `{"message":"User deleted"}`), sau đó token cũ của user này vẫn áp được `SAVE10` (200).
+
+- **Severity / Priority:** High / P1 — người không đăng nhập (hoặc tài khoản đã bị xóa) vẫn dùng được chức năng chỉ dành cho người dùng đã đăng nhập; vì user lấy từ `user_id` trong body, giới hạn lượt dùng (C5) không thể gắn với người gọi thật
+- **AI bỏ sót?** Không — 5 test Security của AI (028 → 032) phát hiện; EXT-03 bổ sung trường hợp token thật của user không còn tồn tại
+- **Bằng chứng tái hiện (Newman htmlextra report):** request ![BUG-FR09-03 request](../evidence/bugs/FR-09/BUG-FR09-03_request.png) response ![BUG-FR09-03 response](../evidence/bugs/FR-09/BUG-FR09-03_response.png)
+- **Bằng chứng GitHub Issue:** ![BUG-FR09-03](../evidence/bugs/FR-09/BUG-FR09-03.png)
+
+## BUG-FR09-04 — Không kiểm kiểu / giá trị `total_amount`
+
+- **API / endpoint:** `POST /api/apply-coupon`
+- **TC phát hiện:** TC-FR09-014 (`total_amount` là chuỗi `"500000"`), EXT-04 (`total_amount` = `1e400`, JavaScript đọc thành `Infinity`)
+- **Yêu cầu vi phạm:** `api_specification.md` mục 5.1 — `total_amount` là số; diễn giải DG-06 (giá trị sai kiểu hoặc không hợp lệ phải bị từ chối, 400); response phải trả giá trị tiền (`discount_amount`, `final_amount`)
+- **Tiền điều kiện:** Backend vừa khởi động; user mới `d16` (đăng ký + đăng nhập), chưa dùng `SAVE10`
+- **Request:** (TC-FR09-014)
+
+  ```http
+  POST http://localhost:3000/api/apply-coupon
+  Content-Type: application/json
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTIsInJv…
+  X-Student-Id: 23120409
+
+  {"code": "SAVE10", "total_amount": "500000", "user_id": 12}
+  ```
+
+- **Kỳ vọng:** 400, không có `discount_amount`
+- **Thực tế:** 200, chuỗi được nhận và tính như số (giá trị sai do BUG-FR09-01)
+
+  ```json
+  {"success": true, "coupon_id": 1, "discount_amount": -4500000, "final_amount": 5000000, "message": "Áp dụng thành công! Giảm 10%"}
+  ```
+
+  TC-FR09-EXT-04 (body thô `{"code": "SAVE10", "total_amount": 1e400, "user_id": 34}`) → 200, báo áp dụng thành công nhưng giá trị tiền là `null`:
+
+  ```json
+  {"success": true, "coupon_id": 1, "discount_amount": null, "final_amount": null, "message": "Áp dụng thành công! Giảm 10%"}
+  ```
+
+  Server vẫn từ chối đúng `total_amount` thiếu, bằng 0 hoặc âm (TC-FR09-013, 023, 024 → 400), nên lỗi chỉ ở phần kiểm kiểu và giá trị không hữu hạn.
+
+- **Severity / Priority:** Medium / P2 — client gửi sai kiểu vẫn nhận "thành công"; với giá trị cực lớn, response báo thành công nhưng không có số tiền, phía gọi có thể hiểu sai thành 0
+- **AI bỏ sót?** Không — TC-FR09-014 của AI phát hiện phần sai kiểu; EXT-04 của sinh viên bổ sung giá trị cực lớn (`Infinity` → `null`)
+- **Bằng chứng tái hiện (Newman htmlextra report):** request ![BUG-FR09-04 request](../evidence/bugs/FR-09/BUG-FR09-04_request.png) response ![BUG-FR09-04 response](../evidence/bugs/FR-09/BUG-FR09-04_response.png)
+- **Bằng chứng GitHub Issue:** ![BUG-FR09-04](../evidence/bugs/FR-09/BUG-FR09-04.png)
