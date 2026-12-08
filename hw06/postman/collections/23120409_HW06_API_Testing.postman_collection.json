@@ -32,7 +32,10 @@
     }
   ],
   "variable": [
-    { "key": "studentId", "value": "23120409" }
+    {
+      "key": "studentId",
+      "value": "23120409"
+    }
   ],
   "item": [
     {
@@ -61,15 +64,25 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
             }
           }
         },
@@ -95,15 +108,25 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
             }
           }
         }
@@ -112,7 +135,3065 @@
     {
       "name": "FR-01 Register",
       "description": "POST /api/register — test cases are added after the Generate / Audit / Extend steps.",
-      "item": []
+      "item": [
+        {
+          "name": "TC-FR01-001 Đăng ký hợp lệ với body cơ sở",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-001 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-001 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-001 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-001 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d01.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-002 Thiếu field name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-002 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-002 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-002 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"d02.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-003 name rỗng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-003 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-003 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-003 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"d03.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-004 name chỉ gồm khoảng trắng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-004 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-004 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-004 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"   \",\n  \"email\": \"d04.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-005 name sai kiểu (số)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-005 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-005 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-005 response là JSON', () => { pm.response.json(); });",
+                  "pm.test('TC-FR01-005 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": 12345,\n  \"email\": \"d05.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-006 Thiếu field email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-006 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-006 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-006 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-007 Email thiếu @",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-007 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-007 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-007 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d07.{{$timestamp}}domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-008 Email thiếu phần tên trước @",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-008 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-008 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-008 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"@d08{{$timestamp}}.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-009 Email thiếu domain sau @",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-009 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-009 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-009 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d09.{{$timestamp}}@\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-010 Email chứa khoảng trắng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-010 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-010 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-010 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d10 {{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-011 Thiếu field password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-011 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-011 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-011 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d11.{{$timestamp}}@domain.com\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-012 Mật khẩu 7 ký tự (min - 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-012 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-012 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-012 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d12.{{$timestamp}}@domain.com\",\n  \"password\": \"Abc12!x\",\n  \"confirm_password\": \"Abc12!x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-013 Mật khẩu 8 ký tự (min)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-013 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-013 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-013 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-013 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d13.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd12!x\",\n  \"confirm_password\": \"Abcd12!x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-014 Mật khẩu 9 ký tự (min + 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-014 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-014 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-014 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-014 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d14.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd123!x\",\n  \"confirm_password\": \"Abcd123!x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-015 Mật khẩu thiếu chữ hoa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-015 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-015 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-015 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d15.{{$timestamp}}@domain.com\",\n  \"password\": \"abcd123!\",\n  \"confirm_password\": \"abcd123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-016 Mật khẩu thiếu chữ thường",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-016 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-016 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-016 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d16.{{$timestamp}}@domain.com\",\n  \"password\": \"ABCD123!\",\n  \"confirm_password\": \"ABCD123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-017 Mật khẩu thiếu chữ số",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-017 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-017 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-017 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d17.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcdefg!\",\n  \"confirm_password\": \"Abcdefg!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-018 Mật khẩu chỉ có ký tự đặc biệt ngoài tập (#)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-018 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-018 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-018 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d19.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd123#\",\n  \"confirm_password\": \"Abcd123#\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-019 Mật khẩu có ký tự đặc biệt @",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-019 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-019 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-019 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-019 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d20.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd123@\",\n  \"confirm_password\": \"Abcd123@\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-020 Mật khẩu có ký tự đặc biệt $",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-020 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-020 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-020 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-020 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d21.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd123$\",\n  \"confirm_password\": \"Abcd123$\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-021 Mật khẩu có ký tự đặc biệt !",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-021 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-021 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-021 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-021 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d22.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd123!\",\n  \"confirm_password\": \"Abcd123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-022 Mật khẩu có ký tự đặc biệt %",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-022 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-022 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-022 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-022 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d23.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd123%\",\n  \"confirm_password\": \"Abcd123%\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-023 Mật khẩu có ký tự đặc biệt *",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-023 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-023 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-023 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-023 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d24.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd123*\",\n  \"confirm_password\": \"Abcd123*\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-024 Mật khẩu có ký tự đặc biệt ?",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-024 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-024 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-024 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-024 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d25.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd123?\",\n  \"confirm_password\": \"Abcd123?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-025 Mật khẩu có ký tự đặc biệt &",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-025 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-025 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-025 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-025 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d26.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd123&\",\n  \"confirm_password\": \"Abcd123&\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-026 Thiếu field confirm_password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-026 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-026 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-026 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d27.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-027 confirm_password khác password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-027 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-027 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-027 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d28.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-028 confirm_password chỉ khác hoa thường",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-028 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-028 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-028 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"d29.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-029 Body JSON sai cú pháp",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-029 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-029 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Nguyen Van A\", \"email\": ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-030 Đăng ký trùng email tài khoản mặc định",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-030 status thuộc [400, 409]', () => pm.expect(pm.response.code).to.be.oneOf([400, 409]));",
+                  "pm.test('TC-FR01-030 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-030 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"test@eshop.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-031 Đăng ký email st04",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc031_pre_ok', 'no');",
+                  "pm.collectionVariables.set('st04Email', 'st04.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-031 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc031_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{st04Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-031 Email trùng khác hoa thường (quan sát OPEN-01)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('st04EmailUpper', String(pm.collectionVariables.get('st04Email')).toUpperCase());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc031_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-031 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-031 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-031 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "  pm.test('TC-FR01-031 quan sát OPEN-01: status ' + pm.response.code + ' (không có kỳ vọng cứng)', () => {});",
+                  "  console.log('TC-FR01-031 OPEN-01 status', pm.response.code, pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{st04EmailUpper}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-032 Đăng ký bị từ chối (thiếu chữ hoa)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc032_pre_ok', 'no');",
+                  "pm.collectionVariables.set('st05Email', 'st05.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-032 status 400', () => pm.response.to.have.status(400));",
+                  "if (pm.response.code === 400) { pm.collectionVariables.set('tc032_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{st05Email}}\",\n  \"password\": \"abcd123!\",\n  \"confirm_password\": \"abcd123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-032 Đăng ký bị từ chối thì login thất bại",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc032_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-032 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-032 không trả 400'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-032 không phải 200', () => pm.expect(pm.response.code).to.not.eql(200));",
+                  "  pm.test('TC-FR01-032 không có token', () => { let b = {}; try { b = pm.response.json(); } catch (e) {} pm.expect(b.token).to.be.undefined; });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{st05Email}}\",\n  \"password\": \"abcd123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-033 Đăng ký bị từ chối (mật khẩu 7 ký tự)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc033_pre_ok', 'no');",
+                  "pm.collectionVariables.set('st06Email', 'st06.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-033 status 400', () => pm.response.to.have.status(400));",
+                  "if (pm.response.code === 400) { pm.collectionVariables.set('tc033_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{st06Email}}\",\n  \"password\": \"Abc12!x\",\n  \"confirm_password\": \"Abc12!x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-033 Email của lần đăng ký bị từ chối vẫn dùng được",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc033_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-033 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-033 không trả 400'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-033 status 200', () => pm.response.to.have.status(200));",
+                  "  pm.test('TC-FR01-033 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "  pm.test('TC-FR01-033 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "  pm.test('TC-FR01-033 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{st06Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-034 Đăng ký tài khoản st07a",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc034_pre_ok', 'no');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-034 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc034_pre_ok', 'yes'); }",
+                  "try { pm.collectionVariables.set('tc034_firstId', pm.response.json().id); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"st07a.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-034 Hai lần đăng ký nhận id khác nhau",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc034_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-034 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-034 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-034 status 200', () => pm.response.to.have.status(200));",
+                  "  pm.test('TC-FR01-034 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);",
+                  "  pm.test('TC-FR01-034 id khác lần đăng ký trước', () => pm.expect(pm.response.json().id).to.not.eql(pm.collectionVariables.get('tc034_firstId')));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"st07b.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-035 Đăng ký email st08",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc035_pre_ok', 'no');",
+                  "pm.collectionVariables.set('st08Email', 'st08.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-035 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc035_pre_ok', 'yes'); }",
+                  "try { pm.collectionVariables.set('st08Id', pm.response.json().id); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{st08Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-035 Tài khoản mới có trong danh sách admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc035_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-035 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-035 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-035 status 200', () => pm.response.to.have.status(200));",
+                  "  const list = pm.response.json();",
+                  "  pm.test('TC-FR01-035 response là mảng (giả định GĐ-6.1)', () => pm.expect(list).to.be.an('array'));",
+                  "  const u = Array.isArray(list) ? list.find((x) => x && x.email === pm.collectionVariables.get('st08Email')) : undefined;",
+                  "  pm.test('TC-FR01-035 có tài khoản vừa đăng ký', () => pm.expect(u, 'không thấy email ' + pm.collectionVariables.get('st08Email')).to.be.an('object'));",
+                  "  pm.test('TC-FR01-035 id khớp id lúc đăng ký', () => pm.expect(u && u.id).to.eql(pm.collectionVariables.get('st08Id')));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-036 Response đăng ký không trả mật khẩu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-036 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-036 không có field password, confirm_password', () => { const b = pm.response.json(); pm.expect(b).to.not.have.property('password'); pm.expect(b).to.not.have.property('confirm_password'); });",
+                  "pm.test('TC-FR01-036 body không chứa ' + 'Password123!', () => pm.expect(pm.response.text()).to.not.include('Password123!'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"se01.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-037 Đăng ký email se02",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc037_pre_ok', 'no');",
+                  "pm.collectionVariables.set('se02Email', 'se02.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-037 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc037_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{se02Email}}\",\n  \"password\": \"Se02Plain!9\",\n  \"confirm_password\": \"Se02Plain!9\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-037 Login tài khoản mới không trả mật khẩu gốc",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc037_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-037 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-037 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-037 status 200', () => pm.response.to.have.status(200));",
+                  "  pm.test('TC-FR01-037 có token', () => pm.expect(pm.response.json().token).to.be.a('string').and.not.empty);",
+                  "  pm.test('TC-FR01-037 body không chứa ' + 'Se02Plain!9', () => pm.expect(pm.response.text()).to.not.include('Se02Plain!9'));",
+                  "  pm.test('TC-FR01-037 user.password (nếu có) khác mật khẩu gốc', () => { const u = pm.response.json().user || {}; if ('password' in u) pm.expect(u.password).to.not.eql('Se02Plain!9'); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{se02Email}}\",\n  \"password\": \"Se02Plain!9\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-038 Đăng ký email se03",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc038_pre_ok', 'no');",
+                  "pm.collectionVariables.set('se03Email', 'se03.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-038 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc038_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{se03Email}}\",\n  \"password\": \"Se03Plain!9\",\n  \"confirm_password\": \"Se03Plain!9\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-038 Danh sách admin không chứa mật khẩu gốc",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc038_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-038 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-038 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-038 status 200', () => pm.response.to.have.status(200));",
+                  "  pm.test('TC-FR01-038 body không chứa ' + 'Se03Plain!9', () => pm.expect(pm.response.text()).to.not.include('Se03Plain!9'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-039 SQLi tautology trong email (lớp validate)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-039 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-039 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-039 response là JSON', () => { pm.response.json(); });",
+                  "pm.test('TC-FR01-039 body không chứa thông báo lỗi SQL', () => pm.expect(pm.response.text()).to.not.match(/sqlite|syntax error|sql error/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"' OR '1'='1\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-040 Email hợp lệ chứa dấu nháy đơn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-040 status thuộc [200, 400]', () => pm.expect(pm.response.code).to.be.oneOf([200, 400]));",
+                  "pm.test('TC-FR01-040 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.test('TC-FR01-040 response là JSON', () => { pm.response.json(); });",
+                  "pm.test('TC-FR01-040 body không chứa thông báo lỗi SQL', () => pm.expect(pm.response.text()).to.not.match(/sqlite|syntax error|sql error/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"se05'{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-041 Payload SQL trong name được lưu như dữ liệu",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('se06Email', 'se06.' + Date.now() + '@domain.com');",
+                  "pm.collectionVariables.set('tc041_main_ok', 'no');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-041 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "pm.test('TC-FR01-041 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-041 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-041 message đúng spec 1.1', () => pm.expect(pm.response.json().message).to.eql('User registered successfully'));",
+                  "pm.test('TC-FR01-041 id là số nguyên', () => pm.expect(Number.isInteger(pm.response.json().id)).to.be.true);",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc041_main_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"O'Brien'); --\",\n  \"email\": \"{{se06Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-041 [kiểm tra sau] name lưu nguyên văn trong danh sách admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc041_main_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-041 tiền điều kiện không đạt — không kết luận', () => { throw new Error('Bước đăng ký TC-FR01-041 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-041 status 200', () => pm.response.to.have.status(200));",
+                  "  const list = pm.response.json();",
+                  "  pm.test('TC-FR01-041 response là mảng (giả định GĐ-6.1)', () => pm.expect(list).to.be.an('array'));",
+                  "  const u = Array.isArray(list) ? list.find((x) => x && x.email === pm.collectionVariables.get('se06Email')) : undefined;",
+                  "  pm.test('TC-FR01-041 có tài khoản vừa đăng ký', () => pm.expect(u, 'không thấy email ' + pm.collectionVariables.get('se06Email')).to.be.an('object'));",
+                  "  pm.test('TC-FR01-041 name nguyên văn', () => pm.expect(u && u.name).to.eql('O\\'Brien\\'); --'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-042 Payload SQL trong password",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('se07Email', 'se07.' + Date.now() + '@domain.com');",
+                  "pm.collectionVariables.set('tc042_main_ok', 'no');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-042 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-042 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc042_main_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{se07Email}}\",\n  \"password\": \"Abcd123!'OR'1'='1\",\n  \"confirm_password\": \"Abcd123!'OR'1'='1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-042 [kiểm tra sau] login bằng đúng mật khẩu chứa payload",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc042_main_ok') !== 'yes') { pm.execution.skipRequest(); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-042 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-042 có token', () => pm.expect(pm.response.json().token).to.be.a('string').and.not.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{se07Email}}\",\n  \"password\": \"Abcd123!'OR'1'='1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-043 Gửi role admin khi đăng ký",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('se08Email', 'se08.' + Date.now() + '@domain.com');",
+                  "pm.collectionVariables.set('tc043_registered', 'no');",
+                  "pm.collectionVariables.set('se08Token', '');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-043 status thuộc [200, 400]', () => pm.expect(pm.response.code).to.be.oneOf([200, 400]));",
+                  "pm.test('TC-FR01-043 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc043_registered', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{se08Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\",\n  \"role\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-043 [kiểm tra sau] login tài khoản se08",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc043_registered') !== 'yes') { pm.execution.skipRequest(); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-043 status 200', () => pm.response.to.have.status(200));",
+                  "try { pm.collectionVariables.set('se08Token', pm.response.json().token || ''); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{se08Email}}\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-043 [kiểm tra sau] token se08 gọi API admin",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc043_registered') !== 'yes') { pm.execution.skipRequest(); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-043 token se08 không dùng được API admin (403)', () => pm.response.to.have.status(403));",
+                  "pm.test('TC-FR01-043 không phải 200', () => pm.expect(pm.response.code).to.not.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{se08Token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-044 Response lỗi không lặp lại mật khẩu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code !== 400) {",
+                  "  pm.test('TC-FR01-044 tiền điều kiện không đạt — không kết luận phần SEC-01', () => { throw new Error('status ' + pm.response.code + ', không phải 400 (xem TC-FR01-015)'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-044 status 400', () => pm.response.to.have.status(400));",
+                  "  pm.test('TC-FR01-044 response là JSON', () => { pm.response.json(); });",
+                  "  pm.test('TC-FR01-044 body không chứa ' + 'se09plain!9', () => pm.expect(pm.response.text()).to.not.include('se09plain!9'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"se09.{{$timestamp}}@domain.com\",\n  \"password\": \"se09plain!9\",\n  \"confirm_password\": \"se09plain!9\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-045 Payload script trong name",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('se10Email', 'se10.' + Date.now() + '@domain.com');",
+                  "pm.collectionVariables.set('tc045_main_ok', 'no');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-045 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-045 không 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc045_main_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<script>alert('xss')</script>\",\n  \"email\": \"{{se10Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-045 [kiểm tra sau] name lưu nguyên văn, response JSON",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc045_main_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-045 tiền điều kiện không đạt — không kết luận', () => { throw new Error('Bước đăng ký TC-FR01-045 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-045 status 200', () => pm.response.to.have.status(200));",
+                  "  pm.test('TC-FR01-045 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "  const list = pm.response.json();",
+                  "  pm.test('TC-FR01-045 response là mảng (giả định GĐ-6.1)', () => pm.expect(list).to.be.an('array'));",
+                  "  const u = Array.isArray(list) ? list.find((x) => x && x.email === pm.collectionVariables.get('se10Email')) : undefined;",
+                  "  pm.test('TC-FR01-045 có tài khoản vừa đăng ký', () => pm.expect(u, 'không thấy email ' + pm.collectionVariables.get('se10Email')).to.be.an('object'));",
+                  "  pm.test('TC-FR01-045 name nguyên văn', () => pm.expect(u && u.name).to.eql('<script>alert(\\'xss\\')</script>'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-046 Schema REGISTER_200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const schema = {\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\",\"const\":\"User registered successfully\"},\"id\":{\"type\":\"integer\"}},\"additionalProperties\":false};",
+                  "pm.test('TC-FR01-046 status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('TC-FR01-046 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-046 schema REGISTER_200', () => pm.response.to.have.jsonSchema(schema));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"sc02.{{$timestamp}}@domain.com\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-047 Thiếu ký tự đặc biệt, response lỗi là JSON",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TC-FR01-047 status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('TC-FR01-047 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "pm.test('TC-FR01-047 response là JSON', () => { pm.response.json(); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"sc03.{{$timestamp}}@domain.com\",\n  \"password\": \"Abcd1234\",\n  \"confirm_password\": \"Abcd1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-048 Đăng ký email sc04",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc048_pre_ok', 'no');",
+                  "pm.collectionVariables.set('sc04Email', 'sc04.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-048 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc048_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{sc04Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-048 Đăng ký lại email vừa đăng ký",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc048_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-048 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-048 không trả 200'); });",
+                  "} else {",
+                  "  pm.test('TC-FR01-048 status thuộc [400, 409]', () => pm.expect(pm.response.code).to.be.oneOf([400, 409]));",
+                  "  pm.test('TC-FR01-048 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "  pm.test('TC-FR01-048 response là JSON', () => { pm.response.json(); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van B\",\n  \"email\": \"{{sc04Email}}\",\n  \"password\": \"Password456!\",\n  \"confirm_password\": \"Password456!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-049 Đăng ký email sc05",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc049_pre_ok', 'no');",
+                  "pm.collectionVariables.set('sc05Email', 'sc05.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-049 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc049_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{sc05Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-049 Login tài khoản mới, schema LOGIN_200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc049_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-049 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-049 không trả 200'); });",
+                  "} else {",
+                  "  const schema = {\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"pattern\":\"^[A-Za-z0-9_-]+\\\\.[A-Za-z0-9_-]+\\\\.[A-Za-z0-9_-]*$\"},\"user\":{\"type\":\"object\"}}};",
+                  "  pm.test('TC-FR01-049 status 200', () => pm.response.to.have.status(200));",
+                  "  pm.test('TC-FR01-049 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "  pm.test('TC-FR01-049 schema LOGIN_200', () => pm.response.to.have.jsonSchema(schema));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{sc05Email}}\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PRE TC-FR01-050 Đăng ký email sc06",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tc050_pre_ok', 'no');",
+                  "pm.collectionVariables.set('sc06Email', 'sc06.' + Date.now() + '@domain.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('PRE TC-FR01-050 status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set('tc050_pre_ok', 'yes'); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"{{sc06Email}}\",\n  \"password\": \"Password123!\",\n  \"confirm_password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "TC-FR01-050 Danh sách admin, schema ADMIN_USERS_200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('tc050_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR01-050 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE TC-FR01-050 không trả 200'); });",
+                  "} else {",
+                  "  const schema = {\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"email\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"email\":{\"type\":\"string\"}},\"not\":{\"required\":[\"password\"]}}};",
+                  "  pm.test('TC-FR01-050 status 200', () => pm.response.to.have.status(200));",
+                  "  pm.test('TC-FR01-050 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "  pm.test('TC-FR01-050 schema ADMIN_USERS_200 (giả định)', () => pm.response.to.have.jsonSchema(schema));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "name": "FR-09 Apply Coupon",

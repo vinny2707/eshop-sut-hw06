@@ -42,22 +42,23 @@ I use AI tools for the following tasks (tôi có dùng công cụ AI cho các vi
 | **ART-003** — AI-010, Claude Code (Claude Opus 5.5), 2026-12-07 23:04: yêu cầu viết Agent Skill “api-test-generator” cho HW06 (6 giai đoạn, điểm dừng duyệt, quota, ghi log; nguyên văn trong prompt log AI-010) | `.claude/skills/api-test-generator/SKILL.md`, `reference/templates.md`; bản sao `hw06/agent-skill/api-test-generator/`; `hw06/agent-skill/README.md` mục 5; `hw06/testcases/README.md` | INCOMPLETE | Đúng luồng 6 giai đoạn, có điểm dừng và quota, nhưng có 4 lỗi: (1) ID tạm SEC-NN trùng mã yêu cầu SEC-01→07, phá tính truy vết giữa test và test basis (ISTQB FL: traceability); (2) quota "mỗi endpoint" mơ hồ với FR-17 có 3 endpoint (35 hay 105?); (3) tiền điều kiện không có tài khoản seed, dù README dòng 23–24 có sẵn; (4) agent-skill/README.md mục 1 ghi đầu ra có collection, mâu thuẫn với skill | SV rà soát, quyết định 4 chỗ sửa và thêm giai đoạn 7–8 (Export, Run) tách khỏi luồng sinh test để chỉ chạy test đã audit → ART-004 (AI-011) |
 | **ART-004** — AI-011, Claude Code (Claude Opus 5.5), 2026-12-07 23:11: yêu cầu cập nhật skill “api-test-generator” (4 chỗ sửa, thêm giai đoạn 7 Export và 8 Run; nguyên văn trong prompt log AI-011) | `.claude/skills/api-test-generator/SKILL.md`, `reference/templates.md` và bản sao `hw06/agent-skill/api-test-generator/` (đã so sánh giống hệt); `hw06/agent-skill/README.md` mục 1, 5; `hw06/testcases/README.md` | INCOMPLETE | Sửa đủ 4 lỗi trên, nhưng giai đoạn 7 chỉ ghi "sửa bằng script" mà không có script cố định (mỗi lần AI tự viết, có thể làm hỏng 00 Setup / pre-request X-Student-Id); giai đoạn 8 đọc cli.txt vốn là bảng hiển thị, dễ đọc sai; không có quy tắc cho body lỗi mà spec không mô tả (nguy cơ AI bịa oracle); không nhắc reset dữ liệu seed, nên kết quả FR-09 C5 khác nhau giữa các lần chạy | SV yêu cầu bổ sung: merge_folder.js, JSON reporter + summarize_run.js, mẫu request/schema, quy tắc body lỗi, xác nhận reset dữ liệu → ART-005 (AI-012) |
 | **ART-005** — AI-012, Claude Code (Claude Opus 5.5), 2026-12-07 23:26: yêu cầu bổ sung công cụ cho skill “api-test-generator” (script gộp folder, mẫu request/schema, JSON reporter + script tóm tắt, reset dữ liệu; nguyên văn trong prompt log AI-012) | `scripts/merge_folder.js`, `scripts/summarize_run.js`, `SKILL.md` (giai đoạn 5, 7, 8), `reference/templates.md`, bản sao `hw06/agent-skill/api-test-generator/` (giống hệt); `hw06/newman/run_newman.ps1`; `hw06/agent-skill/README.md`, `hw06/testcases/README.md`. Đã chạy thử 2 script (gồm nhánh lỗi) | INCOMPLETE | Script chạy đúng (đã thử trên bản sao collection, kể cả các nhánh lỗi), nhưng khi kiểm tra phát hiện 2 lỗi: (1) summarize_run.js in lỗi kết nối thành [object Object]; (2) mẫu request trong templates.md dùng FR-17 và assert schema {message, id} với additionalProperties: false, trong khi spec 6.4 không mô tả response. Mẫu vi phạm chính quy tắc "chỉ assert field spec nêu" của skill, và nếu AI chép theo sẽ tạo oracle không có căn cứ | Sửa summarize_run.js để hiện ECONNREFUSED 127.0.0.1:3000; đổi mẫu sang FR-01 (spec 1.1 có mô tả response); thêm ghi chú endpoint không có response trong spec thì không assert schema; thêm cách lấy id coupon qua PRE GET /api/coupons |
+| **ART-006** — AI-014 → AI-027, Claude Code (Claude Opus 5.5), skill api-test-generator, 2026-12-07 23:51 → 2026-12-08 08:33: `/api-test-generator POST /api/register FR-01` | `testcases/ai_generated/FR01/01_analysis.md` → `06_summary.md`; 50 test TC-FR01-001 → 050 | INCOMPLETE | 23/50 test phải sửa (27 VALID, 0 INVALID). Ba nhóm lỗi lặp lại: (1) không hiểu môi trường chạy — `$timestamp` tính lại mỗi request, data-driven trong một request, giá trị cố định gây pass giả khi chạy lại; (2) test phụ thuộc chính bug đang nghi (GAP-01), và tái phạm ở SE-09 sau khi đã sửa ST-06; (3) mở rộng phạm vi yêu cầu (FR-19, SEC-01) sang login/register. Ngoài ra: payload SQL phá hủy, oracle SQLi không phân biệt được; ở giai đoạn 1, GAP ID trùng báo cáo chính và tên field `confirmPassword` lệch quy ước | SV sửa qua các lượt phản hồi ở gate (AI-015 → AI-026); gán nhãn trong `audited/FR01_audited.md`; thêm test EXT |
 
 ## 4. Tổng kết độ chính xác AI
 
 | Chỉ số | Số lượng | Tỷ lệ |
 | --- | --- | --- |
-| Tổng artifact AI sinh đã audit | 5 (ART-001 → ART-005) | 100 % |
-| VALID | 2 (ART-001, 002) | 40 % |
+| Tổng artifact AI sinh đã audit | 6 (ART-001 → ART-006) | 100 % |
+| VALID | 2 (ART-001, 002) | 33 % |
 | INVALID | 0 | 0 % |
-| INCOMPLETE | 3 (ART-003, 004, 005) | 60 % |
+| INCOMPLETE | 4 (ART-003 → 006) | 67 % |
 
 | Test case AI sinh | FR-01 | FR-09 | FR-17 | Tổng |
 | --- | --- | --- | --- | --- |
-| Tổng | | | | |
-| VALID | | | | |
-| INVALID | | | | |
-| INCOMPLETE | | | | |
+| Tổng | 50 | | | 50 |
+| VALID | 27 (54 %) | | | 27 |
+| INVALID | 0 | | | 0 |
+| INCOMPLETE | 23 (46 %) | | | 23 |
 
 ## 5. Kết luận — khi nào nên / không nên dùng AI? (80–150 chữ)
 

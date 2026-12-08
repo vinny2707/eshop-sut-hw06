@@ -72,7 +72,7 @@ Mẫu bảng và khung từng file: [reference/templates.md](reference/templates
 ### Giai đoạn 7 — Export (`/api-test-generator export FR-0x`)
 **Điều kiện:** `hw06/testcases/audited/FR0x_audited.md` phải tồn tại. Nếu chưa có thì **dừng và báo**; không dùng `06_summary.md` thay thế.
 
-1. Đọc `audited/FR0x_audited.md`. Chỉ lấy test có Nhãn audit = `VALID` (gồm bản đã sửa của INVALID/INCOMPLETE mà người dùng đã đổi nhãn thành VALID) và mọi test `TC-FR0x-EXT-NN`. Test chưa có nhãn hoặc còn INVALID/INCOMPLETE thì bỏ qua và liệt kê lý do.
+1. Đọc `audited/FR0x_audited.md`. Lấy test có Nhãn audit = `VALID` hoặc `INCOMPLETE` (INCOMPLETE = đúng hướng, người dùng đã bổ sung dữ liệu / tiền điều kiện / assertion và chấp nhận dùng — theo định nghĩa ở report §4.3; export **bản đã bổ sung** trong file audited) và mọi test `TC-FR0x-EXT-NN`. Bỏ qua test `INVALID` và test chưa có nhãn; liệt kê từng test bị bỏ qua kèm lý do trong `07_export.md`.
 2. Ghi vào collection chung `hw06/postman/collections/23120409_HW06_API_Testing.postman_collection.json`:
    - **chỉ thay nội dung folder của FR**: `FR-01 Register`, `FR-09 Apply Coupon`, `FR-17 Coupon Management`;
    - **giữ nguyên** `00 Setup`, script cấp collection (`X-Student-Id`), biến collection và các folder FR khác.

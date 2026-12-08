@@ -846,3 +846,74 @@ Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generat
 
 - File: `hw06/testcases/ai_generated/FR01/06_summary.md` đã duyệt (2026-12-08 08:33); 50 test TC-FR01-001 → TC-FR01-050.
 - Giai đoạn 1 → 6 của FR-01 hoàn tất; chờ người dùng audit vào `hw06/testcases/audited/FR01_audited.md` rồi gọi `/api-test-generator export FR-01`.
+
+## AI-028
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 08:56 (UTC+07:00)
+
+**Loại:** Sửa file — cập nhật skill api-test-generator (giai đoạn 7, quy tắc chọn test theo nhãn audit).
+
+### Prompt
+
+````text
+Sửa SKILL.md giai đoạn 7 bước 1 (cả .claude/skills/api-test-generator và hw06/agent-skill/api-test-generator, giữ hai bản giống hệt): export lấy test có Nhãn audit VALID hoặc INCOMPLETE (INCOMPLETE = đã sửa và được chấp nhận, đúng định nghĩa ở report §4.3) cùng mọi test TC-FR0x-EXT-NN; bỏ qua INVALID và test chưa có nhãn, liệt kê lý do trong 07_export.md. Sửa mô tả tương ứng ở hw06/testcases/README.md và hw06/agent-skill/README.md nếu có.
+````
+
+### Hành động công cụ
+
+Sửa giai đoạn 7 bước 1 trong `.claude/skills/api-test-generator/SKILL.md`, chép sang `hw06/agent-skill/api-test-generator/SKILL.md` và kiểm hai thư mục skill giống hệt (`diff -r`); sửa dòng giai đoạn 7 trong `hw06/agent-skill/README.md` và `hw06/testcases/README.md`.
+
+### Output (tóm tắt)
+
+- SKILL.md (hai bản giống hệt): export lấy test `VALID`, `INCOMPLETE` (bản đã bổ sung trong file audited, theo report §4.3) và mọi `TC-FR0x-EXT-NN`; bỏ qua `INVALID` và test chưa có nhãn, liệt kê từng test kèm lý do trong `07_export.md`.
+- `hw06/agent-skill/README.md`, `hw06/testcases/README.md`: mô tả giai đoạn 7 cập nhật tương ứng.
+
+## AI-029
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 09:08 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 7 (Export), FR-01
+
+### Prompt
+
+````text
+/api-test-generator export FR-01
+````
+
+### Hành động công cụ
+
+Đọc `hw06/testcases/audited/FR01_audited.md` (chỉ lấy test VALID / INCOMPLETE và EXT); sinh `ai_generated/FR01/07_items.json` bằng script Node, gộp vào collection **chỉ bằng** `merge_folder.js` (folder `FR-01 Register`); so collection với bản commit để xác nhận chỉ folder FR-01 thay đổi; ghi `ai_generated/FR01/07_export.md`. Không đọc `backend/`, không gọi API, không chạy Newman.
+
+### Output (tóm tắt)
+
+- Files: `hw06/testcases/ai_generated/FR01/07_items.json`, `hw06/testcases/ai_generated/FR01/07_export.md` (chờ duyệt); collection `hw06/postman/collections/23120409_HW06_API_Testing.postman_collection.json` (folder `FR-01 Register`: 0 → 65 request, 10 PRE, 55 request test).
+- Export 50/50 test (27 VALID, 23 INCOMPLETE bản đã sửa); bỏ qua 0; EXT: 0 (mục 5 audited chưa có test). Không dùng data file.
+- Tiền điều kiện không đạt → một assertion fail có tên rõ (không dùng skip vì `summarize_run.js` tính skip là pass); "kiểm tra sau" của TC-FR01-041/042/043/045 là request riêng cùng ID.
+- `00 Setup`, script `X-Student-Id`, biến collection và folder FR-09/FR-17 giữ nguyên.
+
+## AI-030
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 09:18 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 7 (Export), FR-01
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generated/FR01/07_export.md` và đổi trạng thái thành đã duyệt. Không sửa collection, không chạy Newman (giai đoạn 8 chỉ chạy khi người dùng gọi `run`).
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/07_export.md` đã duyệt (2026-12-08 09:18); folder `FR-01 Register` giữ 65 request.
+- Chờ người dùng gọi `/api-test-generator run FR-01`.

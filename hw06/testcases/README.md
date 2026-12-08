@@ -22,7 +22,7 @@ testcases/
 | 4 Security | `04_security.md` | SEC-01→07 áp dụng được | `SE-NN` |
 | 5 Schema | `05_schema.md` | Cấu trúc response thành công / lỗi | `SC-NN` |
 | 6 Tổng hợp | `06_summary.md` | Loại trùng, ID chính thức, kiểm quota (theo FR, phân bổ theo endpoint) | `TC-FR0x-NNN` (+ cột ID tạm) |
-| 7 Export (sau audit) | `07_export.md`, `07_items.json` | Test VALID + EXT trong `audited/FR0x_audited.md` → folder FR trong Postman collection; ánh xạ test → request, test bỏ qua | `TC-FR0x-NNN`, `PRE TC-FR0x-NNN` |
+| 7 Export (sau audit) | `07_export.md`, `07_items.json` | Test VALID + INCOMPLETE (bản đã bổ sung) + EXT trong `audited/FR0x_audited.md` → folder FR trong Postman collection; ánh xạ test → request, test bỏ qua (INVALID, chưa có nhãn) kèm lý do | `TC-FR0x-NNN`, `PRE TC-FR0x-NNN` |
 | 8 Run | `08_run.md` | Reset dữ liệu (xác nhận), chạy folder FR bằng Newman, tóm tắt `results.json` bằng `summarize_run.js`; Pass/Fail, status thực tế, phân loại sơ bộ test fail | — |
 
 ## Cột của bảng test case
