@@ -5,11 +5,12 @@
 | MSSV / Họ tên | 23120409 — Nguyễn Khắc Vượng |
 | GitHub Issues | [vinny2707/eshop-sut-hw06/issues](https://github.com/vinny2707/eshop-sut-hw06/issues) |
 | SUT / môi trường | Backend commit `85af3ba`, `http://localhost:3000`, Node.js v24.22.3, SQLite; Postman 12.40.0, Newman 6.2.3 |
-| Tổng số bug | 12 (FR-01: 8, FR-09: 4) |
+| Tổng số bug | 15 (FR-01: 8, FR-09: 4, FR-17: 3) |
 
 Bằng chứng chạy (`report.html`, `results.json`, `cli.txt`; host `VINNY2707`, backend vừa khởi động lại trước mỗi lần chạy):
 - FR-01: `hw06/newman/reports/20261208-093537_fr01/` (2026-12-08 09:35:37).
 - FR-09: `hw06/newman/reports/20261208-141833_fr09/` (2026-12-08 14:18:33, lần chạy 2 sau khi sửa 3 test trong bản audit; lần chạy 1 `20261208-140339_fr09` cho cùng kết quả với các test bên dưới).
+- FR-17: `hw06/newman/reports/20261208-222738_fr17/` (2026-12-08 22:27:38, lần chạy 2 sau khi sửa script export của 3 test và oracle của 048; lần chạy 1 `20261208-221109_fr17` cho cùng kết quả với các test bên dưới).
 
 Request/response dưới đây chép từ `results.json` của các lần chạy này (token rút gọn); header `X-Student-Id: 23120409` có ở mọi request (gắn bởi pre-request script cấp collection). Oracle: `README.md` (FR-xx, SEC-xx); chỗ lệch với `api_specification.md` ghi ở báo cáo chính mục 2.3.
 
@@ -21,12 +22,15 @@ Request/response dưới đây chép từ `results.json` của các lần chạy
 | BUG-FR01-04 | Đăng ký bỏ qua trường Xác nhận mật khẩu (`confirm_password`) | `POST /api/register` | Validation | Medium | TC-FR01-026 → 028 | Không | [#4](https://github.com/vinny2707/eshop-sut-hw06/issues/4) |
 | BUG-FR01-05 | Đăng ký không kiểm tra email trùng | `POST /api/register` | Business rule | High | TC-FR01-030, 048 | Không | [#5](https://github.com/vinny2707/eshop-sut-hw06/issues/5) |
 | BUG-FR01-06 | Mật khẩu lưu dạng plaintext, login trả về mật khẩu gốc | `POST /api/login` | Security (SEC-01) | Critical | TC-FR01-037 | Không | [#6](https://github.com/vinny2707/eshop-sut-hw06/issues/6) |
-| BUG-FR01-07 | API admin chấp nhận token của user thường | `GET /api/admin/users` | Security (SEC-03) | Critical | TC-FR01-043 | Không | [#7](https://github.com/vinny2707/eshop-sut-hw06/issues/7) |
-| BUG-FR01-08 | Lỗi đầu vào trả trang lỗi HTML lộ stack trace (500 khi body không phải JSON) | `POST /api/register`, `POST /api/apply-coupon` | Error handling / Information disclosure | Medium | TC-FR01-EXT-05, 029; TC-FR09-016 | Có | [#8](https://github.com/vinny2707/eshop-sut-hw06/issues/8) |
+| BUG-FR01-07 | API admin chấp nhận token của user thường | `GET /api/admin/users`, `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`, `GET /api/coupons` | Security (SEC-03) | Critical | TC-FR01-043; TC-FR17-037, 041, 044 | Không | [#7](https://github.com/vinny2707/eshop-sut-hw06/issues/7) |
+| BUG-FR01-08 | Lỗi đầu vào trả trang lỗi HTML lộ stack trace (500 khi body không phải JSON) | `POST /api/register`, `POST /api/apply-coupon`, `POST /api/admin/coupons` | Error handling / Information disclosure | Medium | TC-FR01-EXT-05, 029; TC-FR09-016; TC-FR17-024, EXT-06 | Có | [#8](https://github.com/vinny2707/eshop-sut-hw06/issues/8) |
 | BUG-FR09-01 | Công thức giảm theo phần trăm sai: `discount_amount` âm, `final_amount` lớn hơn tổng tiền | `POST /api/apply-coupon` | Business rule (tính tiền) | Critical | TC-FR09-001, 015, 020, 037, EXT-01, EXT-02, EXT-05 | Không | [#9](https://github.com/vinny2707/eshop-sut-hw06/issues/9) |
 | BUG-FR09-02 | Tổng đơn bằng đúng ngưỡng tối thiểu bị từ chối (`>` thay vì `>=`) | `POST /api/apply-coupon` | Business rule (biên) | Medium | TC-FR09-003, 005, 007 | Không | [#10](https://github.com/vinny2707/eshop-sut-hw06/issues/10) |
 | BUG-FR09-03 | Áp mã giảm giá không cần JWT hợp lệ | `POST /api/apply-coupon` | Security (SEC-02) | High | TC-FR09-028 → 032, EXT-03 | Không | [#11](https://github.com/vinny2707/eshop-sut-hw06/issues/11) |
 | BUG-FR09-04 | Không kiểm kiểu / giá trị `total_amount` (chuỗi được nhận, `1e400` trả `null`) | `POST /api/apply-coupon` | Validation | Medium | TC-FR09-014, EXT-04 | Không | [#12](https://github.com/vinny2707/eshop-sut-hw06/issues/12) |
+| BUG-FR17-01 | Tạo coupon không kiểm ràng buộc trường (thiếu, rỗng, `null`, sai kiểu, âm, 0, ngoài tập, ngày sai) | `POST /api/admin/coupons` | Validation / Business rule | High | TC-FR17-003 → 007, 009 → 011, 013, 015, 016, 018 → 020, 022, 023, 051, EXT-01 → EXT-04 | Không | [#13](https://github.com/vinny2707/eshop-sut-hw06/issues/13) |
+| BUG-FR17-02 | Tạo mã trùng `code` trả 500 và lộ lỗi CSDL | `POST /api/admin/coupons` | Error handling / Information disclosure | Medium | TC-FR17-027, 028 | Không | [#14](https://github.com/vinny2707/eshop-sut-hw06/issues/14) |
+| BUG-FR17-03 | Xóa coupon không kiểm `id` (không tồn tại, sai định dạng vẫn 200) | `DELETE /api/admin/coupons/:id` | Error handling (lệch quy ước HTTP) | Low | TC-FR17-025, 026 | Không | [#15](https://github.com/vinny2707/eshop-sut-hw06/issues/15) |
 
 ---
 
@@ -205,7 +209,7 @@ Request/response dưới đây chép từ `results.json` của các lần chạy
 ## BUG-FR01-07 — API admin chấp nhận token của user thường
 
 - **API / endpoint:** `GET /api/admin/users`
-- **TC phát hiện:** TC-FR01-043 (bước kiểm tra sau). Dự kiến ảnh hưởng cả các API `/api/admin/*` khác, gồm `/api/admin/coupons` của FR-17 (sẽ kiểm lại ở phần FR-17)
+- **TC phát hiện:** TC-FR01-043 (bước kiểm tra sau); FR-17 xác nhận cùng lỗi ở API coupon: TC-FR17-037 (`POST /api/admin/coupons`), 041 (`DELETE /api/admin/coupons/:id`), 044 (`GET /api/coupons`)
 - **Yêu cầu vi phạm:** README SEC-03 — "API Admin phải kiểm tra `role = 'admin'` trong Token, không chỉ kiểm tra sự tồn tại của Token"; FR-19 (chỉ Admin xem danh sách người dùng)
 - **Tiền điều kiện:**
   1. `POST /api/register` với email `se08.1796697369266@domain.com` (kèm `"role": "admin"` trong body) → 200
@@ -226,15 +230,22 @@ Request/response dưới đây chép từ `results.json` của các lần chạy
    {"id": 2, "name": "Test User", "email": "test@eshop.com", "role": "user", "login_attempts": 0, "locked_until": null, "shipping_address": null}, "…"]
   ```
 
-- **Severity / Priority:** Critical / P1 — mọi người dùng đã đăng ký đều đọc được dữ liệu quản trị; nếu các API admin khác cùng lỗi thì có thể leo thang quyền (xóa người dùng, tạo coupon…)
-- **AI bỏ sót?** Không — TC-FR01-043 do AI sinh (leo thang quyền qua `role`, kiểm sau bằng API admin)
+  Cùng lỗi ở FR-17 (token của user mẫu `test@eshop.com`, role user; README FR-12, SEC-03; spec 5.2 "Dành cho Admin" — GAP-02), và ở đây user **thay đổi dữ liệu thật**:
+  - TC-FR17-037: `POST /api/admin/coupons` body `{"code": "F17SE021796743664972", "type": "fixed", "discount_value": 10000, "min_order_amount": 0, "expired_at": "2099-12-31", "max_uses_per_user": 1}` → 200 `{"message":"Coupon created","id":38}`; kiểm sau bằng token admin: coupon có trong danh sách.
+  - TC-FR17-041: admin tạo coupon `id` 40, sau đó `DELETE /api/admin/coupons/40` bằng token user → 200 `{"message":"Coupon deleted"}`; kiểm sau: áp mã đó trả 404 `{"error":"Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa"}` (đã bị xóa thật).
+  - TC-FR17-044: `GET /api/coupons` bằng token user → 200, trả toàn bộ danh sách coupon (cả `is_active`, ngưỡng, số lượt).
+
+  Lỗi nằm ở bước kiểm quyền chung của các API admin nên được gộp vào bug này, không tạo bug mới.
+
+- **Severity / Priority:** Critical / P1 — mọi người dùng đã đăng ký đều đọc được dữ liệu quản trị, và (FR-17) tự tạo mã giảm giá với giá trị tùy ý hoặc xóa mã của cửa hàng
+- **AI bỏ sót?** Không — TC-FR01-043 do AI sinh (leo thang quyền qua `role`, kiểm sau bằng API admin); TC-FR17-037, 041, 044 do AI sinh, bước kiểm sau xác nhận tạo / xóa thật
 - **Bằng chứng tái hiện (Postman):** ![BUG-FR01-07 repro](../evidence/bugs/FR-01/BUG-FR01-07_repro.png)
 - **Bằng chứng GitHub Issue:** ![BUG-FR01-07](../evidence/bugs/FR-01/BUG-FR01-07.png)
 
 ## BUG-FR01-08 — Lỗi đầu vào trả trang lỗi HTML lộ stack trace
 
 - **API / endpoint:** `POST /api/register`
-- **TC phát hiện:** TC-FR01-EXT-05 (`Content-Type: text/plain` → 500); TC-FR01-029 (JSON sai cú pháp → 400 đúng mã nhưng body là stack trace); TC-FR09-016 (JSON sai cú pháp ở `POST /api/apply-coupon`, cùng triệu chứng)
+- **TC phát hiện:** TC-FR01-EXT-05 (`Content-Type: text/plain` → 500); TC-FR01-029 (JSON sai cú pháp → 400 đúng mã nhưng body là stack trace); TC-FR09-016 (JSON sai cú pháp ở `POST /api/apply-coupon`, cùng triệu chứng); TC-FR17-024, EXT-06 (`POST /api/admin/coupons`, JSON sai cú pháp và `text/plain`)
 - **Yêu cầu vi phạm:** Lỗi đầu vào phải được xử lý như lỗi client (4xx), không trả 5xx (quy ước HTTP; `api_specification.md` không mô tả body lỗi — GAP-05). Body lộ đường dẫn mã nguồn và tên thư viện của server
 - **Tiền điều kiện:** Backend vừa khởi động
 - **Request:** (TC-FR01-EXT-05)
@@ -259,6 +270,8 @@ Request/response dưới đây chép từ `results.json` của các lần chạy
   TC-FR01-029 (body `{"name": "Nguyen Van A", "email": `) nhận 400 với `<pre>SyntaxError: Unexpected end of JSON input at JSON.parse … body-parser\lib\types\json.js:72:19 …</pre>`.
 
   Cùng lỗi ở FR-09: TC-FR09-016 gửi `POST /api/apply-coupon` với body `{"code": "SAVE10", "total_amount": 500000,` → 400, `Content-Type: text/html`, body `<pre>SyntaxError: Expected double-quoted property name in JSON at position 42 … at parse (…\backend\node_modules\body-parser\lib\types\json.js:72:19) …</pre>`. Lỗi nằm ở tầng xử lý body chung của server nên được gộp vào bug này, không tạo bug mới.
+
+  Cùng lỗi ở FR-17 (`POST /api/admin/coupons`, token admin): TC-FR17-024 (body `{"code": "F17D25", "type": "percent",`) → 400, `Content-Type: text/html`, body `<pre>SyntaxError: Expected double-quoted property name in JSON at position 37 … body-parser\lib\types\json.js:72:19 …</pre>`; TC-FR17-EXT-06 (`Content-Type: text/plain`, body JSON hợp lệ) → 500, `<pre>TypeError: Cannot destructure property 'code' of 'req.body' as it is undefined. at …\backend\server.js:459:5 …</pre>` (coupon không được tạo). Cả hai được gộp vào bug này.
 
 - **Severity / Priority:** Medium / P2 — server lỗi khi nhận body không phải JSON; stack trace lộ cấu trúc thư mục, file và dòng code, giúp kẻ tấn công dò hệ thống
 - **AI bỏ sót?** Có — AI luôn gửi đúng `Content-Type: application/json`, và TC-FR01-029 của AI chỉ kiểm status nên pass dù body lộ stack trace. Bug do test bổ sung EXT-05 của sinh viên phát hiện
@@ -393,3 +406,107 @@ Request/response dưới đây chép từ `results.json` của các lần chạy
 - **AI bỏ sót?** Không — TC-FR09-014 của AI phát hiện phần sai kiểu; EXT-04 của sinh viên bổ sung giá trị cực lớn (`Infinity` → `null`)
 - **Bằng chứng tái hiện (Newman htmlextra report):** request ![BUG-FR09-04 request](../evidence/bugs/FR-09/BUG-FR09-04_request.png) response ![BUG-FR09-04 response](../evidence/bugs/FR-09/BUG-FR09-04_response.png)
 - **Bằng chứng GitHub Issue:** ![BUG-FR09-04](../evidence/bugs/FR-09/BUG-FR09-04.png)
+
+## BUG-FR17-01 — Tạo coupon không kiểm ràng buộc trường
+
+- **API / endpoint:** `POST /api/admin/coupons`
+- **TC phát hiện:** TC-FR17-003 (thiếu `code`), 004 (`code` rỗng), 005 (`code` số), 006 (thiếu `type`), 007 (`type` = `amount`), 009 (thiếu `discount_value`), 010 (−1), 011 (0), 013 (chuỗi `"15"`), 015 (thiếu `min_order_amount`), 016 (−1), 018 (thiếu `expired_at`), 019 (`abc`), 020 (`2025-13-45`), 022 (`max_uses_per_user` = 0), 023 (1.5), 051 (thiếu `max_uses_per_user`); EXT-01 (`code` = `null`), EXT-02 (`discount_value` = `null`), EXT-03 (`2099-02-30`), EXT-04 (`discount_value` = `1e400`)
+- **Yêu cầu vi phạm:** README FR-17 — các trường bắt buộc `code` (duy nhất), `type` (`percent` / `fixed`), `discount_value` (dương), `expired_at`, `min_order_amount` (>= 0), `max_uses_per_user` (>= 1); diễn giải DG-07 (bắt buộc = có mặt, khác `null`, khác chuỗi rỗng), DG-09 (`expired_at` là ngày hợp lệ), DG-10 (`max_uses_per_user` là số nguyên)
+- **Tiền điều kiện:** Backend vừa khởi động; token admin (`admin@eshop.com`)
+- **Request:** (TC-FR17-003)
+
+  ```http
+  POST http://localhost:3000/api/admin/coupons
+  Content-Type: application/json
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9s…
+  X-Student-Id: 23120409
+
+  {"type": "percent", "discount_value": 15, "min_order_amount": 200000, "expired_at": "2099-12-31", "max_uses_per_user": 1}
+  ```
+
+- **Kỳ vọng:** 400 (quy ước HTTP; README không nêu mã), coupon không được tạo
+- **Thực tế:** 200, coupon được tạo
+
+  ```json
+  {"message": "Coupon created", "id": 7}
+  ```
+
+  Mọi body sai ở các test trên đều nhận 200 `{"message":"Coupon created", …}`. `GET /api/coupons` (token admin) cho thấy giá trị sai được lưu nguyên:
+
+  ```json
+  {"id": 7,  "code": null, "type": "percent", "discount_value": 15, …}
+  {"id": 8,  "code": "", "type": "percent", …}
+  {"id": 11, "code": "F17D071796743660556", "type": "amount", …}
+  {"id": 14, "code": "F17D101796743660837", "type": "percent", "discount_value": -1, …}
+  {"id": 23, "code": "F17D191796743661663", …, "expired_at": "abc", …}
+  {"id": 27, "code": "F17D241796743662036", …, "max_uses_per_user": 1.5}
+  {"id": 50, "code": "F17EXT021796743668265", "type": "fixed", "discount_value": null, …}
+  {"id": 51, "code": "F17EXT031796743668361", …, "expired_at": "2099-02-30", …}
+  {"id": 52, "code": "F17EXT041796743668548", "type": "fixed", "discount_value": null, …}
+  ```
+
+  Ràng buộc duy nhất được giữ là `code` không trùng (ở tầng CSDL — xem BUG-FR17-02); vì cột không chặn `NULL`, hai coupon `code` = `null` (id 7, 49) cùng tồn tại.
+
+- **Severity / Priority:** High / P1 — coupon là dữ liệu tiền: mã giảm âm, `null`, loại không tồn tại hoặc hạn `"abc"` được lưu và hiển thị cho admin; khi áp dụng, kết quả tính tiền không xác định. Phần áp dụng (FR-09) lại tin dữ liệu này
+- **AI bỏ sót?** Không — 17 test Domain của AI phát hiện; EXT-01 → EXT-04 của sinh viên bổ sung lớp `null` (có trong DG-07 nhưng AI không sinh test), ngày vượt số ngày của tháng và giá trị cực lớn (`1e400` → lưu `null`)
+- **Bằng chứng tái hiện (Newman htmlextra report):** request ![BUG-FR17-01 request](../evidence/bugs/FR-17/BUG-FR17-01_request.png) response ![BUG-FR17-01 response](../evidence/bugs/FR-17/BUG-FR17-01_response.png)
+- **Bằng chứng GitHub Issue:** ![BUG-FR17-01](../evidence/bugs/FR-17/BUG-FR17-01.png)
+
+## BUG-FR17-02 — Tạo mã trùng `code` trả 500 và lộ lỗi CSDL
+
+- **API / endpoint:** `POST /api/admin/coupons`
+- **TC phát hiện:** TC-FR17-027 (trùng mã mẫu `SAVE10`), 028 (trùng mã vừa tạo)
+- **Yêu cầu vi phạm:** README FR-17 — `code` duy nhất (được chặn đúng); lỗi đầu vào phải trả 4xx (400 / 409), không 5xx (quy ước HTTP; spec không mô tả mã lỗi — GAP-12); response không được lộ chi tiết CSDL
+- **Tiền điều kiện:** Backend vừa khởi động; token admin; `SAVE10` là mã mẫu README FR-09
+- **Request:** (TC-FR17-027)
+
+  ```http
+  POST http://localhost:3000/api/admin/coupons
+  Content-Type: application/json
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9s…
+  X-Student-Id: 23120409
+
+  {"code": "SAVE10", "type": "percent", "discount_value": 10, "min_order_amount": 300000, "expired_at": "2099-12-31", "max_uses_per_user": 1}
+  ```
+
+- **Kỳ vọng:** 400 hoặc 409, body JSON báo mã đã tồn tại
+- **Thực tế:** 500, body chứa thông báo lỗi của SQLite
+
+  ```json
+  {"error": "SQLITE_CONSTRAINT: UNIQUE constraint failed: coupons.code"}
+  ```
+
+  TC-FR17-028 (tạo `F17ST021796743662475` rồi tạo lại cùng `code` với `discount_value` 20 000) → cùng 500; bước kiểm sau áp mã đó vẫn giảm 10 000, nên mã gốc không bị ghi đè. Server không kiểm trùng trước khi ghi mà để ràng buộc `UNIQUE` của CSDL báo lỗi, rồi trả nguyên lỗi đó với mã 500.
+
+- **Severity / Priority:** Medium / P2 — dữ liệu không bị hỏng, nhưng client nhận 500 (lỗi server) cho một lỗi nhập liệu thông thường, và response lộ loại CSDL, tên bảng, tên cột
+- **AI bỏ sót?** Không — TC-FR17-027, 028 của AI phát hiện
+- **Bằng chứng tái hiện (Newman htmlextra report):** request ![BUG-FR17-02 request](../evidence/bugs/FR-17/BUG-FR17-02_request.png) response ![BUG-FR17-02 response](../evidence/bugs/FR-17/BUG-FR17-02_response.png)
+- **Bằng chứng GitHub Issue:** ![BUG-FR17-02](../evidence/bugs/FR-17/BUG-FR17-02.png)
+
+## BUG-FR17-03 — Xóa coupon không kiểm `id`
+
+- **API / endpoint:** `DELETE /api/admin/coupons/:id`
+- **TC phát hiện:** TC-FR17-025 (`id` không tồn tại 999999999), 026 (`id` = `abc`); TC-FR17-034 (test quan sát: xóa lần 2 cùng `id`) cho cùng hiện tượng
+- **Yêu cầu vi phạm:** Quy ước HTTP — tài nguyên không tồn tại → 404, tham số sai định dạng → 400 / 404. README không yêu cầu cụ thể nên đây là **lệch quy ước HTTP**, không phải vi phạm FR-17 (spec 6.4 không mô tả response — GAP-12)
+- **Tiền điều kiện:** Backend vừa khởi động; token admin
+- **Request:** (TC-FR17-025)
+
+  ```http
+  DELETE http://localhost:3000/api/admin/coupons/999999999
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9s…
+  X-Student-Id: 23120409
+  ```
+
+- **Kỳ vọng:** 404
+- **Thực tế:** 200
+
+  ```json
+  {"message": "Coupon deleted"}
+  ```
+
+  TC-FR17-026 (`DELETE /api/admin/coupons/abc`) và TC-FR17-034 (xóa lần 2 coupon `id` 35 đã bị xóa) cũng nhận 200 `{"message":"Coupon deleted"}`. Server báo xóa thành công mà không kiểm có dòng nào bị xóa.
+
+- **Severity / Priority:** Low / P3 — không làm hỏng dữ liệu, nhưng admin (hoặc client) nhận thông báo "đã xóa" sai khi nhập nhầm `id`
+- **AI bỏ sót?** Không — TC-FR17-025, 026 của AI phát hiện
+- **Bằng chứng tái hiện (Newman htmlextra report):** request ![BUG-FR17-03 request](../evidence/bugs/FR-17/BUG-FR17-03_request.png) response ![BUG-FR17-03 response](../evidence/bugs/FR-17/BUG-FR17-03_response.png)
+- **Bằng chứng GitHub Issue:** ![BUG-FR17-03](../evidence/bugs/FR-17/BUG-FR17-03.png)
