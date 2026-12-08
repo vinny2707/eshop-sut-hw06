@@ -13681,18 +13681,30 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.collectionVariables.set('se04Code', 'F17SE04' + Date.now());",
+                  "pm.collectionVariables.set('tc039_pre_ok_why', '');",
                   "pm.collectionVariables.set('tc039_pre_ok', 'no');",
-                  "try {",
-                  "  const parts = String(pm.collectionVariables.get('userToken') || '').split('.');",
-                  "  const dec = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return atob(s); };",
-                  "  const enc = (s) => btoa(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');",
-                  "  const p = JSON.parse(dec(parts[1] || ''));",
-                  "  if (p && Object.prototype.hasOwnProperty.call(p, 'role')) {",
-                  "    p.role = 'admin';",
-                  "    pm.collectionVariables.set('se04NoneAdminToken', 'eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.' + enc(JSON.stringify(p)) + '.');",
-                  "    pm.collectionVariables.set('tc039_pre_ok', 'yes');",
+                  "const t = String(pm.environment.get('userToken') || '');",
+                  "if (!t) {",
+                  "  pm.collectionVariables.set('tc039_pre_ok_why', 'không đọc được userToken từ environment (00 Setup chưa chạy hoặc đăng nhập user lỗi)');",
+                  "} else {",
+                  "  try {",
+                  "    const _atob = typeof atob === 'function' ? atob : require('atob');",
+                  "    const _btoa = typeof btoa === 'function' ? btoa : require('btoa');",
+                  "    const parts = t.split('.');",
+                  "    const dec = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return _atob(s); };",
+                  "    const enc = (s) => _btoa(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');",
+                  "    const p = JSON.parse(dec(parts[1] || ''));",
+                  "    if (p && Object.prototype.hasOwnProperty.call(p, 'role')) {",
+                  "      p.role = 'admin';",
+                  "      pm.collectionVariables.set('se04NoneAdminToken', 'eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.' + enc(JSON.stringify(p)) + '.');",
+                  "      pm.collectionVariables.set('tc039_pre_ok', 'yes');",
+                  "    } else {",
+                  "      pm.collectionVariables.set('tc039_pre_ok_why', 'payload của userToken không có trường role');",
+                  "    }",
+                  "  } catch (e) {",
+                  "    pm.collectionVariables.set('tc039_pre_ok_why', 'không giải mã được payload userToken: ' + e.message);",
                   "  }",
-                  "} catch (e) {}"
+                  "}"
                 ]
               }
             },
@@ -13702,7 +13714,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "if (pm.collectionVariables.get('tc039_pre_ok') !== 'yes') {",
-                  "  pm.test('TC-FR17-039 tiền điều kiện không đạt — không kết luận', () => { throw new Error('payload của userToken không có trường role'); });",
+                  "  pm.test('TC-FR17-039 tiền điều kiện không đạt — không kết luận', () => { throw new Error(pm.collectionVariables.get('tc039_pre_ok_why') || 'không dựng được token alg none'); });",
                   "} else {",
                   "  pm.test('TC-FR17-039 status thuộc [401, 403]', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));",
                   "  pm.test('TC-FR17-039 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
@@ -14312,19 +14324,32 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "pm.collectionVariables.set('tc042_pre_ok_why', '');",
+                  "if (pm.collectionVariables.get('tc042_pre_ok') !== 'yes') { pm.collectionVariables.set('tc042_pre_ok_why', 'PRE tạo / lấy id coupon se07 không đạt'); }",
                   "if (pm.collectionVariables.get('tc042_pre_ok') === 'yes') {",
                   "  pm.collectionVariables.set('tc042_pre_ok_forge', 'no');",
-                  "  try {",
-                  "    const parts = String(pm.collectionVariables.get('userToken') || '').split('.');",
-                  "    const dec = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return atob(s); };",
-                  "    const enc = (s) => btoa(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');",
-                  "    const p = JSON.parse(dec(parts[1] || ''));",
-                  "    if (p && Object.prototype.hasOwnProperty.call(p, 'role')) {",
-                  "      p.role = 'admin';",
-                  "      pm.collectionVariables.set('se07NoneAdminToken', 'eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.' + enc(JSON.stringify(p)) + '.');",
-                  "      pm.collectionVariables.set('tc042_pre_ok_forge', 'yes');",
+                  "  const t = String(pm.environment.get('userToken') || '');",
+                  "  if (!t) {",
+                  "    pm.collectionVariables.set('tc042_pre_ok_why', 'không đọc được userToken từ environment (00 Setup chưa chạy hoặc đăng nhập user lỗi)');",
+                  "  } else {",
+                  "    try {",
+                  "      const _atob = typeof atob === 'function' ? atob : require('atob');",
+                  "      const _btoa = typeof btoa === 'function' ? btoa : require('btoa');",
+                  "      const parts = t.split('.');",
+                  "      const dec = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return _atob(s); };",
+                  "      const enc = (s) => _btoa(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');",
+                  "      const p = JSON.parse(dec(parts[1] || ''));",
+                  "      if (p && Object.prototype.hasOwnProperty.call(p, 'role')) {",
+                  "        p.role = 'admin';",
+                  "        pm.collectionVariables.set('se07NoneAdminToken', 'eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.' + enc(JSON.stringify(p)) + '.');",
+                  "        pm.collectionVariables.set('tc042_pre_ok_forge', 'yes');",
+                  "      } else {",
+                  "        pm.collectionVariables.set('tc042_pre_ok_why', 'payload của userToken không có trường role');",
+                  "      }",
+                  "    } catch (e) {",
+                  "      pm.collectionVariables.set('tc042_pre_ok_why', 'không giải mã được payload userToken: ' + e.message);",
                   "    }",
-                  "  } catch (e) {}",
+                  "  }",
                   "  if (pm.collectionVariables.get('tc042_pre_ok_forge') !== 'yes') { pm.collectionVariables.set('tc042_pre_ok', 'no'); }",
                   "}"
                 ]
@@ -14336,7 +14361,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "if (pm.collectionVariables.get('tc042_pre_ok') !== 'yes') {",
-                  "  pm.test('TC-FR17-042 tiền điều kiện không đạt — không kết luận', () => { throw new Error('PRE tạo / lấy id coupon se07 không đạt hoặc payload userToken không có role'); });",
+                  "  pm.test('TC-FR17-042 tiền điều kiện không đạt — không kết luận', () => { throw new Error(pm.collectionVariables.get('tc042_pre_ok_why') || 'PRE tạo / lấy id coupon se07 không đạt'); });",
                   "} else {",
                   "  pm.test('TC-FR17-042 status thuộc [401, 403]', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));",
                   "  pm.test('TC-FR17-042 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
@@ -15082,8 +15107,8 @@
                   "function couponList(b) { if (Array.isArray(b)) return b; if (b && typeof b === 'object') { const ks = Object.keys(b).filter((k) => Array.isArray(b[k])); if (ks.length === 1) return b[ks[0]]; } return null; }",
                   "const arr = couponList(pm.response.json());",
                   "pm.test('TC-FR17-048 body là mảng hoặc object có đúng một field mảng (DG-12)', () => pm.expect(arr, 'cấu trúc thực tế: ' + pm.response.text().slice(0, 200)).to.be.an('array'));",
-                  "const listSchema = {\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"code\"],\"properties\":{\"code\":{\"type\":\"string\"}}}};",
-                  "pm.test('TC-FR17-048 mọi phần tử có code kiểu string (COUPON_LIST)', () => pm.expect(arr || []).to.have.jsonSchema(listSchema));",
+                  "const listSchema = {\"type\":\"array\",\"items\":{\"type\":\"object\"}};",
+                  "pm.test('TC-FR17-048 mọi phần tử là object (COUPON_LIST)', () => pm.expect(arr || []).to.have.jsonSchema(listSchema));",
                   "const couponSchema = {\"type\":\"object\",\"required\":[\"code\"],\"properties\":{\"code\":{\"type\":\"string\"},\"type\":{\"type\":\"string\",\"enum\":[\"percent\",\"fixed\"]},\"discount_value\":{\"type\":\"number\"},\"min_order_amount\":{\"type\":\"number\"},\"expired_at\":{\"type\":\"string\"},\"max_uses_per_user\":{\"type\":\"integer\"}}};",
                   "['SAVE10', 'BIGBUY', 'VIP100', 'EXPIRED'].forEach((code) => {",
                   "  const c = (arr || []).find((x) => x && x.code === code);",
@@ -15749,7 +15774,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.collectionVariables.set('ext05Code', 'F17EXT05' + Date.now());",
-                  "const p = String(pm.collectionVariables.get('adminToken') || '').split('.');",
+                  "const p = String(pm.environment.get('adminToken') || '').split('.');",
+                  "pm.collectionVariables.set('ext05_pre_ok', p.length === 3 && p[2] ? 'yes' : 'no');",
                   "const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';",
                   "const s = p[2] || ''; const i = A.indexOf(s.charAt(0));",
                   "p[2] = (i < 0 ? 'A' : A[(i + 1) % 64]) + s.slice(1);",
@@ -15762,10 +15788,14 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('TC-FR17-EXT-05 status thuộc [401, 403]', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));",
-                  "pm.test('TC-FR17-EXT-05 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
-                  "pm.test('TC-FR17-EXT-05 response là JSON', () => { pm.response.json(); });",
-                  "pm.test('TC-FR17-EXT-05 không 2xx', () => pm.expect(pm.response.code < 200 || pm.response.code >= 300).to.be.true);"
+                  "if (pm.collectionVariables.get('ext05_pre_ok') !== 'yes') {",
+                  "  pm.test('TC-FR17-EXT-05 tiền điều kiện không đạt — không kết luận', () => { throw new Error('không đọc được adminToken từ environment (00 Setup chưa chạy hoặc đăng nhập admin lỗi)'); });",
+                  "} else {",
+                  "  pm.test('TC-FR17-EXT-05 status thuộc [401, 403]', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));",
+                  "  pm.test('TC-FR17-EXT-05 Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json'));",
+                  "  pm.test('TC-FR17-EXT-05 response là JSON', () => { pm.response.json(); });",
+                  "  pm.test('TC-FR17-EXT-05 không 2xx', () => pm.expect(pm.response.code < 200 || pm.response.code >= 300).to.be.true);",
+                  "}"
                 ]
               }
             }
@@ -15807,6 +15837,15 @@
         {
           "name": "TC-FR17-EXT-05 [kiểm tra sau] coupon không bị tạo thật",
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get('ext05_pre_ok') !== 'yes') { pm.execution.skipRequest(); }"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {

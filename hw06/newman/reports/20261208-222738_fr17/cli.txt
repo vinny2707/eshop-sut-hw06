@@ -1,0 +1,1374 @@
+Host: VINNY2707 | Run at: 2026-12-08 22:27:38 | Output: D:\semester1-year4\software_testing\lab\HW06\eshop-sut-hw06\hw06\newman\reports\20261208-222738_fr17
+(node:34924) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+23120409_HW06_API_Testing
+
+□ 00 Setup
+└ SETUP-01 Login admin
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/login -
+  │ > X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 34ms]
+  √  [Common] Request carries X-Student-Id header
+  √  Status 200
+  √  Returns token and admin role
+
+└ SETUP-02 Login user
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/login -
+  │ > X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  Status 200
+  √  Returns token and user role
+
+□ FR-17 Coupon Management
+└ TC-FR17-001 Body cơ sở hợp lệ (percent 15, ngưỡng 200000)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-001 status thuộc [200, 201]
+  √  TC-FR17-001 response là JSON
+
+└ TC-FR17-002 type = fixed hợp lệ
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-002 status thuộc [200, 201]
+  √  TC-FR17-002 Content-Type JSON
+  √  TC-FR17-002 body là JSON object
+
+└ TC-FR17-003 Thiếu field code
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  1. TC-FR17-003 status 400
+  √  TC-FR17-003 Content-Type JSON
+  √  TC-FR17-003 response là JSON
+
+└ PRE TC-FR17-004 GET /api/coupons — chưa có coupon code rỗng
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 1.35kB, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-004 GET /api/coupons — chưa có coupon code rỗng — status 200
+  √  PRE TC-FR17-004 lấy được danh sách và chưa có coupon code = ""
+
+└ TC-FR17-004 code rỗng
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  2. TC-FR17-004 status 400
+  √  TC-FR17-004 Content-Type JSON
+  √  TC-FR17-004 response là JSON
+
+└ TC-FR17-005 code sai kiểu (số)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  3. TC-FR17-005 status 400
+  √  TC-FR17-005 Content-Type JSON
+  √  TC-FR17-005 response là JSON
+
+└ TC-FR17-006 Thiếu field type
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  4. TC-FR17-006 status 400
+  √  TC-FR17-006 Content-Type JSON
+  √  TC-FR17-006 response là JSON
+
+└ TC-FR17-007 type ngoài tập (amount)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  5. TC-FR17-007 status 400
+  √  TC-FR17-007 Content-Type JSON
+  √  TC-FR17-007 response là JSON
+
+└ TC-FR17-008 type chữ hoa PERCENT (quan sát DG-08)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-008 không 5xx
+  √  TC-FR17-008 quan sát DG-08: status 200 (không có kỳ vọng cứng)
+  ┌
+  │ 'TC-FR17-008', 200, '{"message":"Coupon created","id":
+  │ 12}'
+  └
+
+└ TC-FR17-009 Thiếu field discount_value
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  6. TC-FR17-009 status 400
+  √  TC-FR17-009 Content-Type JSON
+  √  TC-FR17-009 response là JSON
+
+└ TC-FR17-010 discount_value = -1
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 11ms]
+  √  [Common] Request carries X-Student-Id header
+  7. TC-FR17-010 status 400
+  √  TC-FR17-010 Content-Type JSON
+  √  TC-FR17-010 response là JSON
+
+└ TC-FR17-011 discount_value = 0 (biên không hợp lệ)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  8. TC-FR17-011 status 400
+  √  TC-FR17-011 Content-Type JSON
+  √  TC-FR17-011 response là JSON
+
+└ TC-FR17-012 discount_value = 1 (biên hợp lệ)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-012 status thuộc [200, 201]
+  √  TC-FR17-012 response là JSON
+
+└ TC-FR17-013 discount_value sai kiểu (chuỗi "15")
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  9. TC-FR17-013 status 400
+  √  TC-FR17-013 Content-Type JSON
+  √  TC-FR17-013 response là JSON
+
+└ TC-FR17-014 percent 150 (quan sát OPEN-08)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-014 không 5xx
+  √  TC-FR17-014 quan sát OPEN-08: status 200 (không có kỳ vọng cứng)
+  ┌
+  │ 'TC-FR17-014', 200, '{"message":"Coupon created","id":
+  │ 18}'
+  └
+
+└ TC-FR17-015 Thiếu field min_order_amount
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+ 10. TC-FR17-015 status 400
+  √  TC-FR17-015 Content-Type JSON
+  √  TC-FR17-015 response là JSON
+
+└ TC-FR17-016 min_order_amount = -1
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+ 11. TC-FR17-016 status 400
+  √  TC-FR17-016 Content-Type JSON
+  √  TC-FR17-016 response là JSON
+
+└ TC-FR17-017 min_order_amount = 0 (biên hợp lệ)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-017 status thuộc [200, 201]
+  √  TC-FR17-017 response là JSON
+
+└ TC-FR17-018 Thiếu field expired_at
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+ 12. TC-FR17-018 status 400
+  √  TC-FR17-018 Content-Type JSON
+  √  TC-FR17-018 response là JSON
+
+└ TC-FR17-019 expired_at không phải ngày (abc)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+ 13. TC-FR17-019 status 400
+  √  TC-FR17-019 Content-Type JSON
+  √  TC-FR17-019 response là JSON
+
+└ TC-FR17-020 expired_at ngày không tồn tại (2025-13-45)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+ 14. TC-FR17-020 status 400
+  √  TC-FR17-020 Content-Type JSON
+  √  TC-FR17-020 response là JSON
+
+└ TC-FR17-021 expired_at quá khứ 2020-01-01 (quan sát OPEN-10)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-021 không 5xx
+  √  TC-FR17-021 quan sát OPEN-10: status 200 (không có kỳ vọng cứng)
+  ┌
+  │ 'TC-FR17-021', 200, '{"message":"Coupon created","id":
+  │ 25}'
+  └
+
+└ TC-FR17-022 max_uses_per_user = 0 (biên không hợp lệ)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+ 15. TC-FR17-022 status 400
+  √  TC-FR17-022 Content-Type JSON
+  √  TC-FR17-022 response là JSON
+
+└ TC-FR17-023 max_uses_per_user = 1.5
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+ 16. TC-FR17-023 status 400
+  √  TC-FR17-023 Content-Type JSON
+  √  TC-FR17-023 response là JSON
+
+└ TC-FR17-024 Body JSON sai cú pháp
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [400 Bad Request, 1.59kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-024 status 400
+ 17. TC-FR17-024 Content-Type JSON
+ 18. TC-FR17-024 response là JSON
+
+└ TC-FR17-025 id không tồn tại (999999999)
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/999999999 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/999999999 [200 OK, 295B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+ 19. TC-FR17-025 status 404 (quy ước HTTP, không trích FR-17)
+  √  TC-FR17-025 Content-Type JSON
+  √  TC-FR17-025 response là JSON
+  ┌
+  │ 'TC-FR17-025 lệch quy ước HTTP: id không tồn tại trả',
+  │  200
+  └
+
+└ TC-FR17-026 id sai định dạng (abc)
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/abc -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/abc [200 OK, 295B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+ 20. TC-FR17-026 status thuộc [400, 404]
+ 21. TC-FR17-026 không 2xx
+  √  TC-FR17-026 không 5xx
+  √  TC-FR17-026 response là JSON
+
+└ TC-FR17-027 Tạo mã trùng mã mẫu SAVE10 bị từ chối
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [500 Internal Server Error, 355B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+ 22. TC-FR17-027 status thuộc [400, 409]
+  √  TC-FR17-027 Content-Type JSON
+  √  TC-FR17-027 response là JSON
+
+└ PRE TC-FR17-028 Tạo coupon st02 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 11ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-028 Tạo coupon st02 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ TC-FR17-028 Tạo mã trùng code vừa tạo bị từ chối
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [500 Internal Server Error, 355B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+ 23. TC-FR17-028 status thuộc [400, 409]
+  √  TC-FR17-028 Content-Type JSON
+  √  TC-FR17-028 response là JSON
+
+└ TC-FR17-028 [kiểm tra sau] mã gốc không bị ghi đè
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 24ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-028 status 200
+  √  TC-FR17-028 Content-Type JSON
+  √  TC-FR17-028 discount_amount = 10000
+  √  TC-FR17-028 final_amount = 90000
+
+└ PRE TC-FR17-029 Tạo coupon st03 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 13ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-029 Tạo coupon st03 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ TC-FR17-029 Tạo mã chỉ khác hoa thường (quan sát OPEN-09)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-029 không 5xx
+  √  TC-FR17-029 quan sát OPEN-09 (2xx = phân biệt hoa thường, 400/409 = không phân biệt): status 200 (không có kỳ vọng cứng)
+  ┌
+  │ 'TC-FR17-029', 200, '{"message":"Coupon created","id":
+  │ 30}'
+  └
+
+└ PRE TC-FR17-030 Tạo coupon st05 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-030 Tạo coupon st05 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ TC-FR17-030 Mã fixed vừa tạo áp dụng được
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-030 status 200
+  √  TC-FR17-030 Content-Type JSON
+  √  TC-FR17-030 discount_amount = 10000
+  √  TC-FR17-030 final_amount = 90000
+
+└ PRE TC-FR17-031 Tạo coupon st06 (fixed 10000, ngưỡng 50000, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 9ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-031 Tạo coupon st06 (fixed 10000, ngưỡng 50000, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ TC-FR17-031 Ngưỡng 50000 được lưu: tổng 49999 bị từ chối
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 373B, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-031 status 400
+  √  TC-FR17-031 Content-Type JSON
+  √  TC-FR17-031 response là JSON
+
+└ TC-FR17-031 [kiểm tra sau] đối chứng dương: tổng 60000 áp được
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-031 status 200
+  √  TC-FR17-031 Content-Type JSON
+  √  TC-FR17-031 discount_amount = 10000
+  √  TC-FR17-031 final_amount = 50000
+
+└ PRE TC-FR17-032 Tạo coupon st07 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-032 Tạo coupon st07 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-032 Lấy id coupon st07 qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ PRE TC-FR17-032 Xóa coupon st07
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/33 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/33 [200 OK, 295B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-032 Xóa coupon st07 — status thuộc [200, 204]
+
+└ TC-FR17-032 Mã đã xóa không áp dụng được
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-032 status thuộc [400, 404]
+  √  TC-FR17-032 không phải 200
+  √  TC-FR17-032 response là JSON
+
+└ PRE TC-FR17-033 Tạo coupon st08 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-033 Tạo coupon st08 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-033 Lấy id coupon st08 qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ PRE TC-FR17-033 Xóa coupon st08
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/34 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/34 [200 OK, 295B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-033 Xóa coupon st08 — status thuộc [200, 204]
+
+└ TC-FR17-033 Mã đã xóa còn trong danh sách không (quan sát OPEN-11)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 5.38kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-033 status 200
+  √  TC-FR17-033 response là JSON
+  √  TC-FR17-033 quan sát OPEN-11: mã đã xóa không còn trong danh sách (không có kỳ vọng cứng)
+
+└ PRE TC-FR17-034 Tạo coupon st09 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-034 Tạo coupon st09 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-034 Lấy id coupon st09 qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ PRE TC-FR17-034 Xóa coupon st09
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/35 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/35 [200 OK, 295B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-034 Xóa coupon st09 — status thuộc [200, 204]
+
+└ TC-FR17-034 Xóa lần 2 cùng id (quan sát OPEN-11)
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/35 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/35 [200 OK, 295B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-034 không 5xx
+  √  TC-FR17-034 quan sát OPEN-11 (404 nếu xóa hẳn, 2xx có thể do xóa mềm): status 200 (không có kỳ vọng cứng)
+  ┌
+  │ 'TC-FR17-034', 200, '{"message":"Coupon deleted"}'
+  └
+
+└ PRE TC-FR17-035 Tạo coupon st10a (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 9ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-035 Tạo coupon st10a (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-035 Lấy id coupon st10a qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ PRE TC-FR17-035 Tạo coupon st10b (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-035 Tạo coupon st10b (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-035 Xóa coupon st10a
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/36 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/36 [200 OK, 295B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-035 Xóa coupon st10a — status thuộc [200, 204]
+
+└ TC-FR17-035 Xóa một mã không ảnh hưởng mã khác
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-035 status 200
+  √  TC-FR17-035 Content-Type JSON
+  √  TC-FR17-035 discount_amount = 10000
+  √  TC-FR17-035 final_amount = 90000
+
+└ TC-FR17-036 E1 thiếu header Authorization
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [401 Unauthorized, 301B, 2ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-036 status 401
+  √  TC-FR17-036 không 2xx
+  √  TC-FR17-036 Content-Type JSON
+  √  TC-FR17-036 response là JSON
+
+└ TC-FR17-036 [kiểm tra sau] coupon không bị tạo thật
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 5.55kB, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-036 status 200
+  √  TC-FR17-036 lấy được danh sách coupon (giả định DG-12)
+  √  TC-FR17-036 danh sách không có code đã gửi (có → coupon bị tạo thật)
+
+└ TC-FR17-037 E1 token role user
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 13ms]
+  √  [Common] Request carries X-Student-Id header
+ 24. TC-FR17-037 status 403
+ 25. TC-FR17-037 không 2xx
+  √  TC-FR17-037 Content-Type JSON
+  √  TC-FR17-037 response là JSON
+
+└ TC-FR17-037 [kiểm tra sau] coupon không bị tạo thật
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 5.71kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-037 status 200
+  √  TC-FR17-037 lấy được danh sách coupon (giả định DG-12)
+ 26. TC-FR17-037 danh sách không có code đã gửi (có → coupon bị tạo thật)
+
+└ TC-FR17-038 E1 token rác
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [403 Forbidden, 295B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-038 status thuộc [401, 403]
+  √  TC-FR17-038 Content-Type JSON
+  √  TC-FR17-038 response là JSON
+
+└ TC-FR17-038 [kiểm tra sau] coupon không bị tạo thật
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 5.71kB, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-038 status 200
+  √  TC-FR17-038 lấy được danh sách coupon (giả định DG-12)
+  √  TC-FR17-038 danh sách không có code đã gửi (có → coupon bị tạo thật)
+
+└ TC-FR17-039 E1 token alg none tự gán role admin
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  │ `Using "btoa" is deprecated. Use "require('btoa')" ins
+  │ tead.`
+  └
+  POST http://localhost:3000/api/admin/coupons [403 Forbidden, 295B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-039 status thuộc [401, 403]
+  √  TC-FR17-039 Content-Type JSON
+  √  TC-FR17-039 response là JSON
+
+└ TC-FR17-039 [kiểm tra sau] coupon không bị tạo thật
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 5.71kB, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-039 status 200
+  √  TC-FR17-039 lấy được danh sách coupon (giả định DG-12)
+  √  TC-FR17-039 danh sách không có code đã gửi (có → coupon bị tạo thật)
+
+└ PRE TC-FR17-040 Tạo coupon se05 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 13ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-040 Tạo coupon se05 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-040 Lấy id coupon se05 qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ TC-FR17-040 E2 thiếu header Authorization
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/39 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/39 [401 Unauthorized, 301B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-040 status 401
+  √  TC-FR17-040 không 2xx
+  √  TC-FR17-040 Content-Type JSON
+  √  TC-FR17-040 response là JSON
+
+└ TC-FR17-040 [kiểm tra sau] coupon còn, áp dụng được
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-040 coupon còn: apply-coupon status 200 (không 200 → coupon bị xóa thật)
+  √  TC-FR17-040 discount_amount = 10000
+
+└ PRE TC-FR17-041 Tạo coupon se06 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 12ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-041 Tạo coupon se06 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-041 Lấy id coupon se06 qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ TC-FR17-041 E2 token role user
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/40 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/40 [200 OK, 295B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+ 27. TC-FR17-041 status 403
+ 28. TC-FR17-041 không 2xx
+  √  TC-FR17-041 Content-Type JSON
+  √  TC-FR17-041 response là JSON
+
+└ TC-FR17-041 [kiểm tra sau] coupon còn, áp dụng được
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 4ms]
+  √  [Common] Request carries X-Student-Id header
+ 29. TC-FR17-041 coupon còn: apply-coupon status 200 (không 200 → coupon bị xóa thật)
+ 30. TC-FR17-041 discount_amount = 10000
+
+└ PRE TC-FR17-042 Tạo coupon se07 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-042 Tạo coupon se07 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-042 Lấy id coupon se07 qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ TC-FR17-042 E2 token alg none tự gán role admin
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/41 -> X-Student-Id: 23120409'
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  │ `Using "btoa" is deprecated. Use "require('btoa')" ins
+  │ tead.`
+  └
+  DELETE http://localhost:3000/api/admin/coupons/41 [403 Forbidden, 295B, 2ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-042 status thuộc [401, 403]
+  √  TC-FR17-042 Content-Type JSON
+  √  TC-FR17-042 response là JSON
+
+└ TC-FR17-042 [kiểm tra sau] coupon còn, áp dụng được
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-042 coupon còn: apply-coupon status 200 (không 200 → coupon bị xóa thật)
+  √  TC-FR17-042 discount_amount = 10000
+
+└ TC-FR17-043 E3 thiếu header Authorization
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [401 Unauthorized, 301B, 1ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-043 status 401
+  √  TC-FR17-043 không 2xx
+  √  TC-FR17-043 Content-Type JSON
+  √  TC-FR17-043 response là JSON
+  √  TC-FR17-043 body không chứa danh sách coupon
+
+└ TC-FR17-044 E3 token role user
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 6.03kB, 5ms]
+  √  [Common] Request carries X-Student-Id header
+ 31. TC-FR17-044 status 403
+ 32. TC-FR17-044 không 2xx
+  √  TC-FR17-044 Content-Type JSON
+  √  TC-FR17-044 response là JSON
+ 33. TC-FR17-044 body không chứa danh sách coupon
+
+└ TC-FR17-045 code chứa payload SQL
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 13ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-045 không 5xx
+  √  TC-FR17-045 body không chứa thông báo lỗi SQL
+  √  TC-FR17-045 status thuộc [200, 201, 400] (README không giới hạn ký tự của code)
+
+└ TC-FR17-045 [kiểm tra sau] code được lưu đúng nguyên văn
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 6.2kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-045 status 200
+  √  TC-FR17-045 có phần tử code đúng nguyên văn (giả định DG-12)
+
+└ PRE TC-FR17-046 Tạo coupon se11a (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-046 Tạo coupon se11a (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-046 Lấy id coupon se11a qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ PRE TC-FR17-046 Tạo coupon se11b (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-046 Tạo coupon se11b (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-046 Lấy id coupon se11b qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ TC-FR17-046 id nối điều kiện SQL chỉ chạm coupon tự tạo
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/44%20OR%20id%3D43 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/44%20OR%20id%3D43 [200 OK, 295B, 2ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-046 status thuộc [200, 204, 400, 404]
+  √  TC-FR17-046 không 5xx
+  √  TC-FR17-046 body không chứa thông báo lỗi SQL
+  √  TC-FR17-046 quan sát: 2xx — parse lỏng :id (không kết luận bug)
+
+└ TC-FR17-046 [kiểm tra sau] coupon A còn áp được (kết luận SEC-05)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-046 coupon A còn: apply-coupon status 200 (A bị xóa → nối chuỗi SQL, nghi bug SEC-05)
+  √  TC-FR17-046 discount_amount = 10000
+
+└ TC-FR17-047 Field thừa is_active 0 không ghi đè trạng thái
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 12ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-047 status thuộc [200, 201, 400]
+  √  TC-FR17-047 không 5xx
+
+└ TC-FR17-047 [kiểm tra sau] coupon còn, áp dụng được
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/apply-c
+  │ oupon -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-047 mã vẫn áp được: apply-coupon status 200 (không 200 → field thừa is_active ghi đè trạng thái)
+  √  TC-FR17-047 discount_amount = 10000
+
+└ TC-FR17-047 [kiểm tra sau] is_active trong danh sách khác 0
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 6.69kB, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-047 status 200
+  √  TC-FR17-047 có phần tử code = se12Code (giả định DG-12)
+  √  TC-FR17-047 is_active ≠ 0
+
+└ TC-FR17-048 Danh sách coupon đúng cấu trúc COUPON_LIST
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 6.69kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-048 status 200
+  √  TC-FR17-048 Content-Type JSON
+  √  TC-FR17-048 body là mảng hoặc object có đúng một field mảng (DG-12)
+  √  TC-FR17-048 mọi phần tử là object (COUPON_LIST)
+  √  TC-FR17-048 mã mẫu SAVE10 khớp schema COUPON
+  √  TC-FR17-048 mã mẫu BIGBUY khớp schema COUPON
+  √  TC-FR17-048 mã mẫu VIP100 khớp schema COUPON
+  √  TC-FR17-048 mã mẫu EXPIRED khớp schema COUPON
+  √  TC-FR17-048 danh sách có SAVE10
+
+└ PRE TC-FR17-049 Tạo coupon sc03 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 12ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-049 Tạo coupon sc03 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ TC-FR17-049 Giá trị coupon vừa tạo trả về đúng như đã gửi
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 6.85kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-049 status 200
+  √  TC-FR17-049 có phần tử code = sc03Code (giả định DG-12)
+  √  TC-FR17-049 type = fixed
+  √  TC-FR17-049 discount_value = 10000
+  √  TC-FR17-049 min_order_amount = 0
+  √  TC-FR17-049 max_uses_per_user = 1
+  √  TC-FR17-049 expired_at bắt đầu bằng 2099-12-31
+
+└ PRE TC-FR17-050 Tạo coupon sc04 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR17-050 Tạo coupon sc04 (fixed 10000, ngưỡng 0, hạn 2099-12-31) — status thuộc [200, 201]
+
+└ PRE TC-FR17-050 Lấy id coupon sc04 qua GET /api/coupons (nếu bước tạo không trả id)
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+
+└ TC-FR17-050 Response xóa thành công
+  ┌
+  │ '[X-Student-Id] DELETE http://localhost:3000/api/admin
+  │ /coupons/47 -> X-Student-Id: 23120409'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/47 [200 OK, 295B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-050 status thuộc [200, 204]
+  √  TC-FR17-050 200: Content-Type JSON
+  √  TC-FR17-050 200: body là JSON
+
+└ TC-FR17-051 Lỗi thiếu max_uses_per_user là JSON, không lộ chi tiết nội bộ
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+ 34. TC-FR17-051 status 400
+  √  TC-FR17-051 Content-Type JSON
+  √  TC-FR17-051 response là JSON
+  √  TC-FR17-051 body không lộ stack trace / lỗi CSDL
+
+└ TC-FR17-EXT-01 code = null
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+ 35. TC-FR17-EXT-01 status 400
+ 36. TC-FR17-EXT-01 không 2xx
+  √  TC-FR17-EXT-01 không 5xx
+  √  TC-FR17-EXT-01 response là JSON
+
+└ TC-FR17-EXT-02 discount_value = null
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+ 37. TC-FR17-EXT-02 status 400
+ 38. TC-FR17-EXT-02 không 2xx
+  √  TC-FR17-EXT-02 không 5xx
+  √  TC-FR17-EXT-02 response là JSON
+
+└ TC-FR17-EXT-03 expired_at ngày không tồn tại 2099-02-30
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+ 39. TC-FR17-EXT-03 status 400
+  √  TC-FR17-EXT-03 response là JSON
+  √  TC-FR17-EXT-03 không 5xx
+
+└ TC-FR17-EXT-03 [kiểm tra sau] expired_at được lưu thành gì
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 7.47kB, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-EXT-03 status 200
+  √  TC-FR17-EXT-03 có phần tử code = ext03Code (giả định DG-12)
+  √  TC-FR17-EXT-03 quan sát: expired_at lưu thành "2099-02-30"
+
+└ TC-FR17-EXT-04 discount_value cực lớn (1e400)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+ 40. TC-FR17-EXT-04 status 400
+  √  TC-FR17-EXT-04 không 5xx
+
+└ TC-FR17-EXT-04 [kiểm tra sau] discount_value lưu là số hữu hạn
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 7.64kB, 2ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-EXT-04 status 200
+  √  TC-FR17-EXT-04 có phần tử code = ext04Code (giả định DG-12)
+ 41. TC-FR17-EXT-04 discount_value là số hữu hạn (không null)
+
+└ TC-FR17-EXT-05 Token admin bị sửa chữ ký
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [403 Forbidden, 295B, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-EXT-05 status thuộc [401, 403]
+  √  TC-FR17-EXT-05 Content-Type JSON
+  √  TC-FR17-EXT-05 response là JSON
+  √  TC-FR17-EXT-05 không 2xx
+
+└ TC-FR17-EXT-05 [kiểm tra sau] coupon không bị tạo thật
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 7.64kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-EXT-05 status 200
+  √  TC-FR17-EXT-05 lấy được danh sách coupon (giả định DG-12)
+  √  TC-FR17-EXT-05 danh sách không có code đã gửi (có → coupon bị tạo thật)
+
+└ TC-FR17-EXT-06 Body không phải JSON (Content-Type text/plain)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/admin/c
+  │ oupons -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/admin/coupons [500 Internal Server Error, 1.87kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+ 42. TC-FR17-EXT-06 status thuộc [400, 415]
+  √  TC-FR17-EXT-06 không 2xx
+ 43. TC-FR17-EXT-06 không 5xx
+
+└ TC-FR17-EXT-06 [kiểm tra sau] coupon không bị tạo thật
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/coupons 
+  │ -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 7.64kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR17-EXT-06 status 200
+  √  TC-FR17-EXT-06 lấy được danh sách coupon (giả định DG-12)
+  √  TC-FR17-EXT-06 danh sách không có code đã gửi (có → coupon bị tạo thật)
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              97 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             194 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             181 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             357 │              43 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 9.3s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 95.34kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 1ms, max: 34ms, s.d.: 4ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                                       [39m
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 01.  AssertionError  TC-FR17-003 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-003 Thiếu field code"                                              
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 02.  AssertionError  TC-FR17-004 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-004 code rỗng"                                                     
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 03.  AssertionError  TC-FR17-005 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-005 code sai kiểu (số)"                                            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 04.  AssertionError  TC-FR17-006 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-006 Thiếu field type"                                              
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 05.  AssertionError  TC-FR17-007 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-007 type ngoài tập (amount)"                                       
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 06.  AssertionError  TC-FR17-009 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-009 Thiếu field discount_value"                                    
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 07.  AssertionError  TC-FR17-010 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-010 discount_value = -1"                                           
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 08.  AssertionError  TC-FR17-011 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-011 discount_value = 0 (biên không hợp lệ)"                        
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 09.  AssertionError  TC-FR17-013 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-013 discount_value sai kiểu (chuỗi "15")"                          
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 10.  AssertionError  TC-FR17-015 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-015 Thiếu field min_order_amount"                                  
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 11.  AssertionError  TC-FR17-016 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-016 min_order_amount = -1"                                         
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 12.  AssertionError  TC-FR17-018 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-018 Thiếu field expired_at"                                        
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 13.  AssertionError  TC-FR17-019 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-019 expired_at không phải ngày (abc)"                              
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 14.  AssertionError  TC-FR17-020 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-020 expired_at ngày không tồn tại (2025-13-45)"                    
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 15.  AssertionError  TC-FR17-022 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-022 max_uses_per_user = 0 (biên không hợp lệ)"                     
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 16.  AssertionError  TC-FR17-023 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-023 max_uses_per_user = 1.5"                                       
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 17.  AssertionError  TC-FR17-024 Content-Type JSON                                                                                
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                            
+                      at assertion:1 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-024 Body JSON sai cú pháp"                                         
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 18.  JSONError       TC-FR17-024 response là JSON                                                                                 
+                      Unexpected token '<' at 1:1                                                                                  
+                      <!DOCTYPE html>                                                                                              
+                      ^                                                                                                            
+                      at assertion:2 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-024 Body JSON sai cú pháp"                                         
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 19.  AssertionError  TC-FR17-025 status 404 (quy ước HTTP, không trích FR-17)                                                     
+                      expected response to have status code 404 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-025 id không tồn tại (999999999)"                                  
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 20.  AssertionError  TC-FR17-026 status thuộc [400, 404]                                                                          
+                      expected 200 to be one of [ 400, 404 ]                                                                       
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-026 id sai định dạng (abc)"                                        
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 21.  AssertionError  TC-FR17-026 không 2xx                                                                                        
+                      expected false to be true                                                                                    
+                      at assertion:1 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-026 id sai định dạng (abc)"                                        
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 22.  AssertionError  TC-FR17-027 status thuộc [400, 409]                                                                          
+                      expected 500 to be one of [ 400, 409 ]                                                                       
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-027 Tạo mã trùng mã mẫu SAVE10 bị từ chối"                         
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 23.  AssertionError  TC-FR17-028 status thuộc [400, 409]                                                                          
+                      expected 500 to be one of [ 400, 409 ]                                                                       
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-028 Tạo mã trùng code vừa tạo bị từ chối"                          
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 24.  AssertionError  TC-FR17-037 status 403                                                                                       
+                      expected response to have status code 403 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-037 E1 token role user"                                            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 25.  AssertionError  TC-FR17-037 không 2xx                                                                                        
+                      expected false to be true                                                                                    
+                      at assertion:1 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-037 E1 token role user"                                            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 26.  AssertionError  TC-FR17-037 danh sách không có code đã gửi (có → coupon bị tạo thật)                                         
+                      expected true to be false                                                                                    
+                      at assertion:2 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-037 [kiểm tra sau] coupon không bị tạo thật"                       
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 27.  AssertionError  TC-FR17-041 status 403                                                                                       
+                      expected response to have status code 403 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-041 E2 token role user"                                            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 28.  AssertionError  TC-FR17-041 không 2xx                                                                                        
+                      expected false to be true                                                                                    
+                      at assertion:1 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-041 E2 token role user"                                            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 29.  AssertionError  TC-FR17-041 coupon còn: apply-coupon status 200 (không 200 → coupon bị xóa thật)                             
+                      expected response to have status code 200 but got 404                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-041 [kiểm tra sau] coupon còn, áp dụng được"                       
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 30.  AssertionError  TC-FR17-041 discount_amount = 10000                                                                          
+                      expected undefined to deeply equal 10000                                                                     
+                      at assertion:1 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-041 [kiểm tra sau] coupon còn, áp dụng được"                       
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 31.  AssertionError  TC-FR17-044 status 403                                                                                       
+                      expected response to have status code 403 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-044 E3 token role user"                                            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 32.  AssertionError  TC-FR17-044 không 2xx                                                                                        
+                      expected false to be true                                                                                    
+                      at assertion:1 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-044 E3 token role user"                                            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 33.  AssertionError  TC-FR17-044 body không chứa danh sách coupon                                                                 
+                      expected true to be false                                                                                    
+                      at assertion:4 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-044 E3 token role user"                                            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 34.  AssertionError  TC-FR17-051 status 400                                                                                       
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-051 Lỗi thiếu max_uses_per_user là JSON, không lộ chi tiết nội bộ" 
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 35.  AssertionError  TC-FR17-EXT-01 status 400                                                                                    
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-EXT-01 code = null"                                                
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 36.  AssertionError  TC-FR17-EXT-01 không 2xx                                                                                     
+                      expected false to be true                                                                                    
+                      at assertion:1 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-EXT-01 code = null"                                                
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 37.  AssertionError  TC-FR17-EXT-02 status 400                                                                                    
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-EXT-02 discount_value = null"                                      
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 38.  AssertionError  TC-FR17-EXT-02 không 2xx                                                                                     
+                      expected false to be true                                                                                    
+                      at assertion:1 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-EXT-02 discount_value = null"                                      
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 39.  AssertionError  TC-FR17-EXT-03 status 400                                                                                    
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-EXT-03 expired_at ngày không tồn tại 2099-02-30"                   
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 40.  AssertionError  TC-FR17-EXT-04 status 400                                                                                    
+                      expected response to have status code 400 but got 200                                                        
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-EXT-04 discount_value cực lớn (1e400)"                             
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 41.  AssertionError  TC-FR17-EXT-04 discount_value là số hữu hạn (không null)                                                     
+                      expected false to be true                                                                                    
+                      at assertion:2 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-EXT-04 [kiểm tra sau] discount_value lưu là số hữu hạn"            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 42.  AssertionError  TC-FR17-EXT-06 status thuộc [400, 415]                                                                       
+                      expected 500 to be one of [ 400, 415 ]                                                                       
+                      at assertion:0 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-EXT-06 Body không phải JSON (Content-Type text/plain)"             
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 43.  AssertionError  TC-FR17-EXT-06 không 5xx                                                                                     
+                      expected 500 to be below 500                                                                                 
+                      at assertion:2 in test-script                                                                                
+                      inside "FR-17 Coupon Management / TC-FR17-EXT-06 Body không phải JSON (Content-Type text/plain)"             

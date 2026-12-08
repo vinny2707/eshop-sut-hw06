@@ -2235,3 +2235,125 @@ Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generat
 
 - File: `hw06/testcases/ai_generated/FR17/07_export.md` đã duyệt (2026-12-08 22:07); folder `FR-17 Coupon Management` 105 request (57 test).
 - Chờ người dùng gọi `/api-test-generator run FR-17`.
+
+## AI-082
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 22:10 (UTC+07:00); người dùng xác nhận đã khởi động lại backend lúc 22:11 ("Đã khởi động lại")
+
+**Loại:** Chạy test — skill api-test-generator, giai đoạn 8 (Run), FR-17
+
+### Prompt
+
+````text
+/api-test-generator run FR-17
+````
+
+### Hành động công cụ
+
+Kiểm backend (`GET http://localhost:3000/api/products` → 200); hỏi và chờ người dùng xác nhận reset dữ liệu; chạy `hw06/newman/run_newman.ps1 -Folder "FR-17 Coupon Management" -Label fr17`; tóm tắt bằng `summarize_run.js`; đọc `results.json` (status, body response, header gửi đi) và `environment.json` (chỉ tên trường trong payload `userToken`) để phân loại fail. Không đọc `backend/`, không sửa file audited hay collection.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR17/08_run.md` (chờ duyệt); report `hw06/newman/reports/20261208-221109_fr17/` (`report.html`, `results.json`, `cli.txt`, `environment.json`); host `VINNY2707`.
+- 95 request, 346 assertion (300 pass, 46 fail); theo test: 24 pass / 33 fail (30 nghi bug SUT, 2 nghi test sai — 039, 042, 1 fail do dữ liệu test khác — 048); EXT-05 pass nhưng không kết luận.
+- Nhóm bug đề xuất: B17-1 E1 không kiểm ràng buộc trường (21 test); B17-2 trùng `code` trả 500 lộ lỗi SQLite; B17-3 API coupon nhận token role user (tạo / xóa thật, cùng gốc BUG-FR01-07); B17-4 E2 không kiểm `id` (lệch quy ước HTTP); 024 gộp BUG-FR01-08, EXT-06 (500 HTML) đề xuất gộp.
+- Lỗi script export: 039, 042, EXT-05 đọc token qua `pm.collectionVariables` thay vì `pm.environment` → đề xuất sửa `07_items.json`, export lại.
+
+## AI-083
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 22:24 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 7 (Export), FR-17
+
+### Prompt
+
+````text
+Không duyệt 08_run lượt 1. Sửa rồi export lại:
+1. 039, 042, EXT-05: script dựng token đọc pm.environment.get('userToken') / pm.environment.get('adminToken') (00 Setup lưu bằng pm.environment.set; đọc collectionVariables ra rỗng → EXT-05 gửi "Bearer ..B", 039/042 tiền điều kiện không đạt giả). Sửa thông báo lỗi PRE của 039/042: tách "không đọc được userToken" với "payload không có role".
+2. 048: bỏ assertion "mọi phần tử có code kiểu string"; thay bằng "mọi phần tử là object" + giữ schema COUPON cho 4 mã mẫu + có SAVE10. Lý do: E1 nhận body thiếu code (B17-1) nên 003 tạo phần tử code = null trong cùng lần chạy → 048 fail theo B17-1, không phản ánh cấu trúc E3, và sẽ fail mọi lần chạy CI. Cập nhật mục JSON Schema / COUPON_LIST trong 07_export.md cho khớp.
+Ghi vào Phản hồi người duyệt của 08_run và 07_export. Sau khi export lại, chờ tôi khởi động lại backend rồi chạy lượt 2 cả folder FR-17.
+````
+
+### Hành động công cụ
+
+Sửa script sinh (đọc token từ environment, tách lý do không dựng được token, thêm cờ tiền điều kiện cho EXT-05, đổi `COUPON_LIST` của 048); kiểm script dựng token bằng dữ liệu giả; sinh lại `ai_generated/FR17/07_items.json`; chạy `merge_folder.js` cho folder `FR-17 Coupon Management`; so với lần export 1; cập nhật `07_export.md` và ghi phản hồi vào `07_export.md`, `08_run.md`. Không chạy Newman, không đọc `backend/`, không sửa file audited.
+
+### Output (tóm tắt)
+
+- Lần export 2: `before 105 -> after 105 (PRE: 31, TC: 74)`, JSON hợp lệ; 5 request đổi (039, 042, 048, EXT-05 và bước kiểm sau của EXT-05).
+- `07_export.md`: cách dựng token, schema 048, bảng ánh xạ, phản hồi "Lần export 2"; ghi chú 048 và EXT-05 nay lệch so với `audited/FR17_audited.md` (người dùng quyết cập nhật).
+- `08_run.md`: lượt 1 không duyệt; chờ người dùng khởi động lại backend để chạy lượt 2.
+
+## AI-084
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 22:27 (UTC+07:00)
+
+**Loại:** Chạy test — skill api-test-generator, giai đoạn 8 (Run), FR-17
+
+### Prompt
+
+````text
+Đã khởi động lại
+````
+
+### Hành động công cụ
+
+Kiểm backend (`GET http://localhost:3000/api/products` → 200); chạy `hw06/newman/run_newman.ps1 -Folder "FR-17 Coupon Management" -Label fr17` (lượt 2, sau lần export 2); tóm tắt bằng `summarize_run.js`; so kết quả theo request với lần chạy 1; đọc `results.json` (header gửi đi của 039, 042, EXT-05, body response) để xác nhận token xấu dựng đúng. Không đọc `backend/`, không sửa file audited hay collection.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR17/08_run.md` (lần chạy 2, chờ duyệt; lần chạy 1 chuyển xuống mục 4); report `hw06/newman/reports/20261208-222738_fr17/`; host `VINNY2707`.
+- 97 request, 357 assertion (314 pass, 43 fail); theo test: 27 pass / 30 fail, cả 30 nghi bug SUT (B17-1: 21, B17-2: 2, B17-3: 3, B17-4: 2, BUG-FR01-08: 2); 0 nghi test sai.
+- So với lần chạy 1: 039, 042 (403, token `alg: none` bị từ chối) và 048 chuyển Pass; EXT-05 gửi đúng token admin sửa chữ ký → 403. Các test khác không đổi.
+
+## AI-085
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 22:30 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 8 (Run), FR-17
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt lần chạy 2 vào `ai_generated/FR17/08_run.md`; theo bước 7 giai đoạn 8, đọc `results.json` của lần chạy 2 để chọn test mà mọi request pass (bỏ test quan sát), lấy nguyên văn tên request theo thứ tự collection, kiểm request được chọn không dùng biến do request bị loại tạo ra (0 phụ thuộc chéo); ghi đề xuất vào mục "Đề xuất regression CI". Chưa ghi `hw06/ci/regression_FR17.txt`. Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR17/08_run.md` (lần chạy 2 đã duyệt 22:30; đề xuất regression chờ duyệt).
+- Đề xuất `regression_FR17.txt`: 21 test, 52 request (45 thực chạy, 7 bước lấy id dự phòng tự bỏ qua; 164 assertion, 0 fail ở lần chạy 2); loại 30 test fail (B17-1 → B17-4, BUG-FR01-08) và 6 test quan sát (008, 014, 021, 029, 033, 034).
+
+## AI-086
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 22:32 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 8 (Run), FR-17
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi `hw06/ci/regression_FR17.txt` đúng nguyên văn đề xuất đã duyệt; kiểm mọi tên request trong file có trong folder `FR-17 Coupon Management` của collection; ghi lượt duyệt vào `ai_generated/FR17/08_run.md`. Không sửa workflow, không chạy Newman, không đọc `backend/`.
+
+### Output (tóm tắt)
+
+- File: `hw06/ci/regression_FR17.txt` (21 test, 52 request; 8 dòng chú thích); 52/52 tên request khớp collection.
+- `08_run.md`: đề xuất regression CI đã duyệt (2026-12-08 22:32). Chưa chạy thử cục bộ.
