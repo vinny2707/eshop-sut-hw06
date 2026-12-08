@@ -1785,3 +1785,74 @@ Kiểm backend (`GET /api/products` → 200); chạy `run_newman.ps1 -ListFile (
 
 - Report `hw06/newman/reports/20261208-143046_ci-local/`: 75 request (2 Setup + 32 FR-01 + 41 FR-09), 265 assertion, 0 fail; `X-Student-Id` có ở cả 75 request. Khớp kỳ vọng 75 request, 0 fail.
 - Không dùng: `20261208-142827_ci-local` (backend không chạy), `20261208-143036_ci-local` (bị cắt giữa chừng).
+
+## AI-064
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 14:40 (UTC+07:00)
+
+**Loại:** Sửa file — kiểm chứng run GitHub #3 (FR-01 + FR-09) và ghi vào CICD_Report.
+
+### Prompt
+
+````text
+CI run #3 đạt: https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48011871711 (commit 833f9bb, Node v24.22.3): 75 request (2 Setup + 32 FR-01 + 41 FR-09, 1 PRE tự bỏ qua), 265 assertion, 0 fail.
+Cập nhật CICD_Report.md §1.2:
+- Dòng FR-09, cột "Run kiểm chứng": run #3 (link trên, commit 833f9bb): 75 request, 265 assertion, 0 fail (chạy chung FR-01 + FR-09).
+- Dòng FR-01: thêm run #3 làm run kiểm chứng mới nhất (FR-01 vẫn pass khi thêm FR-09), giữ run #1, #2 trong ghi chú.
+Không sửa §2 (2 run mẫu cuối cùng làm sau khi xong FR-17).
+````
+
+### Hành động công cụ
+
+Sửa bảng §1.2 của `hw06/report/CICD_Report.md`: dòng FR-09 điền cột "Run kiểm chứng" bằng run #3; dòng FR-01 thay cột "Run kiểm chứng" bằng run #3, chuyển run #1 vào cột Ghi chú (run #2 đã ở đó). Số liệu run #3 lấy theo người dùng cung cấp. Không sửa §2, không sửa workflow.
+
+### Output (tóm tắt)
+
+- `CICD_Report.md` §1.2: FR-01 và FR-09 cùng trỏ run #3 (commit `833f9bb`, Node v24.22.3): 75 request, 265 assertion, 0 fail; FR-01 ghi chú giữ run #1 (Node 26) và run #2 (Node 24, action v7).
+
+## AI-065
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 14:42 (UTC+07:00)
+
+**Loại:** Sửa file — AI Audit Report, thêm mục audit cho phase FR-09 (sinh test, export, run, regression CI).
+
+### Prompt
+
+````text
+điền audit log cho phase Fr09 này
+````
+
+### Hành động công cụ
+
+Đọc định dạng `hw06/report/ai/AI_Audit_Report.md` (ART-001 → ART-010), các mục AI-042 → AI-064 của prompt log, thống kê và nhóm lỗi trong `audited/FR09_audited.md`, `07_export.md`, `08_run.md` của FR-09. Thêm 4 mục ART vào bảng mục 3 và cập nhật bảng tổng kết mục 4. Không đọc `backend/`.
+
+### Output (tóm tắt)
+
+- `AI_Audit_Report.md` mục 3: ART-011 (giai đoạn 1–6 FR-09, INCOMPLETE — 10/39 test phải sửa), ART-012 (export FR-09 2 lần, VALID), ART-013 (run FR-09 2 lần, INCOMPLETE — kết luận GAP-04 của 015 / EXT-01 không có căn cứ khi B9-3; bỏ sót 027), ART-014 (regression CI FR-09, VALID).
+- Mục 4: 14 artifact — 6 VALID (42.9 %), 0 INVALID, 8 INCOMPLETE (57.1 %); test case FR-09: 39 (29 VALID 74 %, 10 INCOMPLETE 26 %), tổng FR-01 + FR-09: 89 (56 VALID, 33 INCOMPLETE).
+
+## AI-066
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 14:47 (UTC+07:00)
+
+**Loại:** Sửa file — AI Audit Report, chỉnh câu chữ ART-013.
+
+### Prompt
+
+````text
+trong art 13 thì nên sửa thành SV phát hiện thêm 027 khi rà lại 017, sửa 010, 017, 027 trong file audited, …
+````
+
+### Hành động công cụ
+
+Sửa cột "Bản SV sửa" của ART-013 trong `hw06/report/ai/AI_Audit_Report.md`. Không đổi verdict, không đổi bảng tổng kết.
+
+### Output (tóm tắt)
+
+- ART-013: "SV tự phát hiện 027 khi xét 017" → "SV phát hiện thêm 027 khi rà lại 017"; phần còn lại giữ nguyên.
