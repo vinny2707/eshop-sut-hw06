@@ -2518,3 +2518,59 @@ Thêm ART-019 vào bảng mục 3 của `hw06/report/ai/AI_Audit_Report.md` theo
 
 - ART-019 (AI-090, AI-091): `hw06/openapi/eshop_hw06.openapi.yaml`, INCOMPLETE — 4 điểm phải sửa + 1 điểm nên sửa; phần đúng và kết quả lint ghi ở cột Lý do; cột Bản SV sửa ghi 5 chỗ sửa ở AI-091 và lượt duyệt.
 - Mục 4: 19 artifact — 8 VALID (42.1 %), 0 INVALID, 11 INCOMPLETE (57.9 %); bảng test case không đổi.
+
+## AI-093
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-09 03:21 (UTC+07:00)
+
+**Loại:** Tạo file — Excel test case + test summary (script sinh từ bảng audited).
+
+### Prompt
+
+````text
+Tạo file Excel test case + test summary cho HW06 (đề mục 14: "The Excel test cases and test summary").
+Nguồn dữ liệu (chỉ đọc, không sửa): hw06/testcases/audited/FR01_audited.md, FR09_audited.md, FR17_audited.md (bảng mục 1 + bảng EXT mục 5), hw06/report/Bug_Report.md, báo cáo chính mục 8.
+1. Viết script hw06/testcases/scripts/build_excel.py (Python + openpyxl) đọc các bảng Markdown và sinh hw06/testcases/23120409_HW06_TestCases.xlsx; chạy được lại khi audited thay đổi. Ghi lệnh chạy ở đầu script.
+2. Sheet:
+   - "Summary": thông tin chung (MSSV 23120409, SUT commit 85af3ba, ngày chạy, Newman report từng FR); bảng theo API: TC AI sinh, TC bổ sung (EXT), đã chạy, Pass (ghi riêng số test quan sát / không kết luận), Fail (ghi riêng tiền điều kiện không đạt), số bug mới; dòng Tổng; bảng nhãn audit VALID / INVALID / INCOMPLETE + tỉ lệ theo từng FR. Số liệu TÍNH từ bảng audited, rồi đối chiếu với báo cáo mục 8 (FR-01 50|6|56|24|32|8; FR-09 39|6|45|20|25|4; FR-17 51|6|57|27|30|3; Tổng 140|18|158|71|87|15) — lệch thì dừng và báo, không tự sửa số.
+   - "FR-01", "FR-09", "FR-17": mỗi dòng một test (AI + EXT), đủ cột như bảng audited (ID, ID tạm, Nhóm kỹ thuật, Tiêu đề, Tiền điều kiện, Request, Kết quả mong đợi, Nguồn yêu cầu, Nguồn gốc, Nhãn audit, Lý do audit, Kết quả chạy, Bug ID). Đổi `<br>` thành xuống dòng trong ô, bỏ dấu backtick / ** Markdown, giữ nguyên nội dung.
+   - "Bugs": 15 bug từ Bug_Report.md (ID, tên, endpoint, loại, severity, test phát hiện, AI bỏ sót?, GitHub issue link).
+3. Định dạng: header in đậm, freeze dòng header, autofilter, wrap text, độ rộng cột hợp lý; tô màu cột Kết quả chạy (Pass xanh, Fail đỏ, quan sát / không kết luận vàng) và cột Nhãn audit.
+4. Không đọc backend/. Không ghi mật khẩu.
+5. Báo lại: số dòng từng sheet, kết quả đối chiếu với mục 8, và đường dẫn file.
+````
+
+### Hành động công cụ
+
+Đọc cấu trúc bảng mục 1, 5 của 3 file audited (13 cột), bảng tổng hợp trong `Bug_Report.md`, bảng mục 8 của báo cáo chính. Viết `hw06/testcases/scripts/build_excel.py` (parser bảng Markdown có xử lý `\|`; phân loại kết quả theo tiền tố "Pass — test quan sát", "Pass — không kết luận", "Fail — tiền điều kiện không đạt", "Fail — không kết luận"; đối chiếu mục 8 trước khi ghi, lệch thì thoát mã 1 và không ghi file). Chạy script; mở lại file kiểm tra: không còn `` ` ``, `**`, `<br>`, không có mật khẩu; freeze / autofilter / màu; thử nhánh lệch bằng số giả (báo đúng "FR-09 pass: 20 vs 21"). Không đọc `backend/`, không sửa file nguồn.
+
+### Output (tóm tắt)
+
+- `hw06/testcases/23120409_HW06_TestCases.xlsx`: sheet Summary (thông tin chung, Newman report 3 FR, bảng kết quả theo API + Tổng, bảng nhãn audit + tỉ lệ), FR-01 56 dòng, FR-09 45 dòng, FR-17 57 dòng, Bugs 15 dòng (link issue #1 → #15).
+- Đối chiếu mục 8: khớp (FR-01 50|6|56|24|32|8; FR-09 39|6|45|20|25|4; FR-17 51|6|57|27|30|3; Tổng 140|18|158|71|87|15); phần chi tiết cũng khớp (FR-01 2 không kết luận, 3 tiền điều kiện; FR-09 2 quan sát, 2 không kết luận, 4 tiền điều kiện; FR-17 6 quan sát).
+- Màu cột Kết quả chạy: 61 xanh, 78 đỏ, 19 vàng (quan sát, không kết luận, tiền điều kiện không đạt).
+
+## AI-094
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-09 03:31 (UTC+07:00)
+
+**Loại:** Sửa file — AI Audit Report, thêm ART-020 (Excel test case + test summary).
+
+### Prompt
+
+````text
+bản này ổn điền valide cho audit đi
+````
+
+### Hành động công cụ
+
+Thêm ART-020 vào bảng mục 3 của `hw06/report/ai/AI_Audit_Report.md` (verdict VALID theo quyết định của SV); cập nhật bảng thống kê artifact mục 4. Số liệu trong ô ghi bằng dấu `/` để không làm vỡ bảng Markdown. Không sửa file Excel, script hay file nguồn.
+
+### Output (tóm tắt)
+
+- ART-020 (AI-093): `build_excel.py` + `23120409_HW06_TestCases.xlsx`, VALID — số liệu tính từ audited khớp báo cáo mục 8, script dừng khi lệch, giữ nguyên nội dung ô, không có mật khẩu.
+- Mục 4: 20 artifact — 9 VALID (45.0 %), 0 INVALID, 11 INCOMPLETE (55.0 %); bảng test case không đổi.
