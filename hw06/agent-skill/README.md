@@ -13,19 +13,26 @@ Sau mỗi giai đoạn có điểm dừng để người duyệt.
 
 ## 2. Sơ đồ thiết kế (tự vẽ)
 
-![Sơ đồ test generator](design/diagram.png)
+![Sơ đồ test generator](design/ai_test_generator.png)
 
-Công cụ vẽ: _TODO_. File nguồn: `design/` _TODO_.
+Công cụ vẽ: Graphviz (tự viết mã DOT). File nguồn: mã DOT trong [`design/ai_test_generator.md`](design/ai_test_generator.md), ảnh xuất ra `design/ai_test_generator.png`.
 
 ## 3. Các thành phần và quyết định thiết kế
 
 | Thành phần | Vai trò | Quyết định |
 | --- | --- | --- |
-| | | |
+| Đầu vào (`api_specification.md`, `README.md`) | Nguồn duy nhất để sinh test | README là oracle; chỗ spec lệch hoặc thiếu ghi thành GAP; không đọc `backend/` để test không bị dẫn theo code |
+| Giai đoạn 1–6 (Analysis → Domain → State → Security → Schema → Summary) | Sinh bảng test theo từng kỹ thuật, tổng hợp và gán ID chính thức | Mỗi giai đoạn một file riêng (`01_analysis.md` → `06_summary.md`); quota mức sàn mềm (Domain 14, State 6, Security 10, Schema 5) để không bỏ sót nhóm kỹ thuật |
+| Gate sau mỗi giai đoạn | Người duyệt / sửa / bỏ test trước khi đi tiếp | Chỉ sang giai đoạn sau khi có duyệt, ở lượt mới; ghi prompt log và lời duyệt nguyên văn |
+| Audit thủ công (ngoài skill) | Gán nhãn VALID / INVALID / INCOMPLETE, sửa, thêm test EXT | Export bắt buộc đọc file `audited/FR0x_audited.md`, không dùng `06_summary.md` thay thế |
+| `reference/templates.md` | Mẫu file 01–08, mẫu request Postman v2.1, PRE, `pm.test`, `jsonSchema` | Cố định định dạng để output các FR đồng nhất |
+| `scripts/merge_folder.js` (giai đoạn 7) | Gộp `07_items.json` vào folder FR của collection | Là cách duy nhất được ghi vào collection; chỉ thay folder của FR, giữ `00 Setup` và script `X-Student-Id` |
+| `scripts/summarize_run.js` (giai đoạn 8) | Tóm tắt `results.json` của Newman thành bảng Markdown | Số liệu lấy từ kết quả chạy thật; test fail chỉ phân loại "nghi bug SUT" / "nghi test sai", không tự sửa audited hay tạo issue |
+| Đề xuất regression CI | Chọn test có mọi request pass cho `hw06/ci/regression_FR0x.txt` | Chỉ ghi file khi người dùng duyệt; workflow CI tự đọc mọi `regression_*.txt` |
 
 ## 4. Pseudocode
 
-Xem [`design/pseudocode.md`](design/pseudocode.md) (_TODO_).
+Xem mục Pseudocode trong [`design/ai_test_generator.md`](design/ai_test_generator.md).
 
 ## 5. Agent Skill
 
