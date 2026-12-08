@@ -117,7 +117,7 @@ jobs:
 | Run | Commit | Mục đích | Kết quả | Link run | Ảnh |
 | --- | --- | --- | --- | --- | --- |
 | Run 1 | `0a3ff36` | Tất cả API test case pass | Success, 35 s; 120 request, 429 assertion, 0 fail | [#10](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48099743635) | `evidence/cicd/run-pass.png` |
-| Run 2 | _TODO_ | Đúng 1 test case fail | | | `evidence/cicd/run-fail.png` |
+| Run 2 | `6317735` | Đúng 1 test case fail | Failure, 30 s; 121 request, 433 assertion, 1 fail (TC-FR17-025) | [#12](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48105444704) | `evidence/cicd/run-fail.png` |
 
 ### 2.1. Run 1 — tất cả pass
 
@@ -132,7 +132,19 @@ jobs:
 
 ### 2.2. Run 2 — một test case fail
 
-- Thay đổi gây fail:
-- Test case fail:
+- **Run:** [#12](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48105444704), trigger `push` vào `main`, commit `6317735` ("ci(hw06): demo run with exactly 1 failing test (TC-FR17-025, BUG-FR17-03)"). Node v24.22.3; status Failure. Bước "Run regression subset" kết thúc với `Process completed with exit code 1`.
+- **Thay đổi gây fail:** thêm đúng một dòng `TC-FR17-025 id không tồn tại (999999999)` vào `hw06/ci/regression_FR17.txt`. Đây là test đang fail vì bug thật BUG-FR17-03 (issue #15).
+  - Không sửa collection, assertion, workflow hay SUT.
+  - Test chỉ có 1 request, không có PRE hay bước kiểm sau.
+  - Nó xóa một `id` không tồn tại, nên không ảnh hưởng tới dữ liệu của test khác.
+- **Test case fail:** chỉ một test là TC-FR17-025 (`DELETE /api/admin/coupons/999999999`, token admin).
+  - Newman báo: `AssertionError TC-FR17-025 status 404 (quy ước HTTP, không trích FR-17) — expected response to have status code 404 but got 200`.
+  - 3 assertion còn lại của test này pass: `X-Student-Id`, `Content-Type JSON`, response là JSON.
+- **Tổng:** 121 request (thêm 1 so với run #10), 433 assertion (thêm 4), 1 fail. 62 test regression còn lại vẫn pass.
+- **Artifact:** `newman-report-12` vẫn được upload nhờ `if: always()`, nên có report HTML để xem test fail.
+- **Ảnh:** `evidence/cicd/run-fail.png`.
+- **Khôi phục:** commit `9935543` (`git revert` của `6317735`) gỡ dòng đã thêm. Commit `6317735` vẫn được giữ trong lịch sử làm minh chứng.
+
+![Run #12 — Failure, 1 test case fail](../evidence/cicd/run-fail.png)
 
 ## 3. Nhận xét
