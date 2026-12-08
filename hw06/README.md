@@ -13,6 +13,7 @@
 | SUT commit được kiểm thử | `85af3ba` |
 | Công cụ và phiên bản | Postman desktop 12.40.0, Newman 6.2.3, newman-reporter-htmlextra 1.23.1, Node.js v24.22.3, npm 11.19.1 |
 | GitHub Issues | [vinny2707/eshop-sut-hw06/issues](https://github.com/vinny2707/eshop-sut-hw06/issues) |
+| Video demo Agent Skill | Không thực hiện (đề mục 7 chỉ khuyến khích) |
 
 ## 2. Mục lục hồ sơ
 
@@ -92,11 +93,11 @@ Chi tiết tại [Bug Report](report/Bug_Report.md).
 
 | No. | Criteria | Grade | Self-Assessed Grade | Minh chứng |
 | --- | --- | --- | --- | --- |
-| 1 | API 1 — FR-01 Đăng ký: full pipeline (generate + audit + extend + execute + bugs) | 30 | | `testcases/ai_generated/FR01/`, `audited/FR01_audited.md`, report FR-01 run, BUG-FR01-01 → 08 (#1–#8), báo cáo chính mục 5 |
-| 2 | API 2 — FR-09 Áp mã giảm giá: full pipeline | 30 | | `testcases/ai_generated/FR09/`, `audited/FR09_audited.md`, report FR-09 run, BUG-FR09-01 → 04 (#9–#12), báo cáo chính mục 6 |
-| 3 | API 3 — FR-17 Quản lý mã giảm giá: full pipeline | 30 | | `testcases/ai_generated/FR17/`, `audited/FR17_audited.md`, report FR-17 run, BUG-FR17-01 → 03 (#13–#15), báo cáo chính mục 7 |
-| 4 | Agent Skills (AI-driven test generator) | 10 | | `agent-skill/` (skill, sơ đồ Graphviz tự vẽ, pseudocode), báo cáo chính mục 10 |
-| | **Total** | **100** | | |
+| 1 | API 1 — FR-01 Đăng ký: full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 | `testcases/ai_generated/FR01/`, `audited/FR01_audited.md`, report FR-01 run, BUG-FR01-01 → 08 (#1–#8), báo cáo chính mục 5 |
+| 2 | API 2 — FR-09 Áp mã giảm giá: full pipeline | 30 | 30 | `testcases/ai_generated/FR09/`, `audited/FR09_audited.md`, report FR-09 run, BUG-FR09-01 → 04 (#9–#12), báo cáo chính mục 6 |
+| 3 | API 3 — FR-17 Quản lý mã giảm giá: full pipeline | 30 | 30 | `testcases/ai_generated/FR17/`, `audited/FR17_audited.md`, report FR-17 run, BUG-FR17-01 → 03 (#13–#15), báo cáo chính mục 7 |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 10 | `agent-skill/` (skill, sơ đồ Graphviz tự vẽ, pseudocode), báo cáo chính mục 10 |
+| | **Total** | **100** | **100** | |
 
 ## 7. Cấu trúc bài nộp
 

@@ -15,14 +15,14 @@ I use AI tools for the following tasks (tôi có dùng công cụ AI cho các vi
 | Lớp / khóa | Software Testing CQ2023/3 — nhóm 10 |
 | Môn học | CS423 / CSC13003 — Kiểm chứng Phần mềm |
 | Mã bài tập / tên bài | HW06-AI — API Testing |
-| Ngày làm bài | 07/12/2026 → _TODO_ (UTC+07:00) |
+| Ngày làm bài | 07/12/2026 → 09/12/2026 (UTC+07:00) |
 | Múi giờ | Asia/Bangkok — UTC+07:00 |
 | Có dùng AI? | [x] Có / [ ] Không |
 | Công cụ AI / model hiển thị | Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`) |
 
 | Công cụ thực sự dùng | Phiên bản / model | Mục đích | Thời gian | Minh chứng |
 | --- | --- | --- | --- | --- |
-| Claude Code (desktop app) | Claude Opus 5.5 (`claude-opus-5-5`) | _TODO_ | 2026-12-07 – _TODO_ | [prompt_log.md](prompt_log.md) AI-001 → _TODO_ |
+| Claude Code (desktop app) | Claude Opus 5.5 (`claude-opus-5-5`) | Sinh, export và chạy test API theo từng giai đoạn; CI/CD; OpenAPI; file Excel | 2026-12-07 21:41 – 2026-12-09 03:31 | [prompt_log.md](prompt_log.md) AI-001 → AI-094 |
 
 ## 2. Quy ước ghi nhận
 
@@ -76,13 +76,13 @@ I use AI tools for the following tasks (tôi có dùng công cụ AI cho các vi
 
 ## 5. Kết luận — khi nào nên / không nên dùng AI? (80–150 chữ)
 
-_TODO_
+Nên dùng AI cho phần việc khối lượng lớn, có quy tắc rõ và kiểm chứng được: liệt kê phân hoạch và giá trị biên, dựng request Postman, viết script tóm tắt kết quả Newman, chuyển đổi định dạng (OpenAPI, Excel). Không nên giao cho AI việc quyết định kỳ vọng đúng khi đặc tả mơ hồ, kết luận một hành vi là bug, vẽ sơ đồ thiết kế hay tạo bằng chứng chạy thật. Trong bài này, 38/140 test AI sinh (27 %) phải sửa và AI bỏ sót một bug lộ stack trace, nhưng không có test nào sai hoàn toàn: AI hữu ích khi luôn có người duyệt từng bước.
 
-**Số chữ:**
+**Số chữ:** 113
 
 ## 6. Mandatory Disclosure
 
-_TODO_
+I use AI tools for the following tasks: tôi dùng Claude Code (desktop app, model Claude Opus 5.5) để sinh test case API theo từng giai đoạn (phân tích, domain, state, security, schema, tổng hợp), export test đã audit sang Postman collection, chạy Newman và tóm tắt kết quả, đề xuất bộ regression cho CI, chuyển đặc tả sang OpenAPI và sinh file Excel test case. Mọi output đã được tôi rà soát, gán nhãn VALID / INVALID / INCOMPLETE kèm lý do (mục 3); prompt và output đầy đủ ở [prompt_log.md](prompt_log.md) (AI-001 → AI-094). Sơ đồ test generator, test bổ sung EXT, AI Critique và phần kết luận do tôi tự làm.
 
 ## Chữ ký
 
@@ -93,7 +93,7 @@ _TODO_
 | Lớp / khóa | Software Testing CQ2023/3 — nhóm 10 |
 | Môn học | CS423 / CSC13003 — Kiểm chứng Phần mềm |
 | Giảng viên | Lâm Quang Vũ |
-| Ngày | _TODO_ |
+| Ngày | 09/12/2026 |
 | Chữ ký | NGUYỄN KHẮC VƯỢNG |
 
 ## Tài liệu tham khảo đã xác minh

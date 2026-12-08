@@ -68,3 +68,4 @@ Xem mục Pseudocode trong [`design/ai_test_generator.md`](design/ai_test_genera
 - Sau mỗi giai đoạn skill ghi file, ghi prompt log, hỏi "Duyệt / Sửa / Bỏ test nào?" và chỉ đi tiếp khi được duyệt.
 - Quota mỗi lần chạy (một FR, mức sàn mềm): Domain 14, State 6, Security 10, Schema 5 (~35); FR nhiều endpoint chia chung quota.
 - Output: `hw06/testcases/ai_generated/FR0x/01_analysis.md` → `08_run.md` (kèm `07_items.json`); report Newman trong `hw06/newman/reports/<thời điểm>_fr0x/` (`report.html`, `results.json`, `cli.txt`); sau khi duyệt giai đoạn 8: `hw06/ci/regression_FR0x.txt` cho CI.
+- Video demo (YouTube): không thực hiện, vì đề mục 7 chỉ khuyến khích ("You are encouraged to…"); phần bắt buộc là sơ đồ tự vẽ và pseudocode.
