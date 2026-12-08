@@ -1,0 +1,60 @@
+# Regression subset FR-17 cho CI — mỗi dòng là tên một request trong folder "FR-17 Coupon Management" (khớp nguyên văn).
+# Nguồn: hw06/newman/reports/20261208-222738_fr17/results.json — chỉ lấy test mà mọi request (PRE, test, [kiểm tra sau]) đều pass và có kết luận.
+# Request PRE và [kiểm tra sau] của một test đi cùng test đó. "00 Setup" do run_newman.ps1 tự thêm, không ghi ở đây.
+# Newman chạy theo thứ tự trong collection (không theo thứ tự file), nên PRE luôn đứng trước test của nó.
+# Dòng bắt đầu bằng # và dòng trống bị bỏ qua.
+# 21 test, 52 request. Bị loại (fail, có trong Bug Report): 003, 004, 005, 006, 007, 009, 010, 011, 013, 015, 016, 018, 019, 020, 022, 023, 024, 025, 026, 027, 028, 037, 041, 044, 051, EXT-01, EXT-02, EXT-03, EXT-04, EXT-06
+# Bị loại (pass nhưng là test quan sát, không có kỳ vọng cứng): 008 (DG-08), 014 (OPEN-08), 021 (OPEN-10), 029 (OPEN-09), 033, 034 (OPEN-11)
+# 7 request "PRE ... Lấy id coupon ... qua GET /api/coupons" là bước dự phòng, tự bỏ qua (skipRequest) khi bước tạo coupon đã trả id (45 request thực chạy).
+TC-FR17-001 Body cơ sở hợp lệ (percent 15, ngưỡng 200000)
+TC-FR17-002 type = fixed hợp lệ
+TC-FR17-012 discount_value = 1 (biên hợp lệ)
+TC-FR17-017 min_order_amount = 0 (biên hợp lệ)
+PRE TC-FR17-030 Tạo coupon st05 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+TC-FR17-030 Mã fixed vừa tạo áp dụng được
+PRE TC-FR17-031 Tạo coupon st06 (fixed 10000, ngưỡng 50000, hạn 2099-12-31)
+TC-FR17-031 Ngưỡng 50000 được lưu: tổng 49999 bị từ chối
+TC-FR17-031 [kiểm tra sau] đối chứng dương: tổng 60000 áp được
+PRE TC-FR17-032 Tạo coupon st07 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+PRE TC-FR17-032 Lấy id coupon st07 qua GET /api/coupons (nếu bước tạo không trả id)
+PRE TC-FR17-032 Xóa coupon st07
+TC-FR17-032 Mã đã xóa không áp dụng được
+PRE TC-FR17-035 Tạo coupon st10a (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+PRE TC-FR17-035 Lấy id coupon st10a qua GET /api/coupons (nếu bước tạo không trả id)
+PRE TC-FR17-035 Tạo coupon st10b (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+PRE TC-FR17-035 Xóa coupon st10a
+TC-FR17-035 Xóa một mã không ảnh hưởng mã khác
+TC-FR17-036 E1 thiếu header Authorization
+TC-FR17-036 [kiểm tra sau] coupon không bị tạo thật
+TC-FR17-038 E1 token rác
+TC-FR17-038 [kiểm tra sau] coupon không bị tạo thật
+TC-FR17-039 E1 token alg none tự gán role admin
+TC-FR17-039 [kiểm tra sau] coupon không bị tạo thật
+PRE TC-FR17-040 Tạo coupon se05 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+PRE TC-FR17-040 Lấy id coupon se05 qua GET /api/coupons (nếu bước tạo không trả id)
+TC-FR17-040 E2 thiếu header Authorization
+TC-FR17-040 [kiểm tra sau] coupon còn, áp dụng được
+PRE TC-FR17-042 Tạo coupon se07 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+PRE TC-FR17-042 Lấy id coupon se07 qua GET /api/coupons (nếu bước tạo không trả id)
+TC-FR17-042 E2 token alg none tự gán role admin
+TC-FR17-042 [kiểm tra sau] coupon còn, áp dụng được
+TC-FR17-043 E3 thiếu header Authorization
+TC-FR17-045 code chứa payload SQL
+TC-FR17-045 [kiểm tra sau] code được lưu đúng nguyên văn
+PRE TC-FR17-046 Tạo coupon se11a (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+PRE TC-FR17-046 Lấy id coupon se11a qua GET /api/coupons (nếu bước tạo không trả id)
+PRE TC-FR17-046 Tạo coupon se11b (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+PRE TC-FR17-046 Lấy id coupon se11b qua GET /api/coupons (nếu bước tạo không trả id)
+TC-FR17-046 id nối điều kiện SQL chỉ chạm coupon tự tạo
+TC-FR17-046 [kiểm tra sau] coupon A còn áp được (kết luận SEC-05)
+TC-FR17-047 Field thừa is_active 0 không ghi đè trạng thái
+TC-FR17-047 [kiểm tra sau] coupon còn, áp dụng được
+TC-FR17-047 [kiểm tra sau] is_active trong danh sách khác 0
+TC-FR17-048 Danh sách coupon đúng cấu trúc COUPON_LIST
+PRE TC-FR17-049 Tạo coupon sc03 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+TC-FR17-049 Giá trị coupon vừa tạo trả về đúng như đã gửi
+PRE TC-FR17-050 Tạo coupon sc04 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+PRE TC-FR17-050 Lấy id coupon sc04 qua GET /api/coupons (nếu bước tạo không trả id)
+TC-FR17-050 Response xóa thành công
+TC-FR17-EXT-05 Token admin bị sửa chữ ký
+TC-FR17-EXT-05 [kiểm tra sau] coupon không bị tạo thật
