@@ -1,0 +1,50 @@
+# Regression subset FR-09 cho CI — mỗi dòng là tên một request trong folder "FR-09 Apply Coupon" (khớp nguyên văn).
+# Nguồn: hw06/newman/reports/20261208-141833_fr09/results.json — chỉ lấy test mà mọi request (PRE, test) đều pass và có kết luận.
+# Request PRE của một test đi cùng test đó. "00 Setup" do run_newman.ps1 tự thêm, không ghi ở đây.
+# Newman chạy theo thứ tự trong collection (không theo thứ tự file), nên PRE luôn đứng trước test của nó.
+# Dòng bắt đầu bằng # và dòng trống bị bỏ qua.
+# 18 test, 42 request. Bị loại (fail, có trong Bug Report hoặc không kết luận): 001, 003, 005, 007, 014, 015, 016, 017, 018, 019, 020, 027, 028, 029, 030, 031, 032, 033, 034, 037, EXT-01, EXT-02, EXT-03, EXT-04, EXT-05
+# Bị loại (pass nhưng là test quan sát, không có kỳ vọng cứng): 012 (OPEN-03), 026 (OPEN-05)
+# TC-FR09-025: request "Lấy id coupon st09 qua GET /api/coupons" là bước dự phòng, tự bỏ qua (skipRequest) khi bước tạo coupon đã trả id.
+PRE TC-FR09-002 Đăng ký user d02
+PRE TC-FR09-002 Đăng nhập user d02
+TC-FR09-002 VIP100 tổng 299999 (ngưỡng − 1)
+PRE TC-FR09-004 Đăng ký user d04
+PRE TC-FR09-004 Đăng nhập user d04
+TC-FR09-004 VIP100 tổng 300001 (ngưỡng + 1)
+PRE TC-FR09-006 Đăng ký user d07
+PRE TC-FR09-006 Đăng nhập user d07
+TC-FR09-006 BIGBUY tổng 499999 (ngưỡng − 1)
+TC-FR09-008 code rỗng
+TC-FR09-009 Thiếu field code
+TC-FR09-010 code sai kiểu (số)
+PRE TC-FR09-011 Đăng ký user d13
+PRE TC-FR09-011 Đăng nhập user d13
+TC-FR09-011 Mã mẫu hết hạn EXPIRED
+PRE TC-FR09-013 Tạo coupon d15 (percent 10, ngưỡng 0, hạn 2099-12-31)
+TC-FR09-013 Thiếu field total_amount
+PRE TC-FR09-021 Tạo coupon st05 (fixed 10000, ngưỡng 0, hạn hôm nay UTC − 2 ngày)
+TC-FR09-021 Coupon hết hạn 2 ngày trước bị từ chối
+PRE TC-FR09-022 Tạo coupon st06 (fixed 10000, ngưỡng 0, hạn hôm nay UTC + 2 ngày)
+TC-FR09-022 Coupon còn hạn 2 ngày áp được
+PRE TC-FR09-023 Tạo coupon st07 (percent 10, ngưỡng 0, hạn 2099-12-31)
+TC-FR09-023 total_amount = 0 với coupon ngưỡng 0
+PRE TC-FR09-024 Tạo coupon st08 (percent 10, ngưỡng 0, hạn 2099-12-31)
+TC-FR09-024 total_amount âm với coupon ngưỡng 0
+PRE TC-FR09-025 Tạo coupon st09 (fixed 10000, ngưỡng 0, hạn 2099-12-31)
+PRE TC-FR09-025 Lấy id coupon st09 qua GET /api/coupons (nếu bước tạo không trả id)
+PRE TC-FR09-025 Xóa coupon st09
+TC-FR09-025 Coupon đã xóa không áp được
+PRE TC-FR09-035 Đăng ký user se08
+PRE TC-FR09-035 Đăng nhập user se08
+TC-FR09-035 SQL injection tautology trong code
+PRE TC-FR09-036 Đăng ký user se09
+PRE TC-FR09-036 Đăng nhập user se09
+TC-FR09-036 SQL injection cắt chuỗi SAVE10' --
+PRE TC-FR09-038 Đăng ký user sc03
+PRE TC-FR09-038 Đăng nhập user sc03
+TC-FR09-038 Từ chối vì dưới ngưỡng: JSON, không kèm giá trị giảm
+TC-FR09-039 Mã không tồn tại: response JSON
+PRE TC-FR09-EXT-06 Đăng ký user ext06
+PRE TC-FR09-EXT-06 Đăng nhập user ext06
+TC-FR09-EXT-06 code sai kiểu (mảng chứa mã hợp lệ)

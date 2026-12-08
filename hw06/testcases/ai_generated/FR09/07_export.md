@@ -2,13 +2,13 @@
 
 | Mục | Giá trị |
 | --- | --- |
-| Đầu vào | `hw06/testcases/audited/FR09_audited.md` (39 test AI: 32 VALID, 7 INCOMPLETE, 0 INVALID; mục 5: 6 test EXT `TC-FR09-EXT-01` → `06`) |
+| Đầu vào | `hw06/testcases/audited/FR09_audited.md` (39 test AI: 29 VALID, 10 INCOMPLETE, 0 INVALID — bản sửa sau lần chạy `20261208-140339_fr09`; mục 5: 6 test EXT `TC-FR09-EXT-01` → `06`) |
 | Collection | `hw06/postman/collections/23120409_HW06_API_Testing.postman_collection.json`, folder `FR-09 Apply Coupon` |
 | Items | `hw06/testcases/ai_generated/FR09/07_items.json` (130 request) |
-| merge_folder.js | `Requests : before 0 -> after 130 (PRE: 85, TC: 45)`; `JSON valid : yes (re-parsed after write)` |
+| merge_folder.js | Lần export 2: `Requests : before 130 -> after 130 (PRE: 85, TC: 45)`; `JSON valid : yes (re-parsed after write)` (lần 1: `before 0 -> after 130`) |
 | Data file | Không dùng (mỗi test có user / coupon riêng nên không chung một khuôn request) |
 | JSON hợp lệ | Có (đã parse lại sau khi ghi). Đã so với bản commit: `info`, script cấp collection (`X-Student-Id`), biến collection, `00 Setup`, `FR-01 Register`, `FR-17 Coupon Management` giữ nguyên; chỉ folder `FR-09 Apply Coupon` thay đổi |
-| Trạng thái | Đã duyệt (2026-12-08 13:57) |
+| Trạng thái | Đã duyệt (lần export 2: 2026-12-08 14:21; lần export 1: 2026-12-08 13:57) |
 
 Cách dựng request:
 - **Không đọc `backend/`**; request và assertion lấy từ cột Request / Kết quả mong đợi của file audited (bản đã sửa với test INCOMPLETE: 013 dùng coupon tự tạo `percent` 10 %, ngưỡng 0; 023, 024 coupon `percent`; 029 → 032 tập `[401, 403]`; 032 header `Bearer ` token rỗng).
@@ -37,14 +37,14 @@ Cách dựng request:
 | TC-FR09-007 | `TC-FR09-007 BIGBUY tổng 500000 (ngưỡng), schema APPLY_200` | `PRE TC-FR09-007 Đăng ký user d08`<br>`PRE TC-FR09-007 Đăng nhập user d08` | status 200; Content-Type JSON; discount_amount = 50000; final_amount = 450000; schema APPLY_200 | không dùng |
 | TC-FR09-008 | `TC-FR09-008 code rỗng` | — | status thuộc [400, 404]; Content-Type JSON; response là JSON | không dùng |
 | TC-FR09-009 | `TC-FR09-009 Thiếu field code` | — | status 400; Content-Type JSON; response là JSON | không dùng |
-| TC-FR09-010 | `TC-FR09-010 code sai kiểu (số)` | — | status 400; Content-Type JSON; response là JSON | không dùng |
+| TC-FR09-010 | `TC-FR09-010 code sai kiểu (số)` | — | status thuộc [400, 404]; không phải 200; Content-Type JSON; response là JSON | không dùng |
 | TC-FR09-011 | `TC-FR09-011 Mã mẫu hết hạn EXPIRED` | `PRE TC-FR09-011 Đăng ký user d13`<br>`PRE TC-FR09-011 Đăng nhập user d13` | status 400; Content-Type JSON; response là JSON | không dùng |
 | TC-FR09-012 | `TC-FR09-012 Mã viết thường save10 (quan sát OPEN-03)` | `PRE TC-FR09-012 Đăng ký user d14`<br>`PRE TC-FR09-012 Đăng nhập user d14` | không 5xx; quan sát OPEN-03 (ghi status, không có kỳ vọng cứng); nếu 200: discount_amount = 50000, final_amount = 450000 | không dùng |
 | TC-FR09-013 | `TC-FR09-013 Thiếu field total_amount` | `PRE TC-FR09-013 Tạo coupon d15 (percent 10, ngưỡng 0, hạn 2099-12-31)` | status 400; Content-Type JSON; response là JSON | không dùng |
 | TC-FR09-014 | `TC-FR09-014 total_amount sai kiểu (chuỗi số)` | `PRE TC-FR09-014 Đăng ký user d16`<br>`PRE TC-FR09-014 Đăng nhập user d16` | status 400; Content-Type JSON; response là JSON | không dùng |
 | TC-FR09-015 | `TC-FR09-015 Thiếu field user_id, token hợp lệ` | `PRE TC-FR09-015 Đăng ký user d18`<br>`PRE TC-FR09-015 Đăng nhập user d18` | status 200; Content-Type JSON; discount_amount = 50000; final_amount = 450000 | không dùng |
 | TC-FR09-016 | `TC-FR09-016 Body JSON sai cú pháp` | — | status 400; Content-Type JSON; response là JSON; không 5xx | không dùng |
-| TC-FR09-017 | `TC-FR09-017 VIP100 lần áp thứ 3 bị từ chối` | `PRE TC-FR09-017 Đăng ký user st01`<br>`PRE TC-FR09-017 Đăng nhập user st01`<br>`PRE TC-FR09-017 Áp VIP100 lần 1`<br>`PRE TC-FR09-017 Áp VIP100 lần 2` | status 400 (fail → không kết luận, DG-04); Content-Type JSON; response là JSON | không dùng |
+| TC-FR09-017 | `TC-FR09-017 VIP100 lần áp thứ 3 bị từ chối` | `PRE TC-FR09-017 Đăng ký user st01`<br>`PRE TC-FR09-017 Đăng nhập user st01`<br>`PRE TC-FR09-017 Áp VIP100 tổng 300001 lần 1`<br>`PRE TC-FR09-017 Áp VIP100 tổng 300001 lần 2` | status 400 (fail → không kết luận, DG-04); Content-Type JSON; response là JSON | không dùng |
 | TC-FR09-018 | `TC-FR09-018 SAVE10 lần áp thứ 2 bị từ chối` | `PRE TC-FR09-018 Đăng ký user st02`<br>`PRE TC-FR09-018 Đăng nhập user st02`<br>`PRE TC-FR09-018 Áp SAVE10 lần 1` | status 400 (fail → không kết luận, DG-04); Content-Type JSON; response là JSON | không dùng |
 | TC-FR09-019 | `TC-FR09-019 User B vẫn áp được mã user A đã dùng hết` | `PRE TC-FR09-019 Đăng ký user st03a`<br>`PRE TC-FR09-019 Đăng nhập user st03a`<br>`PRE TC-FR09-019 User A áp SAVE10 lần 1`<br>`PRE TC-FR09-019 User A áp SAVE10 lần 2 (xác nhận lượt đã ghi)`<br>`PRE TC-FR09-019 Đăng ký user st03b`<br>`PRE TC-FR09-019 Đăng nhập user st03b` | status 200; Content-Type JSON; discount_amount = 50000; final_amount = 450000 | không dùng |
 | TC-FR09-020 | `TC-FR09-020 Lần áp bị từ chối không tiêu lượt` | `PRE TC-FR09-020 Đăng ký user st04`<br>`PRE TC-FR09-020 Đăng nhập user st04`<br>`PRE TC-FR09-020 Áp SAVE10 tổng 299999 (bị từ chối)` | status 200; Content-Type JSON; discount_amount = 50000; final_amount = 450000 | không dùng |
@@ -54,7 +54,7 @@ Cách dựng request:
 | TC-FR09-024 | `TC-FR09-024 total_amount âm với coupon ngưỡng 0` | `PRE TC-FR09-024 Tạo coupon st08 (percent 10, ngưỡng 0, hạn 2099-12-31)` | status 400; Content-Type JSON; response là JSON | không dùng |
 | TC-FR09-025 | `TC-FR09-025 Coupon đã xóa không áp được` | `PRE TC-FR09-025 Tạo coupon st09 (fixed 10000, ngưỡng 0, hạn 2099-12-31)`<br>`PRE TC-FR09-025 Lấy id coupon st09 qua GET /api/coupons (nếu bước tạo không trả id)`<br>`PRE TC-FR09-025 Xóa coupon st09` | status thuộc [400, 404]; Content-Type JSON; response là JSON | không dùng |
 | TC-FR09-026 | `TC-FR09-026 Mã fixed lớn hơn tổng tiền (quan sát OPEN-05)` | `PRE TC-FR09-026 Tạo coupon st10 (fixed 50000, ngưỡng 0, hạn 2099-12-31)` | không 5xx; quan sát OPEN-05 (ghi status, discount_amount, final_amount; không có kỳ vọng cứng) | không dùng |
-| TC-FR09-027 | `TC-FR09-027 Dùng hết SAVE10 không ảnh hưởng VIP100` | `PRE TC-FR09-027 Đăng ký user st11`<br>`PRE TC-FR09-027 Đăng nhập user st11`<br>`PRE TC-FR09-027 Áp SAVE10 lần 1`<br>`PRE TC-FR09-027 Áp SAVE10 lần 2 (xác nhận lượt đã ghi)` | status 200; Content-Type JSON; discount_amount = 100000; final_amount = 200000 | không dùng |
+| TC-FR09-027 | `TC-FR09-027 Dùng hết SAVE10 không ảnh hưởng VIP100` | `PRE TC-FR09-027 Đăng ký user st11`<br>`PRE TC-FR09-027 Đăng nhập user st11`<br>`PRE TC-FR09-027 Áp SAVE10 lần 1`<br>`PRE TC-FR09-027 Áp SAVE10 lần 2 (xác nhận lượt đã ghi)` | status 200; Content-Type JSON; discount_amount = 100000; final_amount = 200001 | không dùng |
 | TC-FR09-028 | `TC-FR09-028 Không gửi header Authorization` | `PRE TC-FR09-028 Đăng ký user se01` | status 401; Content-Type JSON; response là JSON; không có discount_amount | không dùng |
 | TC-FR09-029 | `TC-FR09-029 Token rác` | `PRE TC-FR09-029 Đăng ký user se02` | status thuộc [401, 403]; Content-Type JSON; response là JSON; không có discount_amount | không dùng |
 | TC-FR09-030 | `TC-FR09-030 Token bị sửa chữ ký` | `PRE TC-FR09-030 Đăng ký user se03`<br>`PRE TC-FR09-030 Đăng nhập user se03` | status thuộc [401, 403]; Content-Type JSON; response là JSON; không có discount_amount | không dùng |
@@ -80,7 +80,7 @@ Cách dựng request:
 | --- | --- | --- |
 | — | — | Không có: 39/39 test AI có nhãn VALID hoặc INCOMPLETE, không có INVALID hay chưa có nhãn; 6/6 test EXT được export (cột Nhãn audit của EXT để trống — không dùng làm điều kiện, theo SKILL.md) |
 
-Test lỗi chỉ kiểm status + JSON vì **spec không quy định body lỗi** (GAP-10): TC-FR09-002, 006, 009, 010, 011, 013, 014, 017, 018, 021, 023, 024 (400 + `Content-Type` JSON + parse JSON), 008, 025, 039 (`[400, 404]` + `Content-Type` JSON + parse JSON), 016 (thêm không 5xx). 028 → 032 kiểm thêm không có `discount_amount`; 038 thêm không có `discount_amount`, `final_amount`; 033, 035, 036, EXT-06 thêm không phải 200, không có `discount_amount`. EXT-03 chỉ kiểm `[401, 403]` + không có `discount_amount` (theo bản audit).
+Test lỗi chỉ kiểm status + JSON vì **spec không quy định body lỗi** (GAP-10): TC-FR09-002, 006, 009, 011, 013, 014, 017, 018, 021, 023, 024 (400 + `Content-Type` JSON + parse JSON), 008, 010, 025, 039 (`[400, 404]` + `Content-Type` JSON + parse JSON), 016 (thêm không 5xx). 028 → 032 kiểm thêm không có `discount_amount`; 038 thêm không có `discount_amount`, `final_amount`; 010, 033, 035, 036, EXT-06 thêm không phải 200, không có `discount_amount`. EXT-03 chỉ kiểm `[401, 403]` + không có `discount_amount` (theo bản audit).
 
 Ghi chú khi chạy (giai đoạn 8):
 - TC-FR09-016: assertion `Content-Type` / "response là JSON" dự kiến fail cùng nguyên nhân BUG-FR01-08 → gộp vào BUG-FR01-08, không tạo bug mới.
@@ -94,6 +94,11 @@ Ghi chú khi chạy (giai đoạn 8):
 | --- | --- | --- | --- | --- |
 | 39 + 6 EXT | 45 test → 45 request test | 0 | 85 | 0 |
 
+## Ghi chú cho giai đoạn trước
+
+- Lần export 2 do người dùng gọi lại sau khi sửa `audited/FR09_audited.md` theo lần chạy `20261208-140339_fr09`: TC-FR09-010 kỳ vọng `[400, 404]` + không 200; TC-FR09-017 hai bước PRE và request chính dùng `VIP100` tổng 300 001; TC-FR09-027 request chính dùng `VIP100` tổng 300 001, `final_amount` 200 001. Ba test đổi VALID → INCOMPLETE. File này được cập nhật cho lần export mới (lượt duyệt của lần 1 giữ nguyên bên dưới).
+- So với lần export 1, chỉ 5 request đổi (`TC-FR09-010`, `PRE TC-FR09-017 Áp VIP100 … lần 1`, `… lần 2` — đổi tên, `TC-FR09-017`, `TC-FR09-027`); 125 request còn lại giống hệt.
+
 ## Phản hồi người duyệt
 
 ### Lượt 1 — 2026-12-08 13:57
@@ -101,3 +106,22 @@ Ghi chú khi chạy (giai đoạn 8):
 > Duyệt
 
 Thay đổi đã áp dụng: không có. Giai đoạn 7 đã duyệt; file và collection không sửa thêm. Chờ người dùng gọi `/api-test-generator run FR-09`.
+
+### Lần export 2 — 2026-12-08 14:15
+
+> Tôi đã sửa FR09_audited.md sau lần chạy 20261208-140339_fr09: TC-FR09-010 (kỳ vọng [400, 404] + không 200), TC-FR09-017 (bước chuẩn bị VIP100 tổng 300001), TC-FR09-027 (request VIP100 tổng 300001, final_amount 200001).
+> 1. Export lại folder FR-09 theo file audited (/api-test-generator export FR-09), cập nhật 07_export.md.
+> 2. Trong 08_run.md mục 2: bỏ kết luận "015 / EXT-01 chứng minh user lấy từ token (GAP-04)" vì 028 và 032 nhận 200 khi không có token / token rỗng; ghi phần danh tính của 015, EXT-01 là "không kết luận được do B9-3".
+> 3. Tôi sẽ reset backend, sau đó chạy lại run FR-09 và cập nhật 08_run.
+
+Thay đổi đã áp dụng:
+- Sinh lại `07_items.json` theo bản audited mới (010, 017, 027) và gộp lại folder `FR-09 Apply Coupon` bằng `merge_folder.js` (130 → 130 request); các folder khác, `00 Setup`, script / biến cấp collection không đổi so với bản commit.
+- Cập nhật bảng đầu file, mục 1 (dòng 010, 017, 027), mục 2, ghi chú cho giai đoạn trước. Trạng thái về "Chờ duyệt".
+- Điểm 2 đã áp dụng ở lượt trước (`08_run.md`, lượt 1 lúc 14:12).
+
+### Lượt 2 — 2026-12-08 14:21
+
+> Duyệt 08_run FR-09 (lần chạy 2, 20261208-141833_fr09). Duyệt luôn lần export 2 trong 07_export.md.
+> Sau đó đề xuất danh sách regression_FR09.txt theo bước 7 giai đoạn 8 (chỉ test pass và có kết luận, kèm PRE cần thiết); chưa ghi file, chờ tôi duyệt.
+
+Thay đổi đã áp dụng: không có. Lần export 2 đã duyệt (lần chạy 2 của giai đoạn 8 đã dùng bản này); file và collection không sửa thêm.

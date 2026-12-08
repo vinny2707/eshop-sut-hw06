@@ -1610,3 +1610,178 @@ Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generat
 
 - File: `hw06/testcases/ai_generated/FR09/07_export.md` đã duyệt (2026-12-08 13:57); folder `FR-09 Apply Coupon` giữ 130 request (45 test, 85 PRE).
 - Chờ người dùng gọi `/api-test-generator run FR-09`.
+
+## AI-057
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:59 (UTC+07:00); người dùng xác nhận đã khởi động lại backend lúc 14:03 ("Đã khởi động lại")
+
+**Loại:** Chạy test — skill api-test-generator, giai đoạn 8 (Run), FR-09
+
+### Prompt
+
+````text
+/api-test-generator run FR-09
+````
+
+### Hành động công cụ
+
+Kiểm backend (`GET http://localhost:3000/api/products` → 200); hỏi và chờ người dùng xác nhận reset dữ liệu; chạy `hw06/newman/run_newman.ps1 -Folder "FR-09 Apply Coupon" -Label fr09`; tóm tắt bằng `summarize_run.js`; đọc status / body response trong `results.json` để phân loại test fail. Không đọc `backend/`, không tự khởi động backend, không sửa file audited, không tạo GitHub Issue.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/08_run.md`; report `hw06/newman/reports/20261208-140339_fr09/` (`report.html`, `results.json`, `cli.txt`, `environment.json`); host `VINNY2707`.
+- 131 request, 376 assertion (324 pass, 52 fail); theo test: 19 pass / 26 fail (19 nghi bug SUT, 1 nghi test sai — 010, 1 không kết luận DG-04 — 018, 5 tiền điều kiện không đạt — 017, 019, 027, 033, 034).
+- Nhóm bug đề xuất: B9-1 công thức percent sai; B9-2 C3 dùng `>` thay vì `>=`; B9-3 không kiểm JWT (C4, SEC-02); B9-4 không kiểm kiểu / giá trị `total_amount`; 016 gộp BUG-FR01-08.
+
+## AI-058
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 14:12 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 8 (Run), FR-09
+
+### Prompt
+
+````text
+Phản hồi gate 08_run FR-09: chưa duyệt.
+1. 08_run.md mục 2: bỏ kết luận "015 / EXT-01 chứng minh user lấy từ token (GAP-04)". 028 và 032 nhận 200 khi không có token / token rỗng, nên endpoint không đọc token; phần kiểm tra danh tính của 015, EXT-01 ghi là "không kết luận được do B9-3". Phân loại fail vẫn là B9-1.
+2. Tôi sửa file audited (không phải skill sửa): TC-FR09-010 kỳ vọng [400, 404] + không 200 (nhất quán với EXT-06, GAP-10); TC-FR09-017 PRE đổi tổng 300000 → 300001 để tách C5 khỏi B9-2. Hai test đổi nhãn VALID → INCOMPLETE.
+3. Sau khi tôi sửa xong: export lại folder FR-09, tôi reset backend, rồi chạy lại run FR-09 và cập nhật 08_run.
+````
+
+### Hành động công cụ
+
+Sửa mục 2 của `ai_generated/FR09/08_run.md` (dòng 001/015/020 và 037/EXT-01/EXT-02); ghi phản hồi nguyên văn và thay đổi vào "Phản hồi người duyệt". Không sửa file audited, không export lại, không chạy Newman ở lượt này. Không đọc `backend/`.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/08_run.md` (chưa duyệt).
+- 015, EXT-01: phần kiểm tra danh tính (GAP-04) "không kết luận được do B9-3"; phân loại fail vẫn B9-1.
+- Chờ người dùng sửa `audited/FR09_audited.md` (010, 017), rồi export lại, reset backend và chạy lại.
+
+## AI-059
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 14:15 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 7 (Export), FR-09
+
+### Prompt
+
+````text
+Tôi đã sửa FR09_audited.md sau lần chạy 20261208-140339_fr09: TC-FR09-010 (kỳ vọng [400, 404] + không 200), TC-FR09-017 (bước chuẩn bị VIP100 tổng 300001), TC-FR09-027 (request VIP100 tổng 300001, final_amount 200001).
+1. Export lại folder FR-09 theo file audited (/api-test-generator export FR-09), cập nhật 07_export.md.
+2. Trong 08_run.md mục 2: bỏ kết luận "015 / EXT-01 chứng minh user lấy từ token (GAP-04)" vì 028 và 032 nhận 200 khi không có token / token rỗng; ghi phần danh tính của 015, EXT-01 là "không kết luận được do B9-3".
+3. Tôi sẽ reset backend, sau đó chạy lại run FR-09 và cập nhật 08_run.
+````
+
+### Hành động công cụ
+
+Đọc thay đổi của `audited/FR09_audited.md` (010, 017, 027; thống kê 29 VALID / 10 INCOMPLETE); sửa script sinh cho ba test đó, sinh lại `07_items.json`, so với bản trước (5 request đổi); gộp lại folder `FR-09 Apply Coupon` bằng `merge_folder.js`; so collection với bản commit. Cập nhật `07_export.md` (lần export 2). Điểm 2 đã làm ở lượt trước (AI-058). Không đọc `backend/`, không chạy Newman.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/07_items.json`, `07_export.md` (lần export 2, chờ duyệt); collection folder `FR-09 Apply Coupon` 130 → 130 request (85 PRE, 45 test), JSON hợp lệ, các phần khác không đổi.
+- Thay đổi: 010 kỳ vọng `[400, 404]` + không 200; 017 PRE và request `VIP100` tổng 300 001; 027 request `VIP100` 300 001, `final_amount` 200 001.
+- Chờ người dùng duyệt lần export 2 và reset backend trước khi chạy lại `run FR-09`.
+
+## AI-060
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 14:18 (UTC+07:00)
+
+**Loại:** Chạy test — skill api-test-generator, giai đoạn 8 (Run), FR-09
+
+### Prompt
+
+````text
+Đã khởi động lại backend. Chạy lại /api-test-generator run FR-09 và cập nhật 08_run.md theo lần chạy mới (giữ lần chạy 20261208-140339_fr09 làm lượt 1 để truy vết lý do sửa 010, 017, 027).
+````
+
+### Hành động công cụ
+
+Kiểm backend (`GET /api/products` → 200); chạy `hw06/newman/run_newman.ps1 -Folder "FR-09 Apply Coupon" -Label fr09` trên collection của lần export 2; tóm tắt bằng `summarize_run.js`; so kết quả từng test với lần chạy 1; đọc body response của 017, 027 trong `results.json`. Viết lại `08_run.md` theo lần chạy 2, thêm mục 4 giữ lần chạy 1. Không đọc `backend/`, không sửa file audited, không tạo GitHub Issue.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/08_run.md` (lần chạy 2, chờ duyệt); report `hw06/newman/reports/20261208-141833_fr09/`; host `VINNY2707`.
+- 131 request, 379 assertion (330 pass, 49 fail); theo test 20 Pass / 25 Fail (19 nghi bug SUT, 0 nghi test sai, 2 không kết luận DG-04 — 017, 018, 4 tiền điều kiện không đạt — 019, 027, 033, 034).
+- So với lần chạy 1 chỉ 010 (Fail → Pass), 017 (tiền điều kiện không đạt → không kết luận DG-04), 027 (vẫn tiền điều kiện không đạt) đổi; nhóm bug B9-1 → B9-4 và BUG-FR01-08 giữ nguyên.
+
+## AI-061
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 14:21 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 8 (Run), FR-09
+
+### Prompt
+
+````text
+Duyệt 08_run FR-09 (lần chạy 2, 20261208-141833_fr09). Duyệt luôn lần export 2 trong 07_export.md.
+Sau đó đề xuất danh sách regression_FR09.txt theo bước 7 giai đoạn 8 (chỉ test pass và có kết luận, kèm PRE cần thiết); chưa ghi file, chờ tôi duyệt.
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR09/08_run.md` (lần chạy 2) và `07_export.md` (lần export 2). Từ `results.json` lần chạy 2, lấy test mà mọi request đều pass; loại test quan sát 012, 026; kiểm request được chọn không dùng biến do request bị loại tạo ra (0 lỗi). Ghi đề xuất vào mục "Đề xuất regression CI" của `08_run.md`. Chưa ghi `hw06/ci/regression_FR09.txt`, không sửa workflow. Không đọc `backend/`.
+
+### Output (tóm tắt)
+
+- `08_run.md` và `07_export.md` đã duyệt (14:21).
+- Đề xuất regression FR-09: 18 test, 42 request (002, 004, 006, 008, 009, 010, 011, 013, 021, 022, 023, 024, 025, 035, 036, 038, 039, EXT-06); loại 25 test fail và 2 test quan sát (012, 026) — ý kiến không đưa vào, người dùng quyết định.
+- Chờ người dùng duyệt danh sách trước khi ghi `hw06/ci/regression_FR09.txt`.
+
+## AI-062
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 14:28 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 8 (Run), FR-09 — bước 7 (regression CI)
+
+### Prompt
+
+````text
+Duyệt đề xuất regression FR-09. Ghi hw06/ci/regression_FR09.txt đúng nội dung đã đề xuất (không thêm 012, 026).
+Sau đó chạy thử cục bộ: hw06/newman/run_newman.ps1 -ListFile (Get-ChildItem hw06/ci/regression_*.txt) -Label ci-local (tôi đã reset backend) và báo số request / assertion / fail; kỳ vọng 75 request, 0 fail.
+Cập nhật CICD_Report.md §1.2 dòng FR-09 (file danh sách, 18 / 45 test, 42 request, nguồn run 20261208-141833_fr09; cột Run kiểm chứng để trống chờ run CI).
+````
+
+### Hành động công cụ
+
+Trích khối đề xuất trong `ai_generated/FR09/08_run.md` ra `hw06/ci/regression_FR09.txt` (42 request); chạy thử `run_newman.ps1 -ListFile (Get-ChildItem hw06/ci/regression_*.txt) -Label ci-local`; cập nhật `CICD_Report.md` §1.2 dòng FR-09 và ghi lượt duyệt vào `08_run.md`. Không sửa workflow, không đọc `backend/`, không tự khởi động backend.
+
+### Output (tóm tắt)
+
+- File: `hw06/ci/regression_FR09.txt` (18 test, 42 request); `hw06/report/CICD_Report.md` §1.2 (FR-09: 18 / 45 test, 42 + 2 request `00 Setup`, nguồn run `20261208-141833_fr09`, cột Run kiểm chứng để trống).
+- Chạy thử cục bộ `20261208-142827_ci-local` không hợp lệ: backend không phản hồi (`ECONNREFUSED 127.0.0.1:3000` từ `SETUP-01`). Chờ người dùng khởi động backend để chạy lại.
+
+## AI-063
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 14:30 (UTC+07:00)
+
+**Loại:** Chạy test — skill api-test-generator, giai đoạn 8 (Run), FR-09 — chạy thử bộ regression CI cục bộ
+
+### Prompt
+
+````text
+Đã chạy, chạy thử
+````
+
+### Hành động công cụ
+
+Kiểm backend (`GET /api/products` → 200); chạy `run_newman.ps1 -ListFile (Get-ChildItem hw06/ci/regression_*.txt) -Label ci-local`. Lần đầu bị dừng giữa chừng vì lệnh lọc output (`Select-Object -First 8`) cắt pipeline; chạy lại không lọc. Đọc bảng tổng của `cli.txt` và kiểm header `X-Student-Id` trong `results.json`. Ghi kết quả vào `08_run.md` và `CICD_Report.md` §1.2. Không đọc `backend/`, không sửa workflow.
+
+### Output (tóm tắt)
+
+- Report `hw06/newman/reports/20261208-143046_ci-local/`: 75 request (2 Setup + 32 FR-01 + 41 FR-09), 265 assertion, 0 fail; `X-Student-Id` có ở cả 75 request. Khớp kỳ vọng 75 request, 0 fail.
+- Không dùng: `20261208-142827_ci-local` (backend không chạy), `20261208-143036_ci-local` (bị cắt giữa chừng).
