@@ -13,7 +13,7 @@
 | --- | --- |
 | Trigger | `push` và `pull_request` vào `main`; `workflow_dispatch` để chạy tay |
 | Runner | `ubuntu-latest`, timeout 15 phút |
-| Cài đặt | Node.js LTS (`actions/setup-node@v4`, cache npm theo `backend/package-lock.json`); `npm ci` trong `backend/`; `npm install -g newman@6.2.3 newman-reporter-htmlextra@1.23.1` (cùng phiên bản đang dùng ở máy local) |
+| Cài đặt | Node.js 24 (`actions/setup-node@v7`, `node-version: 24`, trùng phiên bản Node ở máy local; cache npm theo `backend/package-lock.json`); `npm ci` trong `backend/`; `npm install -g newman@6.2.3 newman-reporter-htmlextra@1.23.1` (cùng phiên bản đang dùng ở máy local). Các action dùng bản major mới nhất chạy trên Node 24: `actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-artifact@v7` |
 | Dữ liệu | `backend/database.sqlite` đã commit (bản seed gốc); workflow không sửa, không commit file này. Mỗi run là một máy mới nên dữ liệu luôn bắt đầu từ seed |
 | Khởi động SUT | `node server.js` trong `backend/` chạy nền (log ghi vào `hw06/newman/reports/backend_ci.log`); vòng chờ gọi `GET http://localhost:3000/api/products` mỗi giây, quá 60 giây thì in log backend và fail job |
 | Chạy test | Dùng lại `hw06/newman/run_newman.ps1` qua `pwsh` (có sẵn trên runner): `./hw06/newman/run_newman.ps1 -ListFile <mọi hw06/ci/regression_*.txt> -Label ci`. Script chạy `newman run` với collection `23120409_HW06_API_Testing.postman_collection.json`, environment `23120409_HW06_local.postman_environment.json`, reporter `cli,htmlextra,json`; `00 Setup` luôn chạy đầu tiên, sau đó là các request có tên trong file danh sách |
@@ -36,11 +36,11 @@ Kiểm chứng thứ tự: chạy thử bộ chọn FR-01 với `baseUrl` trỏ 
 
 ### 1.2. API trong CI
 
-| FR | API | File danh sách | Test trong CI | Request trong CI | Ghi chú |
-| --- | --- | --- | --- | --- | --- |
-| FR-01 | `POST /api/register` | `hw06/ci/regression_FR01.txt` | 23 / 56 (50 AI + 6 EXT) | 32 + 2 request `00 Setup` | Nguồn: run `20261208-093537_fr01`. Loại 32 test fail (có trong Bug Report) và TC-FR01-031 (pass nhưng không kết luận) |
-| FR-09 | `POST /api/apply-coupon` | — | Chưa tích hợp | — | Thêm sau khi chạy xong Newman cho FR-09 |
-| FR-17 | `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`, `GET /api/coupons` | — | Chưa tích hợp | — | Thêm sau khi chạy xong Newman cho FR-17 |
+| FR | API | File danh sách | Test trong CI | Request trong CI | Run kiểm chứng | Ghi chú |
+| --- | --- | --- | --- | --- | --- | --- |
+| FR-01 | `POST /api/register` | `hw06/ci/regression_FR01.txt` | 23 / 56 (50 AI + 6 EXT) | 32 + 2 request `00 Setup` | [run #1](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/47990377409) (commit `3bd71d0`): 34 request, 134 assertion, 0 fail; `X-Student-Id` có ở mọi request | Nguồn: run `20261208-093537_fr01`. Loại 32 test fail (có trong Bug Report) và TC-FR01-031 (pass nhưng không kết luận). Run #1 chạy Node 26 do workflow dùng `node-version: lts/*`; đã chốt Node 24 ở commit sau |
+| FR-09 | `POST /api/apply-coupon` | — | Chưa tích hợp | — | — | Thêm sau khi chạy xong Newman cho FR-09 |
+| FR-17 | `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`, `GET /api/coupons` | — | Chưa tích hợp | — | — | Thêm sau khi chạy xong Newman cho FR-17 |
 
 ### 1.3. Workflow
 
@@ -60,12 +60,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js (LTS)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: lts/*
+          node-version: 24
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
@@ -102,7 +102,7 @@ jobs:
 
       - name: Upload Newman reports (HTML + JSON)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: newman-report-${{ github.run_number }}
           path: |

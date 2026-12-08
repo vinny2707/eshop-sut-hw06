@@ -1164,3 +1164,48 @@ Kiểm backend (`GET /api/products` → 200); chạy `hw06/newman/run_newman.ps1
 - Report: `hw06/newman/reports/20261208-115044_fr01-regression/`; host `VINNY2707`; mã thoát Newman 0.
 - 34 request (2 `00 Setup` + 32), 134 assertion, 0 fail; 23 test TC-FR01 đều Pass; 34/34 request có `X-Student-Id: 23120409` (assertion chung `[Common]` pass trên cả 34).
 - `backend/database.sqlite` bị backend ghi khi chạy (git báo modified) — không commit.
+
+## AI-040
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 11:59 (UTC+07:00)
+
+**Loại:** Sửa file — CI/CD sau run GitHub #1 (chốt Node 24, nâng phiên bản action); chốt audit ART-010.
+
+### Prompt
+
+````text
+Sửa nhỏ CI sau run GitHub đầu tiên (run #1, commit 3bd71d0, https://github.com/vinny2707/eshop-sut-hw06/actions/runs/47990377409: 34 request, 134 assertion, 0 fail; artifact newman-report-1).
+
+1. Workflow `.github/workflows/api-tests.yml`
+   - Đổi `node-version: lts/*` thành `node-version: 24`: run #1 dùng Node v26.13.1, khác máy local (Node 24).
+   - Log run #1 cảnh báo actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4 đang nhắm Node 20 (deprecated). Nâng lên bản major mới nhất của từng action. Kiểm tra trên trang release chính thức của action rằng bản đó tồn tại và không đổi tham số đang dùng (`cache`, `cache-dependency-path`, `if-no-files-found`...); nếu không chắc thì giữ v4 và báo lại.
+   - Không đổi bước nào khác.
+
+2. `hw06/report/CICD_Report.md`
+   - Mục 1, dòng "Cài đặt": ghi Node.js 24 (trùng phiên bản local).
+   - Mục 1.3: cập nhật khối yaml đúng nguyên văn workflow mới.
+   - Mục 1.2, bảng "API trong CI": thêm cột "Run kiểm chứng". Dòng FR-01 ghi run #1 (link trên, commit 3bd71d0): 34 request, 134 assertion, 0 fail, X-Student-Id có ở mọi request. Ghi chú thêm: run #1 chạy Node 26 do workflow dùng `lts/*`, đã chốt Node 24 ở commit sau.
+   - Mục 2 (2 run mẫu): giữ trống, làm khi đủ 3 API.
+
+3. AI Audit Report: chốt ART-010
+   - Nhãn: INCOMPLETE. Lý do: pipeline, danh sách regression và kết quả đúng (local và run GitHub #1 đều 34/134/0 fail, thứ tự PRE → test đúng, đã kiểm cả khi truyền --folder ngược thứ tự); nhưng workflow để `node-version: lts/*` nên CI chạy Node 26, khác local (Node 24) và mâu thuẫn với câu "cùng phiên bản đang dùng ở máy local" trong CICD_Report; dùng actions v4 đã deprecated (Node 20).
+   - Cột chỉnh sửa: SV yêu cầu chốt Node 24 và nâng phiên bản action (prompt log của lượt này). SV quyết định loại TC-FR01-031, giữ TC-FR01-EXT-01 trong regression.
+   - Cập nhật bảng tổng kết mục 4 cho khớp.
+
+4. Ghi prompt log lượt này như các bước trước.
+
+Không push, không commit. Cho tôi xem diff; tôi tự commit, push rồi gửi bạn log run #2.
+````
+
+### Hành động công cụ
+
+Mở trang release chính thức và `action.yml` của `actions/checkout`, `actions/setup-node`, `actions/upload-artifact` bằng trình duyệt tích hợp: bản major mới nhất của cả ba là v7 (checkout v7.0.1, setup-node v7.2.0, upload-artifact v7.0.2), `runs.using: node24`; các input đang dùng (`node-version`, `cache`, `cache-dependency-path`, `name`, `path`, `if-no-files-found`) vẫn có. Thay đổi breaking của checkout v7 (chặn checkout PR từ fork với `pull_request_target`, `workflow_run`) và setup-node v7 (ESM, `NODE_AUTH_TOKEN`) không ảnh hưởng workflow. Sửa workflow (3 dòng `uses`, `node-version: 24`); sửa `CICD_Report.md` mục 1, 1.2, 1.3 (khối yaml so khớp nguyên văn với workflow bằng script); chốt ART-010 và bảng tổng kết trong `AI_Audit_Report.md`. Không commit, không push.
+
+### Output (tóm tắt)
+
+- Files: `.github/workflows/api-tests.yml`, `hw06/report/CICD_Report.md`, `hw06/report/ai/AI_Audit_Report.md`.
+- Workflow: `actions/checkout@v7`, `actions/setup-node@v7` với `node-version: 24`, `actions/upload-artifact@v7`; các bước khác không đổi.
+- CICD_Report: dòng "Cài đặt" ghi Node.js 24 và action v7; bảng "API trong CI" thêm cột "Run kiểm chứng" (FR-01: run #1, commit `3bd71d0`, 34/134/0 fail, ghi chú Node 26 → chốt Node 24); mục 1.3 khớp workflow mới; mục 2 để trống.
+- ART-010: INCOMPLETE. Mục 4: 10 artifact — 4 VALID (40 %), 0 INVALID, 6 INCOMPLETE (60 %).
