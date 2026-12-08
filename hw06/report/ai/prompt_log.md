@@ -2357,3 +2357,76 @@ Ghi `hw06/ci/regression_FR17.txt` đúng nguyên văn đề xuất đã duyệt;
 
 - File: `hw06/ci/regression_FR17.txt` (21 test, 52 request; 8 dòng chú thích); 52/52 tên request khớp collection.
 - `08_run.md`: đề xuất regression CI đã duyệt (2026-12-08 22:32). Chưa chạy thử cục bộ.
+
+## AI-087
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 22:53 (UTC+07:00)
+
+**Loại:** Chạy test — chạy thử cục bộ bộ regression CI (FR-01, FR-09, FR-17).
+
+### Prompt
+
+````text
+đã khởi đông lại backend hãy chạy thử cục bộ
+````
+
+### Hành động công cụ
+
+Kiểm backend (`GET /api/products` → 200); chạy `hw06/newman/run_newman.ps1 -ListFile <hw06/ci/regression_*.txt sắp theo tên> -Label ci-local`, đúng lệnh workflow CI dùng; đọc `results.json` và `cli.txt`. Không sửa file, không đọc `backend/`.
+
+### Output (tóm tắt)
+
+- Report: `hw06/newman/reports/20261208-225414_ci-local/` (host VINNY2707).
+- 120 request (2 Setup + 32 FR-01 + 41 FR-09 + 45 FR-17; 7 bước lấy `id` dự phòng FR-17 tự bỏ qua), 429 assertion, 0 fail, exit 0.
+
+## AI-088
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 23:00 (UTC+07:00)
+
+**Loại:** Sửa file — AI Audit Report, thêm mục audit cho phase FR-17 (sinh test, export, run, regression CI).
+
+### Prompt
+
+````text
+điền ai-audit cho fr17 đi bạn
+````
+
+### Hành động công cụ
+
+Đọc `hw06/report/ai/AI_Audit_Report.md` (ART-001 → ART-014), các mục AI-067 → AI-087 của prompt log, thống kê, nhóm lỗi và EXT trong `audited/FR17_audited.md`, phản hồi người duyệt trong `07_export.md`, `08_run.md` của FR-17, bảng bug FR-17 trong `Bug_Report.md`. Thêm 4 mục ART vào bảng mục 3 và cập nhật bảng tổng kết mục 4. Không đọc `backend/`.
+
+### Output (tóm tắt)
+
+- `AI_Audit_Report.md` mục 3: ART-015 (giai đoạn 1–6 FR-17, INCOMPLETE — 5/51 test phải sửa, bỏ sót 6 EXT), ART-016 (export FR-17 2 lần, INCOMPLETE — script đọc token sai scope ở 039, 042, EXT-05), ART-017 (run FR-17 2 lần, VALID — AI tự chỉ ra lỗi export và 048 ở lần chạy 1), ART-018 (regression CI FR-17 + chạy thử cục bộ 120 request, 0 fail, VALID).
+- Mục 4: 18 artifact — 8 VALID (44.4 %), 0 INVALID, 10 INCOMPLETE (55.6 %); test case FR-17: 51 (46 VALID 90 %, 5 INCOMPLETE 10 %); tổng 3 FR: 140 (102 VALID, 38 INCOMPLETE).
+
+## AI-089
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 23:05 (UTC+07:00)
+
+**Loại:** Sửa file — AI Audit Report, chỉnh ART-016 và ART-018.
+
+### Prompt
+
+````text
+Sửa AI_Audit_Report ART-016, ART-018:
+1. ART-016 lỗi (2): tên assertion kiểm sau của 047 sai nghĩa — chép từ test E2 ("không 200 → coupon bị xóa thật") trong khi 047 không xóa gì; không phải "không nói rõ fail nghĩa là gì".
+2. ART-016 cột sửa: SV (AI-083) chỉ yêu cầu đọc pm.environment.get và tách thông báo "không đọc được userToken" / "payload không có role"; cờ ext05_pre_ok là AI tự thêm — ghi lại đúng ai làm gì.
+3. ART-018: thay câu "Run GitHub Actions cho FR-17 do SV chạy sau khi commit" bằng kết quả: run #10 (https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48099743635, commit 0a3ff36): 120 request, 429 assertion, 0 fail, khớp lần chạy cục bộ.
+````
+
+### Hành động công cụ
+
+Đối chiếu phản hồi lượt 1 trong `ai_generated/FR17/07_export.md` (047 "chép từ test E2 … sai nghĩa") và phản hồi lượt 1 trong `08_run.md` (không yêu cầu cờ cho EXT-05); sửa 3 chỗ trong `hw06/report/ai/AI_Audit_Report.md`. Không đổi verdict, không đổi bảng tổng kết.
+
+### Output (tóm tắt)
+
+- ART-016 cột Lý do, lỗi (2): tên assertion 047 sai nghĩa, chép từ test E2 ("không 200 → coupon bị xóa thật").
+- ART-016 cột Bản SV sửa: SV yêu cầu `pm.environment.get`, tách 2 thông báo (039, 042) và nới 048; AI tự thêm cờ `ext05_pre_ok`.
+- ART-018 cột Bản SV sửa: run GitHub #10 (commit `0a3ff36`): 120 request, 429 assertion, 0 fail, khớp lần chạy cục bộ (số liệu do SV cung cấp).
