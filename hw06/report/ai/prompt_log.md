@@ -1209,3 +1209,356 @@ Mở trang release chính thức và `action.yml` của `actions/checkout`, `act
 - Workflow: `actions/checkout@v7`, `actions/setup-node@v7` với `node-version: 24`, `actions/upload-artifact@v7`; các bước khác không đổi.
 - CICD_Report: dòng "Cài đặt" ghi Node.js 24 và action v7; bảng "API trong CI" thêm cột "Run kiểm chứng" (FR-01: run #1, commit `3bd71d0`, 34/134/0 fail, ghi chú Node 26 → chốt Node 24); mục 1.3 khớp workflow mới; mục 2 để trống.
 - ART-010: INCOMPLETE. Mục 4: 10 artifact — 4 VALID (40 %), 0 INVALID, 6 INCOMPLETE (60 %).
+
+## AI-041
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 12:48 (UTC+07:00)
+
+**Loại:** Sửa file — kiểm chứng run GitHub #2 và ghi vào CICD_Report.
+
+### Prompt
+
+````text
+run 2 đã xong và pass
+````
+
+### Hành động công cụ
+
+Đọc run bằng `gh run list` / `gh run view 47996852102 --log` (chỉ đọc, không tải artifact): kiểm phiên bản Node, cảnh báo Node 20, bảng tổng kết Newman, bước upload artifact. Thêm run #2 vào cột "Run kiểm chứng" của `hw06/report/CICD_Report.md` mục 1.2. Không commit, không push.
+
+### Output (tóm tắt)
+
+- Run #2: https://github.com/vinny2707/eshop-sut-hw06/actions/runs/47996852102, commit `cf356c3`, kết luận `success`, job 19 s.
+- Node v24.22.3 (`node-version: 24`); không còn cảnh báo action chạy Node 20, run không có annotation. Newman: 34 request, 68 test-script, 134 assertion, 0 fail (gồm assertion `[Common]` X-Student-Id trên mọi request). Artifact `newman-report-2` đã upload (86 691 byte).
+- File: `hw06/report/CICD_Report.md` (dòng FR-01 bảng "API trong CI" ghi thêm run #2).
+
+## AI-042
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 12:50 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 1 (Phân tích), FR-09
+
+### Prompt
+
+````text
+/api-test-generator POST /api/apply-coupon FR-09
+````
+
+### Hành động công cụ
+
+Đọc `api_specification.md` (mục 5.1; 1.1, 1.2, 4, 6.4 cho dữ liệu phụ trợ), `README.md` (mục 1, FR-08, FR-09, FR-12, FR-17, mục 9 SEC-01→07) và báo cáo chính mục 2.3 (đánh số GAP); ghi `ai_generated/FR09/01_analysis.md`. Không đọc `backend/`, không gọi API, không chạy server.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/01_analysis.md` (chờ duyệt).
+- 5 tham số: header `Authorization` (C4), `Content-Type`; body `code` (C1, C2, C5), `total_amount` (C3, biên min − 1 / min / min + 1), `user_id` (GAP-04).
+- GAP: dùng lại GAP-04 của báo cáo chính (`user_id` từ body); mới GAP-09 (spec 5.1 không ghi header token), GAP-10 (không mô tả mã / body lỗi), GAP-11 (spec không nêu status thành công, điều kiện, công thức).
+- Diễn giải DG-04 (mỗi lần apply thành công tính một lượt cho C5 — cần người duyệt xác nhận), DG-05 (hạn theo ngày), DG-06 (`total_amount` sai kiểu / âm / 0); điểm mở OPEN-03 → OPEN-07.
+- SEC áp dụng: SEC-02 (trùng C4), SEC-05; không áp dụng SEC-01, 03, 04, 06, 07.
+
+## AI-043
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 12:55 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 1 (Phân tích), FR-09
+
+### Prompt
+
+````text
+Sửa:
+1. DG-04: ghi thêm bằng chứng ngược — spec 5.1 mô tả endpoint là "Tính toán tổng tiền sau khi giảm" (đọc như API xem trước, không tiêu lượt). Test C5 phụ thuộc DG-04; nếu fail thì phân loại "không kết luận" (chưa xác định được apply-coupon có ghi lượt dùng hay không), không kết luận bug.
+2. C2: test chính dùng mã seed EXPIRED (README FR-09, hạn 2020-01-01). Coupon tạo bằng POST /api/admin/coupons (API của FR-17, cũng đang được test) chỉ dùng cho test biên bổ sung, có cờ tiền điều kiện. Thêm điểm mở: seed không có mã is_active = 0 và spec không có API vô hiệu hóa mã, nên vế "không hoạt động" của C1 chỉ kiểm được qua mã đã xóa (nếu DELETE là xóa mềm).
+3. DG-05: ngày động dùng ±2 ngày (hoặc tính theo UTC) để tránh lệch múi giờ giữa máy local (UTC+7) và CI (UTC).
+4. C1: tập mã chấp nhận là [400, 404], không phải mọi 4xx (tránh 401 lọt qua).
+5. Đánh số lại OPEN-03 → 07 thành OPEN-02 → 06 (FR-01 chỉ dùng tới OPEN-01).
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR09/01_analysis.md` theo 5 điểm bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/01_analysis.md` (vẫn chờ duyệt).
+- DG-04 có bằng chứng ngược (spec 5.1 "Tính toán tổng tiền sau khi giảm"); test C5 fail → "không kết luận", không kết luận bug.
+- C2: test chính dùng mã mẫu `EXPIRED`; coupon tạo qua FR-17 chỉ cho test biên bổ sung, có cờ tiền điều kiện. DG-05: hôm nay ± 2 ngày, tính theo UTC.
+- C1: status chấp nhận đúng `[400, 404]`.
+- Điểm mở đánh số lại OPEN-02 → OPEN-06; thêm OPEN-07 (vế `is_active = 0` của C1 chỉ kiểm được qua mã đã xóa, có nghĩa khi DELETE là xóa mềm).
+
+## AI-044
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 12:58 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 2 (Domain), FR-09
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR09/01_analysis.md` (đã duyệt 12:58). Đọc lại `01_analysis.md`, kiểm tên biến `userToken` / `userId` do `00 Setup` đặt trong collection; sinh `ai_generated/FR09/02_domain.md` bằng script. Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/02_domain.md` (chờ duyệt); `01_analysis.md` đã duyệt.
+- 19 test D-01 → D-19 (quota 14): công thức percent / fixed; biên C3 min − 1 / min cho `SAVE10`, `VIP100`, `BIGBUY`, thêm min + 1 cho `VIP100` (chọn giá trị cho kết quả nguyên, OPEN-04); `code` không tồn tại / rỗng (`[400, 404]`), thiếu, sai kiểu; `EXPIRED` (C2); `save10` quan sát OPEN-03; `total_amount` thiếu / chuỗi / âm (DG-06); thiếu `user_id` (GAP-04, kỳ vọng 200); JSON sai cú pháp.
+- Mọi test dùng mã có thật chạy trên user mới (PRE đăng ký + đăng nhập), `user_id` = id của chính user đó → không pass giả do C5, không phụ thuộc DG-04 hay GAP-04. Lớp `Authorization` và `user_id` của người khác để sang giai đoạn 4; biên hạn dùng và C5 để sang giai đoạn 3.
+
+## AI-045
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:03 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 2 (Domain), FR-09
+
+### Prompt
+
+````text
+Sửa:
+1. D-17 (total_amount âm): -500000 < ngưỡng SAVE10 nên C3 từ chối trước, test pass dù server có kiểm DG-06 hay không (oracle không phân biệt được). Chuyển ca âm và ca total_amount = 0 sang giai đoạn 3, dùng coupon tự tạo min_order_amount = 0 (POST /api/admin/coupons, có cờ tiền điều kiện). Nếu giữ D-17 ở đây thì kỳ vọng chỉ là "không 5xx" và ghi rõ không tách được C3 / DG-06.
+2. D-19: ghi chú test liên quan BUG-FR01-08 — ở FR-01, JSON sai cú pháp nhận 400 kèm trang HTML lộ stack trace (body-parser toàn cục); assertion "response JSON" dự kiến fail cùng nguyên nhân, khi báo bug gộp vào BUG-FR01-08, không tạo bug mới.
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR09/02_domain.md` bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/02_domain.md` (vẫn chờ duyệt); 18 test (D-17 bỏ, không đánh lại số).
+- Ca `total_amount` âm (T6) và bằng 0 (T7) chuyển sang giai đoạn 3 với coupon tự tạo `min_order_amount = 0`, có cờ tiền điều kiện.
+- D-19 ghi chú liên quan BUG-FR01-08: assertion "response JSON" dự kiến fail cùng nguyên nhân, gộp vào BUG-FR01-08.
+
+## AI-046
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:05 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 3 (State / nghiệp vụ), FR-09
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR09/02_domain.md` (đã duyệt 13:05). Đọc `01_analysis.md`, `02_domain.md` đã duyệt và khuôn `FR01/03_state.md`; ghi `ai_generated/FR09/03_state.md`. Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/03_state.md` (chờ duyệt); `02_domain.md` đã duyệt.
+- 10 test ST-01 → ST-10 (quota 6): C5 — `VIP100` lần 3 bị từ chối, `SAVE10` lần 2 bị từ chối, lượt tính riêng theo user (có bước xác nhận lượt đã ghi), lần bị từ chối không tiêu lượt; biên C2 hôm nay (UTC) ± 2 ngày; `total_amount` = 0 và âm với coupon ngưỡng 0 (chuyển từ giai đoạn 2); coupon đã xóa (`[400, 404]`, OPEN-07); quan sát mã fixed lớn hơn tổng (OPEN-05).
+- Test C5 fail → "không kết luận" (DG-04). Test dùng coupon tự tạo (FR-17) có cờ tiền điều kiện; email và `code` sinh một lần, lưu biến.
+
+## AI-047
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:10 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 3 (State / nghiệp vụ), FR-09
+
+### Prompt
+
+````text
+Sửa:
+1. ST-07, ST-08: coupon tự tạo đổi sang type "percent" (discount_value 10, min_order_amount 0). Với fixed 10000, total 0 / âm cho final_amount âm, server có thể từ chối vì giảm giá vượt tổng (OPEN-05) và test pass mà không chứng minh được kiểm DG-06. Percent không có tình huống giảm vượt tổng nên kết quả chỉ phụ thuộc DG-06.
+2. Thêm test C5 đếm theo từng mã (README: "số lần đã dùng mã này của user"): user mới áp SAVE10 → 200, áp lại SAVE10 → 400 (xác nhận lượt được ghi; không trả 400 → tiền điều kiện không đạt), rồi áp VIP100 (300000) → kỳ vọng 200, discount_amount = 100000, final_amount = 200000. Phụ thuộc DG-04 như ST-03.
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR09/03_state.md` bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/03_state.md` (vẫn chờ duyệt); 11 test.
+- ST-07, ST-08: coupon tự tạo đổi sang `percent` 10 %, ngưỡng 0 (không bị OPEN-05 che DG-06). ST-09 ghi rõ body coupon `fixed` riêng thay vì "như ST-07".
+- Thêm ST-11: dùng hết `SAVE10` (có bước xác nhận lượt đã ghi) rồi áp `VIP100` 300 000 → 200, giảm 100 000, còn 200 000; phụ thuộc DG-04.
+
+## AI-048
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:13 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 4 (Security), FR-09
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR09/03_state.md` (đã duyệt 13:13). Đọc `01_analysis.md` → `03_state.md` đã duyệt và khuôn `FR01/04_security.md`; ghi `ai_generated/FR09/04_security.md`. Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/04_security.md` (chờ duyệt); `03_state.md` đã duyệt.
+- Bảng áp dụng SEC: SEC-02 (C4) và SEC-05 áp dụng; GAP-04 kiểm cùng SEC-02; SEC-06 không trực tiếp (kiểm field thừa theo nguyên tắc spec 5.1); SEC-01, 03, 04, 07 không áp dụng. Không kiểm token hết hạn (cần khóa ký).
+- 10 test SE-01 → SE-10: không token, token rác, sửa chữ ký, `alg: none`, thiếu `Bearer` (401); `user_id` của người khác không vượt C5 (không 200) và kiểm tra sau lượt của B không bị tiêu; SQLi tautology và `SAVE10' --` (`[400, 404]`, oracle phân biệt được nối chuỗi); field thừa `type` / `discount_value` không ghi đè giá trị giảm.
+- Mọi test dùng user mới để lần chạy sau không bị C5 che (tránh pass giả).
+
+## AI-049
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:21 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 4 (Security), FR-09
+
+### Prompt
+
+````text
+Sửa:
+1. SE-02, SE-03, SE-04 (token rác / sai chữ ký / alg none): tập status chấp nhận [401, 403] (quy ước HTTP, tài liệu không nêu mã; nhiều server trả 401 khi thiếu token, 403 khi token sai) + không có discount_amount. Yêu cầu README là từ chối, không phải mã cụ thể; chỉ chấp nhận 401 sẽ tạo bug giả nếu SUT trả 403. SE-01 (thiếu token) giữ 401.
+2. SE-05: thiếu tiền tố "Bearer" với token hợp lệ không phải lỗ hổng (vẫn cần token thật). Thay bằng `Authorization: Bearer ` (token rỗng) → kỳ vọng [401, 403], không có discount_amount; nguồn FR-02, FR-09 C4, SEC-02.
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR09/04_security.md` bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/04_security.md` (vẫn chờ duyệt); 10 test.
+- SE-02, SE-03, SE-04: kỳ vọng status thuộc `[401, 403]`, không có `discount_amount`; SE-01 giữ 401.
+- SE-05 thay bằng token rỗng sau `Bearer` (chỉ đăng ký user mới), kỳ vọng `[401, 403]`; nguồn FR-02, FR-09 C4, SEC-02.
+
+## AI-050
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:23 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 5 (Schema), FR-09
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR09/04_security.md` (đã duyệt 13:23). Đọc `01_analysis.md` → `04_security.md` đã duyệt và khuôn `FR01/05_schema.md`; ghi `ai_generated/FR09/05_schema.md`. Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/05_schema.md` (chờ duyệt); `04_security.md` đã duyệt.
+- Schema `APPLY_200`: object, `required` `discount_amount`, `final_amount` kiểu `number`; không dùng `additionalProperties: false` (spec 5.1 chỉ nói "chứa"); body lỗi không đặt schema (GAP-10).
+- 5 test SC-01 → SC-05: thành công có `Content-Type` JSON (`SAVE10`), đúng `APPLY_200` (`BIGBUY`); lỗi C3 là JSON và không kèm giá trị giảm, lỗi 401 thiếu token là JSON, mã không tồn tại (`[400, 404]`) là JSON.
+
+## AI-051
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:30 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 5 (Schema), FR-09
+
+### Prompt
+
+````text
+Sửa: ghi chú quota mục 3 thêm cặp SC-02 ~ D-08 (cùng request BIGBUY 500000). Khi gộp ở giai đoạn 6, assertion schema APPLY_200 của SC-02 thêm vào D-08 (D-08 đã kiểm giá trị 50000 / 450000).
+````
+
+### Hành động công cụ
+
+Sửa ghi chú quota mục 3 của `ai_generated/FR09/05_schema.md`; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/05_schema.md` (vẫn chờ duyệt); 5 test không đổi.
+- Ghi chú gộp: thêm cặp SC-02 ~ D-08 (cùng request `BIGBUY` 500 000); khi gộp, assertion `APPLY_200` của SC-02 thêm vào D-08.
+
+## AI-052
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:31 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 6 (Tổng hợp), FR-09
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào `ai_generated/FR09/05_schema.md` (đã duyệt 13:31). Đọc bảng test của `02_domain.md` → `05_schema.md` đã duyệt và khuôn `FR01/06_summary.md`; gộp, đánh ID và ghi `ai_generated/FR09/06_summary.md` bằng script (kiểm mỗi hàng đủ 13 cột). Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/06_summary.md` (chờ duyệt); `05_schema.md` đã duyệt.
+- 39 test TC-FR09-001 → 039: Domain 16 (001 → 016), State 11 (017 → 027), Security 10 (028 → 037), Schema 2 (038 → 039).
+- Gộp 5 cặp cùng request: SC-01 → D-01, SC-02 → D-08 (thêm `APPLY_200`, theo phản hồi giai đoạn 5), SC-04 → SE-01 (thêm `Content-Type`); D-05 → SC-03, D-09 → SC-05 (SC bao trùm).
+- Quota Schema thiếu 3 (assertion schema vẫn nằm trong TC-FR09-001, 007, 028 nhưng đếm ở Domain / Security); không sinh thêm test để đủ số.
+
+## AI-053
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:34 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 6 (Tổng hợp), FR-09
+
+### Prompt
+
+````text
+Sửa:
+1. Quy ước "Test C5 phụ thuộc DG-04": thêm TC-FR09-033 (SE-06, có bước xác nhận lượt của A đã ghi) và TC-FR09-034 (SE-07, chạy ngay sau 033). Ghi rõ: 033 tiền điều kiện không đạt → 034 cũng "tiền điều kiện không đạt".
+2. Mục 2, nguyên tắc gộp: sửa thành "gộp khi hai test gửi cùng request, hoặc cùng phân vùng và cùng tiền điều kiện chỉ khác giá trị đại diện (D-09 → TC-FR09-039)".
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR09/06_summary.md` (mục 0 và mục 2) bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/06_summary.md` (vẫn chờ duyệt); 39 test không đổi.
+- Test phụ thuộc DG-04: thêm TC-FR09-033, 034; 033 "tiền điều kiện không đạt" thì 034 cũng vậy.
+- Nguyên tắc gộp: cùng request, hoặc cùng phân vùng và cùng tiền điều kiện chỉ khác giá trị đại diện (D-09 → TC-FR09-039).
+
+## AI-054
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 13:39 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 6 (Tổng hợp), FR-09
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generated/FR09/06_summary.md` và đổi trạng thái thành đã duyệt. Không sinh giai đoạn mới (giai đoạn 7 chỉ chạy khi có file audited và lệnh `export`). Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR09/06_summary.md` đã duyệt (2026-12-08 13:39); 39 test TC-FR09-001 → TC-FR09-039.
+- Giai đoạn 1 → 6 của FR-09 hoàn tất; chờ người dùng audit vào `hw06/testcases/audited/FR09_audited.md` rồi gọi `/api-test-generator export FR-09`.
