@@ -2162,3 +2162,76 @@ Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generat
 
 - File: `hw06/testcases/ai_generated/FR17/06_summary.md` đã duyệt (2026-12-08 21:26); 51 test TC-FR17-001 → TC-FR17-051.
 - Giai đoạn 1 → 6 của FR-17 hoàn tất; chờ người dùng audit vào `hw06/testcases/audited/FR17_audited.md` rồi gọi `/api-test-generator export FR-17`.
+
+## AI-079
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 21:53 (UTC+07:00)
+
+**Loại:** Tạo file — skill api-test-generator, giai đoạn 7 (Export), FR-17
+
+### Prompt
+
+````text
+/api-test-generator export FR-17
+````
+
+### Hành động công cụ
+
+Đọc `hw06/testcases/audited/FR17_audited.md` (51 test AI có nhãn, 6 test EXT); so bảng audited với `06_summary.md` (không có thay đổi nội dung ngoài nhãn); sinh `07_items.json` bằng script tạm (mã hóa tay từ bảng audited); kiểm cú pháp script và tên trùng (0 lỗi); gộp vào folder `FR-17 Coupon Management` chỉ bằng `merge_folder.js`; so collection với bản commit (chỉ folder FR-17 đổi). Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR17/07_export.md` (chờ duyệt), `hw06/testcases/ai_generated/FR17/07_items.json`; collection `hw06/postman/collections/23120409_HW06_API_Testing.postman_collection.json`, folder `FR-17 Coupon Management`.
+- merge_folder.js: before 0 → after 105 (PRE 31, TC 74 = 57 request test + 17 `[kiểm tra sau]`); JSON hợp lệ.
+- Export 57 / 57 test (46 VALID, 5 INCOMPLETE bản đã sửa, 6 EXT); 0 test bỏ qua; không data file.
+
+## AI-080
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 22:05 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 7 (Export), FR-17
+
+### Prompt
+
+````text
+Sửa:
+1. TC-FR17-047 [kiểm tra sau] apply-coupon: đổi tên assertion thành "TC-FR17-047 mã vẫn áp được: apply-coupon status 200 (không 200 → field thừa is_active ghi đè trạng thái)" — bản hiện tại chép từ test E2 ("coupon bị xóa thật") sai nghĩa. Sửa ở 07_items.json, collection (chạy lại merge) và bảng ánh xạ.
+2. Bảng ánh xạ 07_export.md: các ô có phần tên động bị cụt (008, 014, 021, 029, 033, 034 "status "/"mã đã xóa "; 048 "mã mẫu ;"; 049 "; ;"). Ghi mô tả đầy đủ, ví dụ "quan sát: status (ghi lúc chạy)", "mã mẫu có trong danh sách khớp schema COUPON", "type = fixed; discount_value = 10000; min_order_amount = 0; max_uses_per_user = 1 (field vắng → không quan sát được)".
+Ghi thay đổi vào Phản hồi người duyệt.
+````
+
+### Hành động công cụ
+
+Sửa script sinh (thêm tham số tên assertion cho bước kiểm sau apply-coupon), sinh lại `ai_generated/FR17/07_items.json`, chạy lại `merge_folder.js` cho folder `FR-17 Coupon Management`, so với lần export trước (chỉ 1 request đổi); sửa bảng ánh xạ và ghi phản hồi trong `ai_generated/FR17/07_export.md`. Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- `07_items.json` + collection: assertion của `TC-FR17-047 [kiểm tra sau] coupon còn, áp dụng được` đổi thành "mã vẫn áp được … field thừa is_active ghi đè trạng thái"; merge `before 105 -> after 105 (PRE: 31, TC: 74)`, JSON hợp lệ.
+- `07_export.md` (vẫn chờ duyệt): ô ánh xạ 008, 014, 021, 029, 033, 034, 047, 048, 049 ghi đầy đủ; rà thêm, bổ sung assertion quan sát của 046, EXT-03.
+
+## AI-081
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 22:07 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 7 (Export), FR-17
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generated/FR17/07_export.md` và đổi trạng thái thành đã duyệt. Không chạy Newman (giai đoạn 8 chỉ chạy khi có lệnh `run`). Không đọc `backend/`, không gọi API.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR17/07_export.md` đã duyệt (2026-12-08 22:07); folder `FR-17 Coupon Management` 105 request (57 test).
+- Chờ người dùng gọi `/api-test-generator run FR-17`.
