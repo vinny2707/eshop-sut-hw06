@@ -118,6 +118,7 @@ jobs:
 | --- | --- | --- | --- | --- | --- |
 | Run 1 | `0a3ff36` | Tất cả API test case pass | Success, 35 s; 120 request, 429 assertion, 0 fail | [#10](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48099743635) | `evidence/cicd/run-pass.png` |
 | Run 2 | `6317735` | Đúng 1 test case fail | Failure, 30 s; 121 request, 433 assertion, 1 fail (TC-FR17-025) | [#12](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48105444704) | `evidence/cicd/run-fail.png` |
+| (Khôi phục) | `23559b0` (gồm revert `9935543`) | Gỡ thay đổi của Run 2 | Success; 120 request, 429 assertion, 0 fail | [#13](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48106403285) | — |
 
 ### 2.1. Run 1 — tất cả pass
 
@@ -144,7 +145,20 @@ jobs:
 - **Artifact:** `newman-report-12` vẫn được upload nhờ `if: always()`, nên có report HTML để xem test fail.
 - **Ảnh:** `evidence/cicd/run-fail.png`.
 - **Khôi phục:** commit `9935543` (`git revert` của `6317735`) gỡ dòng đã thêm. Commit `6317735` vẫn được giữ trong lịch sử làm minh chứng.
+  - `9935543` được push cùng commit báo cáo `23559b0`, nên workflow chạy một lần trên `23559b0`.
+  - Run [#13](https://github.com/vinny2707/eshop-sut-hw06/actions/runs/48106403285) xanh trở lại: 120 request, 429 assertion, 0 fail, trùng số liệu với run #10.
 
 ![Run #12 — Failure, 1 test case fail](../evidence/cicd/run-fail.png)
 
 ## 3. Nhận xét
+
+- **Pipeline phát hiện đúng lỗi.** Thêm một test đang fail làm job đỏ, và chỉ có test đó fail. Gỡ ra thì job xanh lại với số liệu giống hệt run #10. Như vậy mã thoát của Newman được truyền đúng qua `run_newman.ps1` tới GitHub Actions, và các test regression không phụ thuộc lẫn nhau.
+- **Kết quả lặp lại được.** Run #10, #11, #13 và lần chạy cục bộ `20261208-225414_ci-local` cho cùng 120 request, 429 assertion, 0 fail. Điều này nhờ:
+  - mỗi run dùng một máy mới, bắt đầu từ `backend/database.sqlite` seed;
+  - `code` coupon sinh động;
+  - không test nào đụng 4 mã mẫu.
+- **CI chỉ chạy regression subset, không chạy toàn bộ 158 test.** SUT có 15 bug thật nên bộ đầy đủ không bao giờ xanh. Bộ regression (62 test) bảo vệ các hành vi đúng hiện có; 87 test fail đã nằm trong Bug Report và vẫn chạy được ở máy local bằng `run_newman.ps1 -Folder`. Khi một bug được sửa, chỉ cần thêm tên test tương ứng vào `regression_FRxx.txt`; Run 2 cũng làm đúng thao tác này, theo chiều ngược lại.
+- **Hạn chế:**
+  - Test quan sát bị loại khỏi CI nên hành vi ở những điểm README không quy định (OPEN-08 → 11) không được giám sát.
+  - CI không chạy lại bước `00 Setup` theo từng FR, nên một lỗi đăng nhập sẽ làm fail toàn bộ run.
+  - Workflow chạy cả với commit chỉ sửa tài liệu (không lọc `paths`). Cách này tốn thêm vài run nhưng giữ được lịch sử pass liên tục.
