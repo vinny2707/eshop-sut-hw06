@@ -964,3 +964,102 @@ Ghi lượt duyệt lần export 2 vào mục "Phản hồi người duyệt" c�
 
 - File: `hw06/testcases/ai_generated/FR01/07_export.md` đã duyệt (lần export 2, 2026-12-08 09:28); folder `FR-01 Register` giữ 73 request (50 test AI + 6 EXT).
 - Chờ người dùng gọi `/api-test-generator run FR-01`.
+
+## AI-033
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 09:31 (UTC+07:00)
+
+**Loại:** Chạy test — skill api-test-generator, giai đoạn 8 (Run), FR-01
+
+### Prompt
+
+````text
+/api-test-generator run FR-01
+````
+
+### Hành động công cụ
+
+Kiểm điều kiện giai đoạn 8: `ai_generated/FR01/07_export.md` đã duyệt (lần export 2); gọi `GET http://localhost:3000/api/products` để kiểm backend đang chạy. Hỏi người dùng đã khởi động lại backend để reset dữ liệu chưa, dừng lượt chờ xác nhận. Chưa chạy Newman; không tự khởi động backend.
+
+### Output (tóm tắt)
+
+- `07_export.md` đã duyệt; backend phản hồi `GET /api/products` → 200.
+- Chờ người dùng xác nhận reset dữ liệu trước khi chạy `run_newman.ps1 -Folder "FR-01 Register" -Label fr01`.
+
+## AI-034
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 09:35 (UTC+07:00)
+
+**Loại:** Chạy test — skill api-test-generator, giai đoạn 8 (Run), FR-01
+
+### Prompt
+
+````text
+Rồi, chạy đi
+````
+
+### Hành động công cụ
+
+Chạy `hw06/newman/run_newman.ps1 -Folder "FR-01 Register" -Label fr01`; đọc kết quả bằng `summarize_run.js --prefix TC-FR01`; đọc status và body response trong `results.json` để phân loại test fail; ghi `ai_generated/FR01/08_run.md`. Không đọc `backend/`, không sửa file audited, không tạo GitHub Issue.
+
+### Output (tóm tắt)
+
+- Report: `hw06/newman/reports/20261208-093537_fr01/` (`report.html`, `results.json`, `cli.txt`, `environment.json`); host `VINNY2707`; reset dữ liệu: có.
+- File: `hw06/testcases/ai_generated/FR01/08_run.md` (chờ duyệt).
+- 75 request, 280 assertion (243 pass, 37 fail). Theo test: 24/56 Pass, 32 Fail (29 nghi bug SUT, 3 tiền điều kiện không đạt, 0 nghi test sai). `00 Setup` pass; PRE 032, 033 fail đúng cơ chế tiền điều kiện.
+- 5 nhóm bug đề xuất: B1 không validate input đăng ký (FR-01, GAP-01); B2 không kiểm email trùng; B3 mật khẩu plaintext + login trả `password`, `reset_token` (SEC-01); B4 API admin nhận token role user (SEC-03); B5 body không phải JSON → 500 kèm stack trace (GAP-05).
+
+## AI-035
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 10:14 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 8 (Run), FR-01
+
+### Prompt
+
+````text
+Sửa 08_run.md:
+1. EXT-01: ghi "Pass nhưng không kết luận về giới hạn 72 byte — mật khẩu lưu plaintext (B3), không qua bcrypt; chạy lại sau khi sửa B3".
+2. TC-031 (OPEN-01): ghi "không kết luận được khi B2 (không kiểm email trùng) chưa sửa".
+3. Gộp quan sát TC-029 (400 kèm stack trace HTML) vào B5; mô tả B5: lỗi đầu vào trả trang lỗi HTML lộ stack trace (EXT-05: 500, TC-029: 400).
+````
+
+### Hành động công cụ
+
+Sửa `ai_generated/FR01/08_run.md` theo 3 điểm phản hồi bằng script; ghi phản hồi nguyên văn và thay đổi vào mục "Phản hồi người duyệt". Không chạy lại Newman, không sửa file audited.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/08_run.md` (vẫn chờ duyệt); số liệu 24/56 Pass, 32 Fail không đổi.
+- EXT-01: pass nhưng không kết luận giới hạn 72 byte (mật khẩu plaintext — B3), chạy lại sau khi sửa B3.
+- TC-FR01-031: không kết luận được OPEN-01 khi B2 chưa sửa.
+- B5 mô tả lại: lỗi đầu vào trả trang lỗi HTML lộ stack trace (EXT-05: 500, TC-FR01-029: 400).
+
+## AI-036
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`), skill api-test-generator
+
+**Time:** 2026-12-08 10:19 (UTC+07:00)
+
+**Loại:** Sửa file — skill api-test-generator, giai đoạn 8 (Run), FR-01
+
+### Prompt
+
+````text
+Duyệt
+````
+
+### Hành động công cụ
+
+Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generated/FR01/08_run.md` và đổi trạng thái thành đã duyệt. Không chạy lại Newman, không sửa file audited, không tạo GitHub Issue.
+
+### Output (tóm tắt)
+
+- File: `hw06/testcases/ai_generated/FR01/08_run.md` đã duyệt (2026-12-08 10:19). Giai đoạn 1 → 8 của FR-01 hoàn tất.
+- Việc còn lại thuộc người dùng: cập nhật cột Kết quả chạy / Bug ID trong `audited/FR01_audited.md`, quyết định tạo GitHub Issue cho B1–B5.

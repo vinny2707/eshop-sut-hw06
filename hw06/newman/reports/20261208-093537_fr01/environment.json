@@ -1,0 +1,62 @@
+{
+  "_": {
+    "postman_variable_scope": "environment"
+  },
+  "id": "4c1f6a0e-2306-4f0b-9c3e-23120409a006",
+  "name": "HW06-23120409-local",
+  "values": [
+    {
+      "type": "any",
+      "value": "http://localhost:3000",
+      "key": "baseUrl"
+    },
+    {
+      "type": "any",
+      "value": "23120409",
+      "key": "studentId"
+    },
+    {
+      "type": "any",
+      "value": "admin@eshop.com",
+      "key": "adminEmail"
+    },
+    {
+      "type": "any",
+      "value": "Admin123!",
+      "key": "adminPassword"
+    },
+    {
+      "type": "any",
+      "value": "test@eshop.com",
+      "key": "userEmail"
+    },
+    {
+      "type": "any",
+      "value": "Test1234!",
+      "key": "userPassword"
+    },
+    {
+      "type": "any",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2Njk3MzY0fQ.ACXJkw8BqshYxBo2qT8a_eVOs9-HYTDR7X56HGgJxNQ",
+      "key": "adminToken"
+    },
+    {
+      "type": "any",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY2OTczNjR9.XVTeCo4kO0HL-U5aWVu4WjxchXTgaUK_Tqo0GuadDEc",
+      "key": "userToken"
+    },
+    {
+      "type": "any",
+      "value": 1,
+      "key": "adminId"
+    },
+    {
+      "type": "any",
+      "value": 2,
+      "key": "userId"
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-12-08T02:36:11.306Z",
+  "_postman_exported_using": "Newman/6.2.3"
+}
