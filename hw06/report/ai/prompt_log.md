@@ -1087,3 +1087,80 @@ Ghi lượt duyệt vào mục "Phản hồi người duyệt" của `ai_generat
 - File: `hw06/report/ai/AI_Audit_Report.md`.
 - ART-007 (AI-028, sửa SKILL.md giai đoạn 7): VALID. ART-008 (AI-029 → AI-032, export FR-01): VALID. ART-009 (AI-033 → AI-036, run FR-01): INCOMPLETE — EXT-01 và TC-FR01-031 ghi Pass mà không nêu là không kết luận được, bỏ sót stack trace ở TC-FR01-029, B1 gộp quá thô (SV tách thành BUG-FR01-01 → 04).
 - Mục 4: 9 artifact — 4 VALID (44 %), 0 INVALID, 5 INCOMPLETE (56 %).
+
+## AI-038
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 11:44 (UTC+07:00)
+
+**Loại:** Tạo file — CI/CD (GitHub Actions) cho HW06, tích hợp FR-01; cập nhật skill api-test-generator giai đoạn 8.
+
+### Prompt
+
+````text
+Dựng CI/CD cho HW06 bằng GitHub Actions, theo hướng tích hợp dần: lần này dựng pipeline và đưa FR-01 vào; FR-09, FR-17 sẽ thêm sau khi chạy xong Newman cho từng FR. Hai run mẫu chính thức (một run pass hết, một run fail đúng 1 test) và mục 2 của CICD_Report để làm cuối cùng.
+
+1. Workflow `.github/workflows/api-tests.yml`
+   - Trigger: push và pull_request vào main, thêm workflow_dispatch để chạy tay.
+   - Runner: ubuntu-latest. Cài Node (LTS), chạy `npm ci` trong `backend/`, cài newman và newman-reporter-htmlextra.
+   - Khởi động backend ở nền (`node server.js` trong `backend/`), chờ cổng 3000 sẵn sàng (có timeout), rồi mới chạy test.
+   - Dữ liệu: dùng `backend/database.sqlite` đã commit (bản seed gốc). Không sửa, không commit file này.
+   - Chạy newman với collection `hw06/postman/collections/23120409_HW06_API_Testing.postman_collection.json`, environment `hw06/postman/environments/23120409_HW06_local.postman_environment.json`, reporter cli + htmlextra + json. Nếu dùng lại được `hw06/newman/run_newman.ps1` qua `pwsh` (ubuntu runner có sẵn) thì ưu tiên dùng lại, không viết logic chạy thứ hai.
+   - Upload report (HTML + JSON) làm artifact, kể cả khi bước test fail (`if: always()`).
+   - Job fail khi newman có assertion fail.
+
+2. Bộ test trong CI (regression subset, mỗi FR một file)
+   - SUT có bug thật nên chạy toàn bộ collection thì không bao giờ pass hết, trong khi đề yêu cầu có 1 run pass hết. Vì vậy CI chỉ chạy `00 Setup` và các test đang pass, kèm các request PRE mà chúng cần. Test đang fail đã có trong Bug Report.
+   - Mỗi FR có một file danh sách riêng: `hw06/ci/regression_FR01.txt` (bây giờ), sau này thêm `regression_FR09.txt`, `regression_FR17.txt`. Workflow tự đọc mọi file `hw06/ci/regression_*.txt`, để khi thêm FR mới chỉ cần thêm file, không phải sửa workflow.
+   - FR-01: lấy danh sách test đang pass từ `hw06/newman/reports/20261208-093537_fr01/results.json`. Liệt kê test được đưa vào, test bị loại và lý do. Riêng TC-FR01-031 và EXT-01 ("pass nhưng không kết luận"): nêu ý kiến có nên đưa vào không, để tôi quyết.
+   - Không nhân bản request trong collection, không đổi request hay assertion của test. Đề xuất cách chọn (dùng `--folder` nhiều lần, folder con, hay cách khác) và kiểm chứng newman chạy đúng thứ tự PRE → test. Cách nào buộc phải đổi cấu trúc collection thì hỏi tôi trước.
+
+3. Cập nhật quy trình cho các FR sau
+   - Thêm vào SKILL.md (cả bản `.claude/skills/` và bản sao `hw06/agent-skill/`) một bước cuối giai đoạn 8: sau khi tôi duyệt kết quả run, đề xuất nội dung `hw06/ci/regression_FRxx.txt` từ danh sách test pass, chờ tôi duyệt mới ghi file. Cập nhật `hw06/agent-skill/README.md` cho khớp.
+
+4. Kiểm chứng
+   - Chạy thử bộ regression FR-01 ở local trước (backend tôi tự chạy, tôi sẽ reset DB khi bạn yêu cầu) và cho tôi xem kết quả: phải pass 100 %, mọi request có X-Student-Id.
+   - Không push, không commit. Đưa tôi xem diff, tôi tự commit và push rồi gửi bạn link run để kiểm tra run trên GitHub.
+
+5. Tài liệu
+   - `hw06/report/CICD_Report.md` mục 1: điền cấu hình pipeline (trigger, runner, cài đặt, khởi động SUT, lệnh chạy, artifact, khối yaml), lý do dùng regression subset, và bảng "API trong CI" (FR-01: số test; FR-09, FR-17: chưa tích hợp). Chưa điền mục 2.
+   - Báo cáo chính mục 9: tóm tắt 2–3 câu.
+   - Ghi prompt log và audit như các bước trước.
+
+Ràng buộc: không đọc, không sửa code trong `backend/`, chỉ được khởi động nó; không commit `backend/database.sqlite` và `.gitignore`.
+````
+
+### Hành động công cụ
+
+Đọc `run_newman.ps1`, environment, collection (tên request, script biến), `results.json` của run `20261208-093537_fr01`, mã nguồn postman-runtime (`extract-runnable-items.js`) trong Newman cài global để xác nhận `--folder` nhận tên request và chạy theo thứ tự collection. Sinh `hw06/ci/regression_FR01.txt` bằng script Node từ `results.json`; kiểm biến phụ thuộc giữa request được chọn và bị loại; chạy thử khô (baseUrl trỏ cổng không có server) để kiểm thứ tự PRE → test. Thêm tham số `-ListFile` và hostname đa nền tảng vào `run_newman.ps1`; viết `.github/workflows/api-tests.yml`; thêm bước 7 giai đoạn 8 vào hai bản SKILL.md (so `diff -r` giống hệt), cập nhật `hw06/agent-skill/README.md`; điền `CICD_Report.md` mục 1 và báo cáo chính mục 9. Không đọc, không sửa `backend/`; không commit, không push.
+
+### Output (tóm tắt)
+
+- Files: `.github/workflows/api-tests.yml`, `hw06/ci/regression_FR01.txt`, `hw06/newman/run_newman.ps1`, `.claude/skills/api-test-generator/SKILL.md` + bản sao `hw06/agent-skill/api-test-generator/SKILL.md`, `hw06/agent-skill/README.md`, `hw06/report/CICD_Report.md` (mục 1), `hw06/report/23120409_HW06_Report.md` (mục 9).
+- Regression FR-01: 23/56 test (32 request + `00 Setup`); loại 32 test fail và TC-FR01-031 (đề xuất loại: assertion chính không có kỳ vọng cứng); giữ EXT-01 (đề xuất giữ: sẽ bắt lỗi cắt mật khẩu 72 byte khi sửa B3) — chờ người dùng quyết.
+- Chạy thử khô: thứ tự đúng PRE → test → `[kiểm tra sau]`. Chạy thật ở local: chờ người dùng khởi động lại backend.
+
+## AI-039
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-08 11:50 (UTC+07:00)
+
+**Loại:** Chạy test — kiểm chứng regression subset FR-01 ở local trước khi đưa lên CI.
+
+### Prompt
+
+````text
+Đã khởi động lại
+````
+
+### Hành động công cụ
+
+Kiểm backend (`GET /api/products` → 200); chạy `hw06/newman/run_newman.ps1 -ListFile hw06/ci/regression_FR01.txt -Label fr01-regression`; tóm tắt bằng `summarize_run.js`; kiểm header `X-Student-Id` trên từng request trong `results.json`. Không đọc, không sửa `backend/`; không commit, không push.
+
+### Output (tóm tắt)
+
+- Report: `hw06/newman/reports/20261208-115044_fr01-regression/`; host `VINNY2707`; mã thoát Newman 0.
+- 34 request (2 `00 Setup` + 32), 134 assertion, 0 fail; 23 test TC-FR01 đều Pass; 34/34 request có `X-Student-Id: 23120409` (assertion chung `[Common]` pass trên cả 34).
+- `backend/database.sqlite` bị backend ghi khi chạy (git báo modified) — không commit.

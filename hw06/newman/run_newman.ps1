@@ -6,18 +6,28 @@
   ./hw06/newman/run_newman.ps1                       # whole collection
   ./hw06/newman/run_newman.ps1 -Folder "FR-01 Register" -Label fr01
   ./hw06/newman/run_newman.ps1 -Folder "FR-09 Apply Coupon" -Data hw06/postman/data/fr09.csv
+  ./hw06/newman/run_newman.ps1 -ListFile (Get-ChildItem hw06/ci/regression_*.txt) -Label ci   # CI regression subset
 
-  "00 Setup" always runs first when -Folder is given, so tokens are fresh.
+  -ListFile: text files with one folder or request name per line (lines starting with # and blank lines are skipped);
+  the names are added to -Folder. Newman runs the selected requests in collection order, so PRE requests stay before their test.
+  "00 Setup" always runs first when -Folder or -ListFile is given, so tokens are fresh.
   Output: hw06/newman/reports/<yyyyMMdd-HHmmss>_<label>/ (report.html, results.json, cli.txt, environment.json)
 #>
 param(
     [string[]]$Folder = @(),
     [string]$Label = "all",
-    [string]$Data = ""
+    [string]$Data = "",
+    [string[]]$ListFile = @()
 )
 
 $ErrorActionPreference = "Stop"
 $hw06 = Split-Path -Parent $PSScriptRoot
+
+foreach ($lf in $ListFile) {
+    $names = @(Get-Content -LiteralPath $lf -Encoding utf8 | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") })
+    if ($names.Count -eq 0) { throw "List file has no request names: $lf" }
+    $Folder += $names
+}
 $collection = Join-Path $hw06 "postman/collections/23120409_HW06_API_Testing.postman_collection.json"
 $environment = Join-Path $hw06 "postman/environments/23120409_HW06_local.postman_environment.json"
 
@@ -42,6 +52,6 @@ if ($Folder.Count -gt 0) {
 if ($Data) { $newmanArgs += @("-d", $Data) }
 
 $cliFile = Join-Path $outDir "cli.txt"
-"Host: $env:COMPUTERNAME | Run at: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') | Output: $outDir" | Tee-Object -FilePath $cliFile
+"Host: $([Environment]::MachineName) | Run at: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') | Output: $outDir" | Tee-Object -FilePath $cliFile
 & newman @newmanArgs 2>&1 | Tee-Object -FilePath $cliFile -Append
 exit $LASTEXITCODE

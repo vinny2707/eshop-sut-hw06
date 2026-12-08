@@ -1,0 +1,400 @@
+Host: VINNY2707 | Run at: 2026-12-08 11:50:44 | Output: D:\semester1-year4\software_testing\lab\HW06\eshop-sut-hw06\hw06\newman\reports\20261208-115044_fr01-regression
+(node:55236) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+23120409_HW06_API_Testing
+
+□ 00 Setup
+└ SETUP-01 Login admin
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/login -
+  │ > X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 267ms]
+  √  [Common] Request carries X-Student-Id header
+  √  Status 200
+  √  Returns token and admin role
+
+└ SETUP-02 Login user
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/login -
+  │ > X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  Status 200
+  √  Returns token and user role
+
+□ FR-01 Register
+└ TC-FR01-001 Đăng ký hợp lệ với body cơ sở
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-001 status 200
+  √  TC-FR01-001 Content-Type JSON
+  √  TC-FR01-001 message đúng spec 1.1
+  √  TC-FR01-001 id là số nguyên
+
+└ TC-FR01-013 Mật khẩu 8 ký tự (min)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-013 status 200
+  √  TC-FR01-013 Content-Type JSON
+  √  TC-FR01-013 message đúng spec 1.1
+  √  TC-FR01-013 id là số nguyên
+
+└ TC-FR01-014 Mật khẩu 9 ký tự (min + 1)
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 9ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-014 status 200
+  √  TC-FR01-014 Content-Type JSON
+  √  TC-FR01-014 message đúng spec 1.1
+  √  TC-FR01-014 id là số nguyên
+
+└ TC-FR01-019 Mật khẩu có ký tự đặc biệt @
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-019 status 200
+  √  TC-FR01-019 Content-Type JSON
+  √  TC-FR01-019 message đúng spec 1.1
+  √  TC-FR01-019 id là số nguyên
+
+└ TC-FR01-020 Mật khẩu có ký tự đặc biệt $
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-020 status 200
+  √  TC-FR01-020 Content-Type JSON
+  √  TC-FR01-020 message đúng spec 1.1
+  √  TC-FR01-020 id là số nguyên
+
+└ TC-FR01-021 Mật khẩu có ký tự đặc biệt !
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-021 status 200
+  √  TC-FR01-021 Content-Type JSON
+  √  TC-FR01-021 message đúng spec 1.1
+  √  TC-FR01-021 id là số nguyên
+
+└ TC-FR01-022 Mật khẩu có ký tự đặc biệt %
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-022 status 200
+  √  TC-FR01-022 Content-Type JSON
+  √  TC-FR01-022 message đúng spec 1.1
+  √  TC-FR01-022 id là số nguyên
+
+└ TC-FR01-023 Mật khẩu có ký tự đặc biệt *
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-023 status 200
+  √  TC-FR01-023 Content-Type JSON
+  √  TC-FR01-023 message đúng spec 1.1
+  √  TC-FR01-023 id là số nguyên
+
+└ TC-FR01-024 Mật khẩu có ký tự đặc biệt ?
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-024 status 200
+  √  TC-FR01-024 Content-Type JSON
+  √  TC-FR01-024 message đúng spec 1.1
+  √  TC-FR01-024 id là số nguyên
+
+└ TC-FR01-025 Mật khẩu có ký tự đặc biệt &
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-025 status 200
+  √  TC-FR01-025 Content-Type JSON
+  √  TC-FR01-025 message đúng spec 1.1
+  √  TC-FR01-025 id là số nguyên
+
+└ TC-FR01-029 Body JSON sai cú pháp
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [400 Bad Request, 1.54kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-029 status 400
+  √  TC-FR01-029 không 5xx
+
+└ PRE TC-FR01-034 Đăng ký tài khoản st07a
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR01-034 status 200
+
+└ TC-FR01-034 Hai lần đăng ký nhận id khác nhau
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-034 status 200
+  √  TC-FR01-034 id là số nguyên
+  √  TC-FR01-034 id khác lần đăng ký trước
+
+└ PRE TC-FR01-035 Đăng ký email st08
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR01-035 status 200
+
+└ TC-FR01-035 Tài khoản mới có trong danh sách admin
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/admin/us
+  │ ers -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/admin/users [200 OK, 2.42kB, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-035 status 200
+  √  TC-FR01-035 response là mảng (giả định GĐ-6.1)
+  √  TC-FR01-035 có tài khoản vừa đăng ký
+  √  TC-FR01-035 id khớp id lúc đăng ký
+
+└ TC-FR01-036 Response đăng ký không trả mật khẩu
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-036 status 200
+  √  TC-FR01-036 không có field password, confirm_password
+  √  TC-FR01-036 body không chứa Password123!
+
+└ PRE TC-FR01-038 Đăng ký email se03
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR01-038 status 200
+
+└ TC-FR01-038 Danh sách admin không chứa mật khẩu gốc
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/admin/us
+  │ ers -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/admin/users [200 OK, 2.72kB, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-038 status 200
+  √  TC-FR01-038 body không chứa Se03Plain!9
+
+└ TC-FR01-040 Email hợp lệ chứa dấu nháy đơn
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-040 status thuộc [200, 400]
+  √  TC-FR01-040 không 5xx
+  √  TC-FR01-040 response là JSON
+  √  TC-FR01-040 body không chứa thông báo lỗi SQL
+
+└ TC-FR01-041 Payload SQL trong name được lưu như dữ liệu
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-041 không 5xx
+  √  TC-FR01-041 status 200
+  √  TC-FR01-041 Content-Type JSON
+  √  TC-FR01-041 message đúng spec 1.1
+  √  TC-FR01-041 id là số nguyên
+
+└ TC-FR01-041 [kiểm tra sau] name lưu nguyên văn trong danh sách admin
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/admin/us
+  │ ers -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/admin/users [200 OK, 3.01kB, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-041 status 200
+  √  TC-FR01-041 response là mảng (giả định GĐ-6.1)
+  √  TC-FR01-041 có tài khoản vừa đăng ký
+  √  TC-FR01-041 name nguyên văn
+
+└ TC-FR01-042 Payload SQL trong password
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-042 status 200
+  √  TC-FR01-042 không 5xx
+
+└ TC-FR01-042 [kiểm tra sau] login bằng đúng mật khẩu chứa payload
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/login -
+  │ > X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/login [200 OK, 664B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-042 status 200
+  √  TC-FR01-042 có token
+
+└ TC-FR01-045 Payload script trong name
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-045 status 200
+  √  TC-FR01-045 không 5xx
+
+└ TC-FR01-045 [kiểm tra sau] name lưu nguyên văn, response JSON
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/admin/us
+  │ ers -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/admin/users [200 OK, 3.33kB, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-045 status 200
+  √  TC-FR01-045 Content-Type JSON
+  √  TC-FR01-045 response là mảng (giả định GĐ-6.1)
+  √  TC-FR01-045 có tài khoản vừa đăng ký
+  √  TC-FR01-045 name nguyên văn
+
+└ TC-FR01-046 Schema REGISTER_200
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-046 status 200
+  √  TC-FR01-046 Content-Type JSON
+  √  TC-FR01-046 schema REGISTER_200
+
+└ PRE TC-FR01-049 Đăng ký email sc05
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR01-049 status 200
+
+└ TC-FR01-049 Login tài khoản mới, schema LOGIN_200
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/login -
+  │ > X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 6ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-049 status 200
+  √  TC-FR01-049 Content-Type JSON
+  √  TC-FR01-049 schema LOGIN_200
+
+└ PRE TC-FR01-EXT-01 Đăng ký mật khẩu 80 ký tự
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR01-EXT-01 status 200
+
+└ TC-FR01-EXT-01 Mật khẩu dài hơn 72 byte, đổi phần đuôi thì không đăng nhập được
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/login -
+  │ > X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-EXT-01 không phải 200 (nếu 200: chỉ so 72 byte đầu)
+  √  TC-FR01-EXT-01 không có token
+
+└ PRE TC-FR01-EXT-06 Đăng ký tên tiếng Việt có dấu
+  ┌
+  │ '[X-Student-Id] POST http://localhost:3000/api/registe
+  │ r -> X-Student-Id: 23120409'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  √  [Common] Request carries X-Student-Id header
+  √  PRE TC-FR01-EXT-06 status 200
+
+└ TC-FR01-EXT-06 Tên tiếng Việt có dấu lưu nguyên văn
+  ┌
+  │ '[X-Student-Id] GET http://localhost:3000/api/admin/us
+  │ ers -> X-Student-Id: 23120409'
+  └
+  GET http://localhost:3000/api/admin/users [200 OK, 3.93kB, 3ms]
+  √  [Common] Request carries X-Student-Id header
+  √  TC-FR01-EXT-06 status 200
+  √  TC-FR01-EXT-06 response là mảng (giả định GĐ-6.1)
+  √  TC-FR01-EXT-06 có tài khoản vừa đăng ký
+  √  TC-FR01-EXT-06 name đúng từng ký tự
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                34 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                68 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                44 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               134 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 3.3s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 17.98kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 13ms [min: 3ms, max: 267ms, s.d.: 44ms] │
+└────────────────────────────────────────────────────────────────┘

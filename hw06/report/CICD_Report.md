@@ -4,22 +4,111 @@
 | --- | --- |
 | MSSV / Họ tên | 23120409 — Nguyễn Khắc Vượng |
 | Repository | [vinny2707/eshop-sut-hw06](https://github.com/vinny2707/eshop-sut-hw06) |
-| Workflow file | `.github/workflows/_TODO_.yml` |
+| Workflow file | [`.github/workflows/api-tests.yml`](../../.github/workflows/api-tests.yml) |
 | Nền tảng | GitHub Actions |
 
 ## 1. Cấu hình pipeline
 
 | Bước | Mô tả |
 | --- | --- |
-| Trigger | _TODO_ |
-| Runner | _TODO_ |
-| Cài đặt | Node.js, dependencies backend, Newman + htmlextra |
-| Khởi động SUT | _TODO_ |
-| Chạy test | `newman run ...` _TODO_ |
-| Artifact | Newman HTML report |
+| Trigger | `push` và `pull_request` vào `main`; `workflow_dispatch` để chạy tay |
+| Runner | `ubuntu-latest`, timeout 15 phút |
+| Cài đặt | Node.js LTS (`actions/setup-node@v4`, cache npm theo `backend/package-lock.json`); `npm ci` trong `backend/`; `npm install -g newman@6.2.3 newman-reporter-htmlextra@1.23.1` (cùng phiên bản đang dùng ở máy local) |
+| Dữ liệu | `backend/database.sqlite` đã commit (bản seed gốc); workflow không sửa, không commit file này. Mỗi run là một máy mới nên dữ liệu luôn bắt đầu từ seed |
+| Khởi động SUT | `node server.js` trong `backend/` chạy nền (log ghi vào `hw06/newman/reports/backend_ci.log`); vòng chờ gọi `GET http://localhost:3000/api/products` mỗi giây, quá 60 giây thì in log backend và fail job |
+| Chạy test | Dùng lại `hw06/newman/run_newman.ps1` qua `pwsh` (có sẵn trên runner): `./hw06/newman/run_newman.ps1 -ListFile <mọi hw06/ci/regression_*.txt> -Label ci`. Script chạy `newman run` với collection `23120409_HW06_API_Testing.postman_collection.json`, environment `23120409_HW06_local.postman_environment.json`, reporter `cli,htmlextra,json`; `00 Setup` luôn chạy đầu tiên, sau đó là các request có tên trong file danh sách |
+| Điều kiện fail | Newman trả mã thoát khác 0 khi có assertion fail; `run_newman.ps1` trả lại mã này nên job fail |
+| Artifact | `newman-report-<run_number>`: thư mục `hw06/newman/reports/<thời điểm>_ci/` (`report.html`, `results.json`, `cli.txt`, `environment.json`) và `backend_ci.log`; upload với `if: always()` nên vẫn có report khi bước test fail |
+
+### 1.1. Vì sao CI chạy regression subset
+
+SUT có bug thật (Bug Report: BUG-FR01-01 → 08), nên chạy toàn bộ folder FR thì run không bao giờ pass hết, trong khi đề yêu cầu một run pass toàn bộ. CI vì vậy chỉ chạy `00 Setup` và các test **đang pass** ở lần chạy Newman đã duyệt, kèm request PRE và `[kiểm tra sau]` của chúng. Đây là bộ regression: nó bảo vệ các hành vi đúng hiện có. Test đang fail đã được báo cáo trong Bug Report và vẫn nằm trong collection để chạy local đầy đủ bằng `run_newman.ps1 -Folder "<FR folder>"`.
+
+Cách chọn test không đổi cấu trúc collection:
+
+- Mỗi FR có một file `hw06/ci/regression_FR0x.txt`, mỗi dòng là **tên nguyên văn** một request; dòng `#` là chú thích (ghi lý do loại hoặc giữ test).
+- `run_newman.ps1 -ListFile` đọc các file này và truyền mỗi tên thành một `--folder`. Newman (postman-runtime, chiến lược `multipleIdOrName`) chấp nhận cả tên folder lẫn tên request. Request được chạy **theo thứ tự trong collection**, không theo thứ tự trong file, nên PRE luôn chạy trước test của nó. Tên không tồn tại thì Newman báo `Invalid entrypoint` và dừng, nên danh sách gõ sai không thể âm thầm chạy thiếu.
+- Không nhân bản request, không đổi request hay assertion; collection dùng chung cho chạy local và CI.
+- Workflow đọc mọi `hw06/ci/regression_*.txt`, nên khi thêm FR-09, FR-17 chỉ cần thêm file danh sách, không sửa workflow.
+- Danh sách do skill `api-test-generator` đề xuất ở bước cuối giai đoạn 8. Sinh viên duyệt rồi mới ghi file.
+
+Kiểm chứng thứ tự: chạy thử bộ chọn FR-01 với `baseUrl` trỏ tới cổng không có server. Newman thực thi `SETUP-01`, `SETUP-02`, rồi từng PRE đứng ngay trước test của nó (ví dụ `PRE TC-FR01-034` → `TC-FR01-034`, `TC-FR01-041` → `TC-FR01-041 [kiểm tra sau]`).
+
+### 1.2. API trong CI
+
+| FR | API | File danh sách | Test trong CI | Request trong CI | Ghi chú |
+| --- | --- | --- | --- | --- | --- |
+| FR-01 | `POST /api/register` | `hw06/ci/regression_FR01.txt` | 23 / 56 (50 AI + 6 EXT) | 32 + 2 request `00 Setup` | Nguồn: run `20261208-093537_fr01`. Loại 32 test fail (có trong Bug Report) và TC-FR01-031 (pass nhưng không kết luận) |
+| FR-09 | `POST /api/apply-coupon` | — | Chưa tích hợp | — | Thêm sau khi chạy xong Newman cho FR-09 |
+| FR-17 | `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`, `GET /api/coupons` | — | Chưa tích hợp | — | Thêm sau khi chạy xong Newman cho FR-17 |
+
+### 1.3. Workflow
 
 ```yaml
-# Dán nội dung workflow khi hoàn thành
+name: HW06 API Tests (Newman)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Install Newman and htmlextra reporter
+        run: npm install -g newman@6.2.3 newman-reporter-htmlextra@1.23.1
+
+      - name: Start backend (SUT) in background
+        working-directory: backend
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/hw06/newman/reports"
+          nohup node server.js > "$GITHUB_WORKSPACE/hw06/newman/reports/backend_ci.log" 2>&1 &
+
+      - name: Wait for port 3000 (timeout 60 s)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -s -o /dev/null http://localhost:3000/api/products; then
+              echo "Backend ready after ${i}s"; exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend did not start within 60 s"; cat hw06/newman/reports/backend_ci.log; exit 1
+
+      - name: Run regression subset (00 Setup + hw06/ci/regression_*.txt)
+        shell: pwsh
+        run: |
+          $lists = @(Get-ChildItem hw06/ci/regression_*.txt | Sort-Object Name | ForEach-Object FullName)
+          if ($lists.Count -eq 0) { throw "No hw06/ci/regression_*.txt found" }
+          Write-Host "Regression lists: $($lists -join ', ')"
+          ./hw06/newman/run_newman.ps1 -ListFile $lists -Label ci
+
+      - name: Upload Newman reports (HTML + JSON)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report-${{ github.run_number }}
+          path: |
+            hw06/newman/reports/*_ci/
+            hw06/newman/reports/backend_ci.log
+          if-no-files-found: warn
 ```
 
 ## 2. Hai lần chạy mẫu

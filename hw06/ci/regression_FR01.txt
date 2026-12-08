@@ -1,0 +1,44 @@
+# Regression subset FR-01 cho CI — mỗi dòng là tên một request trong folder "FR-01 Register" (khớp nguyên văn).
+# Nguồn: hw06/newman/reports/20261208-093537_fr01/results.json — chỉ lấy test mà mọi request (PRE, test, [kiểm tra sau]) đều pass.
+# Request PRE / [kiểm tra sau] của một test đi cùng test đó. "00 Setup" do run_newman.ps1 tự thêm, không ghi ở đây.
+# Newman chạy theo thứ tự trong collection (không theo thứ tự file), nên PRE luôn đứng trước test của nó.
+# Dòng bắt đầu bằng # và dòng trống bị bỏ qua.
+# 23 test, 32 request. Bị loại (fail, có trong Bug Report): 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 015, 016, 017, 018, 026, 027, 028, 030, 032, 033, 037, 039, 043, 044, 047, 048, 050, EXT-02, EXT-03, EXT-04, EXT-05
+
+TC-FR01-001 Đăng ký hợp lệ với body cơ sở
+TC-FR01-013 Mật khẩu 8 ký tự (min)
+TC-FR01-014 Mật khẩu 9 ký tự (min + 1)
+TC-FR01-019 Mật khẩu có ký tự đặc biệt @
+TC-FR01-020 Mật khẩu có ký tự đặc biệt $
+TC-FR01-021 Mật khẩu có ký tự đặc biệt !
+TC-FR01-022 Mật khẩu có ký tự đặc biệt %
+TC-FR01-023 Mật khẩu có ký tự đặc biệt *
+TC-FR01-024 Mật khẩu có ký tự đặc biệt ?
+TC-FR01-025 Mật khẩu có ký tự đặc biệt &
+# TC-FR01-029 — chỉ kiểm status 400 và không 5xx; trang lỗi HTML lộ stack trace thuộc BUG-FR01-08, không assert ở test này
+TC-FR01-029 Body JSON sai cú pháp
+# TC-FR01-031 — tạm loại: pass nhưng không kết luận (OPEN-01, chờ sửa B2); assertion chính chỉ ghi nhận status, không có kỳ vọng cứng
+# PRE TC-FR01-031 Đăng ký email st04
+# TC-FR01-031 Email trùng khác hoa thường (quan sát OPEN-01)
+PRE TC-FR01-034 Đăng ký tài khoản st07a
+TC-FR01-034 Hai lần đăng ký nhận id khác nhau
+PRE TC-FR01-035 Đăng ký email st08
+TC-FR01-035 Tài khoản mới có trong danh sách admin
+TC-FR01-036 Response đăng ký không trả mật khẩu
+PRE TC-FR01-038 Đăng ký email se03
+TC-FR01-038 Danh sách admin không chứa mật khẩu gốc
+TC-FR01-040 Email hợp lệ chứa dấu nháy đơn
+TC-FR01-041 Payload SQL trong name được lưu như dữ liệu
+TC-FR01-041 [kiểm tra sau] name lưu nguyên văn trong danh sách admin
+TC-FR01-042 Payload SQL trong password
+TC-FR01-042 [kiểm tra sau] login bằng đúng mật khẩu chứa payload
+TC-FR01-045 Payload script trong name
+TC-FR01-045 [kiểm tra sau] name lưu nguyên văn, response JSON
+TC-FR01-046 Schema REGISTER_200
+PRE TC-FR01-049 Đăng ký email sc05
+TC-FR01-049 Login tài khoản mới, schema LOGIN_200
+# TC-FR01-EXT-01 — pass nhưng không kết luận giới hạn 72 byte (B3); giữ làm regression: sẽ bắt lỗi cắt mật khẩu khi chuyển sang bcrypt
+PRE TC-FR01-EXT-01 Đăng ký mật khẩu 80 ký tự
+TC-FR01-EXT-01 Mật khẩu dài hơn 72 byte, đổi phần đuôi thì không đăng nhập được
+PRE TC-FR01-EXT-06 Đăng ký tên tiếng Việt có dấu
+TC-FR01-EXT-06 Tên tiếng Việt có dấu lưu nguyên văn

@@ -1,0 +1,64 @@
+name: HW06 API Tests (Newman)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Install Newman and htmlextra reporter
+        run: npm install -g newman@6.2.3 newman-reporter-htmlextra@1.23.1
+
+      - name: Start backend (SUT) in background
+        working-directory: backend
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/hw06/newman/reports"
+          nohup node server.js > "$GITHUB_WORKSPACE/hw06/newman/reports/backend_ci.log" 2>&1 &
+
+      - name: Wait for port 3000 (timeout 60 s)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -s -o /dev/null http://localhost:3000/api/products; then
+              echo "Backend ready after ${i}s"; exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend did not start within 60 s"; cat hw06/newman/reports/backend_ci.log; exit 1
+
+      - name: Run regression subset (00 Setup + hw06/ci/regression_*.txt)
+        shell: pwsh
+        run: |
+          $lists = @(Get-ChildItem hw06/ci/regression_*.txt | Sort-Object Name | ForEach-Object FullName)
+          if ($lists.Count -eq 0) { throw "No hw06/ci/regression_*.txt found" }
+          Write-Host "Regression lists: $($lists -join ', ')"
+          ./hw06/newman/run_newman.ps1 -ListFile $lists -Label ci
+
+      - name: Upload Newman reports (HTML + JSON)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report-${{ github.run_number }}
+          path: |
+            hw06/newman/reports/*_ci/
+            hw06/newman/reports/backend_ci.log
+          if-no-files-found: warn

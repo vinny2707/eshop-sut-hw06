@@ -104,6 +104,12 @@ Mẫu bảng và khung từng file: [reference/templates.md](reference/templates
    Chép bảng Markdown script in ra vào `08_run.md`. `cli.txt` chỉ dùng để lấy hostname (dòng `Host:` đầu file). Request `00 Setup` / `PRE` không tính là TC; nếu chúng fail thì ghi cảnh báo vì TC phụ thuộc có thể không tin cậy.
 5. Ghi `08_run.md`: dòng reset dữ liệu, đường dẫn report (`report.html`, `results.json`, `cli.txt`), hostname, bảng kết quả theo test; với test Fail, phân loại sơ bộ **"nghi bug SUT"** hoặc **"nghi test sai"** kèm lý do dựa trên README/spec.
 6. **Không** tự sửa file audited, **không** tự tạo bug hay GitHub Issue; chỉ đề xuất. Người dùng quyết định cập nhật cột Kết quả chạy / Bug ID.
+7. **Đề xuất bộ regression cho CI** — chỉ sau khi người dùng đã **duyệt** `08_run.md`, trong lượt duyệt đó:
+   - Từ `results.json` của lần chạy đã duyệt, lấy các test mà **mọi** request của test (PRE, request chính, `[kiểm tra sau]`) đều pass; kèm theo nguyên văn tên các request đó. Không ghi `00 Setup` (`run_newman.ps1` tự thêm).
+   - Kiểm tra request được chọn không dùng biến do request bị loại tạo ra.
+   - Ghi đề xuất vào mục `## Đề xuất regression CI` của `08_run.md` (nội dung file dự kiến, test được đưa vào, test bị loại kèm lý do; test "pass nhưng không kết luận" thì nêu ý kiến đưa vào hay không để người dùng quyết). Hỏi: **"Duyệt / Sửa danh sách regression?"** rồi dừng lượt.
+   - Chỉ khi người dùng duyệt mới ghi `hw06/ci/regression_FR0x.txt` (mỗi dòng một tên request, dòng `#` là chú thích) và ghi lượt duyệt vào `08_run.md`. Không sửa workflow `.github/workflows/api-tests.yml`: workflow tự đọc mọi `hw06/ci/regression_*.txt`.
+   - Không đổi request, assertion hay cấu trúc collection để test lọt vào bộ regression.
 
 ## 2. Điểm dừng duyệt — sau MỖI giai đoạn (1–8)
 
@@ -112,7 +118,7 @@ Mẫu bảng và khung từng file: [reference/templates.md](reference/templates
 3. Hiển thị tóm tắt ngắn (số test, các điểm đáng chú ý, GAP mới, test bị bỏ qua hoặc fail nếu có) và hỏi đúng câu: **"Duyệt / Sửa / Bỏ test nào?"**. Dừng lượt ở đây.
 4. Khi người dùng phản hồi:
    - **Sửa / Bỏ:** áp dụng vào file (và collection, với giai đoạn 7) của giai đoạn hiện tại, hiển thị lại tóm tắt, hỏi lại. Chưa đi tiếp.
-   - **Duyệt:** ghi phản hồi vào file, rồi mới sang giai đoạn tiếp theo. Sau giai đoạn 6 thì dừng hẳn, chờ người dùng audit và gọi `export`; sau giai đoạn 7 thì chờ người dùng gọi `run`.
+   - **Duyệt:** ghi phản hồi vào file, rồi mới sang giai đoạn tiếp theo. Sau giai đoạn 6 thì dừng hẳn, chờ người dùng audit và gọi `export`; sau giai đoạn 7 thì chờ người dùng gọi `run`; sau khi duyệt giai đoạn 8 thì làm bước 7 của giai đoạn 8 (đề xuất regression CI).
 5. Cuối mỗi file có mục `## Phản hồi người duyệt`: phản hồi nguyên văn từng lượt và danh sách thay đổi đã áp dụng.
 6. **File đã duyệt thì không sửa lại.** Nếu ở giai đoạn sau phát hiện file trước cần sửa, ghi trong mục `## Ghi chú cho giai đoạn trước` của file giai đoạn hiện tại.
 
