@@ -2430,3 +2430,91 @@ Sửa AI_Audit_Report ART-016, ART-018:
 - ART-016 cột Lý do, lỗi (2): tên assertion 047 sai nghĩa, chép từ test E2 ("không 200 → coupon bị xóa thật").
 - ART-016 cột Bản SV sửa: SV yêu cầu `pm.environment.get`, tách 2 thông báo (039, 042) và nới 048; AI tự thêm cờ `ext05_pre_ok`.
 - ART-018 cột Bản SV sửa: run GitHub #10 (commit `0a3ff36`): 120 request, 429 assertion, 0 fail, khớp lần chạy cục bộ (số liệu do SV cung cấp).
+
+## AI-090
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-09 02:12 (UTC+07:00)
+
+**Loại:** Tạo file — chuyển `api_specification.md` sang OpenAPI 3.0 YAML (8 endpoint HW06).
+
+### Prompt
+
+````text
+Chuyển api_specification.md sang OpenAPI 3.0 YAML, ghi vào hw06/openapi/eshop_hw06.openapi.yaml, chỉ gồm các endpoint bài HW06 dùng: POST /api/register, POST /api/login, POST /api/apply-coupon, POST /api/admin/coupons, DELETE /api/admin/coupons/{id}, GET /api/coupons, GET /api/admin/users, DELETE /api/admin/users/{id}.
+Quy tắc:
+1. Chỉ mô tả những gì api_specification.md ghi; không tự đặt schema body lỗi. Response lỗi chỉ ghi mã + description, không có schema.
+2. Chỗ lấy từ README hoặc quy ước HTTP (mã lỗi, ràng buộc trường FR-01/FR-09/FR-17, enum type percent/fixed, minimum…) ghi nguồn trong description kèm ID GAP/DG ở báo cáo chính mục 2.3 (GAP-01 → GAP-14, DG-04 → DG-12). Không ghi ràng buộc nào không có nguồn.
+3. securitySchemes bearerAuth (JWT); gắn security theo spec; apply-coupon theo GAP-09, GET /api/coupons theo GAP-02.
+4. Mỗi response thành công có `example` lấy từ ví dụ trong spec (để Postman tạo mock server); không có ví dụ trong spec thì không bịa — ghi rõ "spec không có ví dụ".
+5. servers: http://localhost:3000. info.version ghi theo commit SUT 85af3ba.
+6. Không đọc backend/.
+7. Lint bằng `npx @redocly/cli lint hw06/openapi/eshop_hw06.openapi.yaml` và báo kết quả; liệt kê mọi chỗ đã dùng README / quy ước HTTP thay vì spec.
+````
+
+### Hành động công cụ
+
+Đọc `api_specification.md` (mục 1.1, 1.2, 5.1, 5.2, 6, 6.1, 6.4), `README.md` (FR-01, FR-02, FR-09, FR-12, FR-17, FR-19, SEC), báo cáo chính mục 2.3 (GAP-01 → GAP-14) và mục 0 của `audited/FR01_audited.md`, `FR09_audited.md`, `FR17_audited.md` (DG-01 → DG-12 — không nằm ở báo cáo §2.3). Ghi `hw06/openapi/eshop_hw06.openapi.yaml`; lint bằng `npx @redocly/cli lint` (Redocly CLI 2.88.0). Lần lint đầu lỗi cú pháp YAML (2 description chứa `: ` chưa đặt trong nháy), sửa rồi lint lại. Không đọc `backend/`.
+
+### Output (tóm tắt)
+
+- File: `hw06/openapi/eshop_hw06.openapi.yaml` — OpenAPI 3.0.3, 8 operation, `bearerAuth` (JWT), `servers` `http://localhost:3000`, `info.version` `85af3ba`.
+- Response lỗi chỉ có mã và mô tả; `example` response thành công chỉ ở `POST /api/register` (spec 1.1), các response thành công khác ghi "spec không có ví dụ"; `example` request lấy từ spec cho register, login, apply-coupon, tạo coupon.
+- Lint: hợp lệ, 0 lỗi, 2 cảnh báo (`info-license` — spec không có license; `no-server-example.com` — `localhost` theo yêu cầu).
+
+## AI-091
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-09 02:19 (UTC+07:00)
+
+**Loại:** Sửa file — OpenAPI `hw06/openapi/eshop_hw06.openapi.yaml` (5 điểm theo phản hồi).
+
+### Prompt
+
+````text
+Sửa hw06/openapi/eshop_hw06.openapi.yaml:
+1. DELETE /api/admin/users/{id}: id đổi sang integer, nguồn spec 1.1 (register trả "id": 1) — nhất quán với /api/admin/coupons/{id}.
+2. POST /api/apply-coupon: thêm required: [code, total_amount] (README FR-09 C1; DG-06); không thêm user_id (GAP-04).
+3. GET /api/admin/users 403: bỏ "(GAP-07)" — nguồn là README FR-12, SEC-03, mã theo quy ước HTTP.
+4. POST /api/register name: thêm pattern '\S' và ghi DG-02 (chỉ khoảng trắng coi là thiếu) vào description.
+5. 401 của POST /api/admin/coupons, DELETE /api/admin/coupons/{id}: tách "thiếu header → 401; token có mặt nhưng sai → 401 hoặc 403 (GAP-12)" như apply-coupon.
+Lint lại bằng redocly và báo kết quả.
+````
+
+### Hành động công cụ
+
+Sửa 5 chỗ trong `hw06/openapi/eshop_hw06.openapi.yaml` (Edit cho 1–4; script Node thay 2 cặp mô tả 401 / 403 giống nhau của 2 endpoint coupon admin); lint lại bằng `npx @redocly/cli lint`. Không đọc `backend/`.
+
+### Output (tóm tắt)
+
+- `DELETE /api/admin/users/{id}`: `id` kiểu `integer` (spec 1.1 `"id": 1`).
+- `POST /api/apply-coupon`: `required: [code, total_amount]` (README FR-09 C1; DG-06), `user_id` không bắt buộc (GAP-04).
+- `GET /api/admin/users` 403: nguồn README FR-12, SEC-03, quy ước HTTP; bỏ GAP-07.
+- `POST /api/register` `name`: `pattern: '\S'`, mô tả thêm DG-02.
+- `POST /api/admin/coupons`, `DELETE /api/admin/coupons/{id}`: 401 = thiếu header; token có mặt nhưng sai chấp nhận 401 hoặc 403 (GAP-12); 403 ghi thêm trường hợp token sai.
+- Lint: hợp lệ, 0 lỗi, 2 cảnh báo (`info-license`, `no-server-example.com`) như lần trước.
+
+## AI-092
+
+**Công cụ:** Claude Code (desktop app, tab Code) — model Claude Opus 5.5 (`claude-opus-5-5`)
+
+**Time:** 2026-12-09 02:21 (UTC+07:00)
+
+**Loại:** Sửa file — AI Audit Report, thêm ART-019 (OpenAPI).
+
+### Prompt
+
+````text
+Duyệt bản OpenAPI. Ghi ART-019 vào hw06/report/ai/AI_Audit_Report.md (AI-090, AI-091): artifact hw06/openapi/eshop_hw06.openapi.yaml (OpenAPI 3.0.3, 8 operation), nhãn INCOMPLETE — bản đầu phải sửa 4 điểm: id user kiểu string không nhất quán với id coupon dù spec 1.1 trả id số nguyên; apply-coupon thiếu required dù description ghi thiếu total_amount là không hợp lệ; 403 của GET /api/admin/users trích nhầm GAP-07; name thiếu ràng buộc DG-02. Thêm 1 điểm nên sửa: 401/403 của 2 endpoint coupon admin chưa tách thiếu header / token sai theo GAP-12. Phần đúng: không bịa schema body lỗi, example chỉ lấy từ spec, mọi ràng buộc có nguồn GAP/DG, lint 0 lỗi (2 cảnh báo info-license, no-server-example.com). Cập nhật bảng thống kê artifact (19 artifact).
+````
+
+### Hành động công cụ
+
+Thêm ART-019 vào bảng mục 3 của `hw06/report/ai/AI_Audit_Report.md` theo nội dung SV nêu; cập nhật bảng thống kê artifact mục 4. Không sửa file OpenAPI.
+
+### Output (tóm tắt)
+
+- ART-019 (AI-090, AI-091): `hw06/openapi/eshop_hw06.openapi.yaml`, INCOMPLETE — 4 điểm phải sửa + 1 điểm nên sửa; phần đúng và kết quả lint ghi ở cột Lý do; cột Bản SV sửa ghi 5 chỗ sửa ở AI-091 và lượt duyệt.
+- Mục 4: 19 artifact — 8 VALID (42.1 %), 0 INVALID, 11 INCOMPLETE (57.9 %); bảng test case không đổi.

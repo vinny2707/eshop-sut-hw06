@@ -1,0 +1,380 @@
+openapi: 3.0.3
+info:
+  title: EShop API — phạm vi HW06 (23120409)
+  version: 85af3ba
+  description: |
+    Chuyển từ `api_specification.md` sang OpenAPI 3.0, chỉ gồm các endpoint bài HW06 dùng.
+    `info.version` là commit SUT được kiểm thử (`85af3ba`).
+
+    Quy ước nguồn:
+    - Không ghi chú nguồn: lấy từ `api_specification.md` (ghi "spec x.y").
+    - Phần lấy từ `README.md` hoặc quy ước HTTP được ghi nguồn trong `description`, kèm ID:
+      GAP-01 → GAP-14 ở báo cáo chính `hw06/report/23120409_HW06_Report.md` mục 2.3;
+      DG-01 → DG-12 (diễn giải) ở mục 0 của `hw06/testcases/audited/FR01_audited.md`,
+      `FR09_audited.md`, `FR17_audited.md`.
+    - Response lỗi chỉ có mã và mô tả, không có schema: spec không mô tả body lỗi (GAP-05, GAP-10, GAP-12).
+    - `example` chỉ lấy từ ví dụ trong spec; response không có ví dụ trong spec ghi "spec không có ví dụ".
+servers:
+  - url: http://localhost:3000
+    description: Backend EShop chạy cục bộ (spec, Base URL)
+tags:
+  - name: Authentication
+    description: spec mục 1
+  - name: Coupons
+    description: spec mục 5 và 6.4
+  - name: Admin Users
+    description: spec mục 6.1
+paths:
+  /api/register:
+    post:
+      tags: [Authentication]
+      operationId: register
+      summary: Đăng ký tài khoản (spec 1.1, FR-01)
+      description: |
+        Spec 1.1 chỉ có body ví dụ và response thành công.
+        Ràng buộc trường lấy từ README FR-01 (GAP-06).
+        README FR-01 còn yêu cầu trường "Xác nhận mật khẩu" và từ chối khi hai mật khẩu không khớp,
+        nhưng body trong spec không có trường này (GAP-01) nên không thêm vào schema.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              description: Bắt buộc cả 3 trường theo README FR-01 (GAP-06); spec chỉ có ví dụ.
+              properties:
+                name:
+                  type: string
+                  pattern: '\S'
+                  description: Họ tên. Bắt buộc (README FR-01, GAP-06); chuỗi chỉ gồm khoảng trắng coi là thiếu (DG-02).
+                email:
+                  type: string
+                  format: email
+                  description: Định dạng email hợp lệ và duy nhất trong hệ thống (README FR-01, GAP-06).
+                password:
+                  type: string
+                  minLength: 8
+                  pattern: '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[@$!%*?&]).*$'
+                  description: |
+                    Mật khẩu mạnh theo README FR-01 (GAP-06): tối thiểu 8 ký tự, ít nhất 1 chữ hoa,
+                    1 chữ thường, 1 chữ số, 1 ký tự đặc biệt trong tập `@ $ ! % * ? &`
+                    (tập đóng — DG-01; ký tự ngoài tập được phép nhưng không tính là ký tự đặc biệt — DG-03).
+            example:
+              name: Nguyen Van A
+              email: test@domain.com
+              password: Password123!
+      responses:
+        '200':
+          description: Đăng ký thành công (spec 1.1; giữ 200, không dùng 201 — GAP-08).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, id]
+                properties:
+                  message:
+                    type: string
+                  id:
+                    type: integer
+              example:
+                message: User registered successfully
+                id: 1
+        '400':
+          description: |
+            Dữ liệu không hợp lệ theo README FR-01 (thiếu trường, email sai định dạng, mật khẩu yếu,
+            xác nhận mật khẩu không khớp). Mã theo quy ước HTTP, tài liệu không nêu (GAP-05, GAP-01).
+        '409':
+          description: Email đã tồn tại (README FR-01). Mã theo quy ước HTTP, chấp nhận 409 hoặc 400 (GAP-05).
+
+  /api/login:
+    post:
+      tags: [Authentication]
+      operationId: login
+      summary: Đăng nhập (spec 1.2)
+      description: Dùng để lấy JWT cho các API cần xác thực. Spec không mô tả mã lỗi.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+            example:
+              email: test@domain.com
+              password: Password123!
+      responses:
+        '200':
+          description: |
+            Đăng nhập thành công: trả về chuỗi JWT `token` và thông tin `user` (spec 1.2).
+            Spec không mô tả các field của `user`. Spec không có ví dụ.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, user]
+                properties:
+                  token:
+                    type: string
+                    description: 'JWT, gửi lại qua header `Authorization: Bearer <token>` (spec mục 2, README FR-02).'
+                  user:
+                    type: object
+                    description: Thông tin user; spec không liệt kê field.
+        '401':
+          description: |
+            Sai email hoặc mật khẩu, hoặc tài khoản đang bị khóa 30 giây sau 3 lần sai (README FR-02).
+            Mã theo quy ước HTTP, tài liệu không nêu; báo cáo mục 2.3 không có GAP cho endpoint này.
+
+  /api/apply-coupon:
+    post:
+      tags: [Coupons]
+      operationId: applyCoupon
+      summary: Áp dụng mã giảm giá (spec 5.1, FR-09)
+      description: |
+        Tính tổng tiền sau khi giảm (spec 5.1).
+        Spec 5.1 không ghi header `Authorization`; theo README FR-09 C4 người dùng phải có JWT hợp lệ
+        nên gắn `bearerAuth` (GAP-09).
+        Điều kiện C1–C5 và công thức `percent` / `fixed` lấy từ README FR-09 (GAP-11).
+        Mỗi lần áp dụng thành công tính một lượt cho C5 (DG-04).
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code, total_amount]
+              description: |
+                `code` bắt buộc (README FR-09 C1), `total_amount` bắt buộc (DG-06).
+                `user_id` không đưa vào `required` vì README xác định người dùng qua token (GAP-04).
+              properties:
+                code:
+                  type: string
+                  description: Mã giảm giá; phải tồn tại và đang hoạt động (README FR-09 C1).
+                total_amount:
+                  type: number
+                  exclusiveMinimum: true
+                  minimum: 0
+                  description: |
+                    Tổng đơn hàng; phải >= `min_order_amount` của mã (README FR-09 C3).
+                    Thiếu, sai kiểu, âm hoặc 0 là không hợp lệ (DG-06).
+                user_id:
+                  type: integer
+                  description: |
+                    Có trong body theo spec 5.1. README FR-09 C4, C5 xác định người dùng qua token;
+                    việc server dùng `user_id` từ body là điểm lệch (GAP-04).
+            example:
+              code: SAVE10
+              total_amount: 500000
+              user_id: 1
+      responses:
+        '200':
+          description: |
+            Áp mã thành công. Spec 5.1 chỉ nêu JSON chứa `discount_amount` và `final_amount`;
+            mã 200 theo quy ước HTTP (GAP-11). Spec không có ví dụ.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [discount_amount, final_amount]
+                properties:
+                  discount_amount:
+                    type: number
+                    description: '`percent`: total × discount_value / 100; `fixed`: discount_value (README FR-09, GAP-11).'
+                  final_amount:
+                    type: number
+                    description: total − discount_amount (README FR-09, GAP-11).
+        '400':
+          description: |
+            Vi phạm C2 (hết hạn), C3 (dưới ngưỡng), C5 (hết lượt) hoặc dữ liệu sai (README FR-09; DG-06).
+            Mã theo quy ước HTTP, tài liệu không nêu (GAP-10).
+        '401':
+          description: Thiếu token hoặc token không hợp lệ (README FR-09 C4). Mã theo quy ước HTTP; token có mặt nhưng sai chấp nhận 401 hoặc 403 (GAP-09).
+        '403':
+          description: 'Token có mặt nhưng không hợp lệ (rác, sai chữ ký, `alg: none`, rỗng) — chấp nhận 401 hoặc 403 theo quy ước HTTP (GAP-09).'
+        '404':
+          description: Mã không tồn tại hoặc không hoạt động (README FR-09 C1). Mã theo quy ước HTTP, chấp nhận 400 hoặc 404 (GAP-10).
+
+  /api/admin/coupons:
+    post:
+      tags: [Coupons]
+      operationId: createCoupon
+      summary: Thêm mã giảm giá (spec 6.4, FR-17)
+      description: |
+        Yêu cầu token và quyền Admin (spec mục 6). README FR-12 ghi đường dẫn thao tác ghi là
+        `/api/coupons`; tài liệu này theo đường dẫn của spec (GAP-13).
+        Ràng buộc trường lấy từ README FR-17 (GAP-14). Spec 6.4 không mô tả response (GAP-12).
+        Ví dụ `expired_at` "2025-01-31" của spec đã quá hạn.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code, type, discount_value, min_order_amount, expired_at, max_uses_per_user]
+              description: |
+                Cả 6 trường bắt buộc theo README FR-17 (GAP-14); bắt buộc = có mặt, khác `null`,
+                khác chuỗi rỗng (DG-07).
+              properties:
+                code:
+                  type: string
+                  minLength: 1
+                  description: Duy nhất (README FR-17, GAP-14); không rỗng (DG-07).
+                type:
+                  type: string
+                  enum: [percent, fixed]
+                  description: Chỉ nhận `percent` / `fixed` (README FR-17, GAP-14; DG-08).
+                discount_value:
+                  type: number
+                  exclusiveMinimum: true
+                  minimum: 0
+                  description: Số dương (README FR-17, GAP-14).
+                min_order_amount:
+                  type: number
+                  minimum: 0
+                  description: '>= 0 (README FR-17, GAP-14).'
+                expired_at:
+                  type: string
+                  format: date
+                  description: Ngày hợp lệ dạng `YYYY-MM-DD` (spec 6.4 ví dụ; DG-09).
+                max_uses_per_user:
+                  type: integer
+                  minimum: 1
+                  description: '>= 1 (README FR-17, GAP-14); số nguyên (DG-10).'
+            example:
+              code: TET2025
+              type: percent
+              discount_value: 15
+              min_order_amount: 200000
+              expired_at: '2025-01-31'
+              max_uses_per_user: 1
+      responses:
+        '200':
+          description: Tạo thành công. Spec 6.4 không mô tả response; mã theo quy ước HTTP, chấp nhận 200 hoặc 201 (GAP-12). Spec không có ví dụ.
+        '201':
+          description: Tạo thành công — chấp nhận 200 hoặc 201 theo quy ước HTTP (GAP-12). Spec không có ví dụ.
+        '400':
+          description: Vi phạm ràng buộc trường của README FR-17 (GAP-14). Mã theo quy ước HTTP (GAP-12).
+        '401':
+          description: Thiếu header `Authorization` → 401; token có mặt nhưng không hợp lệ (rác, sai chữ ký, `alg none`, rỗng) chấp nhận 401 hoặc 403 (README FR-12, SEC-02). Mã theo quy ước HTTP (GAP-12).
+        '403':
+          description: Token hợp lệ nhưng `role` khác `admin` (README FR-12, SEC-03); hoặc token có mặt nhưng không hợp lệ — chấp nhận 401 hoặc 403 (SEC-02). Mã theo quy ước HTTP (GAP-12).
+        '409':
+          description: Trùng `code` (README FR-17). Mã theo quy ước HTTP, chấp nhận 400 hoặc 409 (GAP-12).
+
+  /api/admin/coupons/{id}:
+    delete:
+      tags: [Coupons]
+      operationId: deleteCoupon
+      summary: Xóa mã giảm giá (spec 6.4, FR-17)
+      description: Yêu cầu token và quyền Admin (spec mục 6). Spec 6.4 không mô tả response (GAP-12).
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: |
+            `id` của coupon (spec 6.4 `:id`). Spec không nêu kiểu; `integer` theo cách báo cáo xét
+            `:id` sai định dạng là lỗi (GAP-12).
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Xóa thành công. Mã theo quy ước HTTP, chấp nhận 200 hoặc 204 (GAP-12). Spec không có ví dụ.
+        '204':
+          description: Xóa thành công — chấp nhận 200 hoặc 204 theo quy ước HTTP (GAP-12). Spec không có ví dụ.
+        '400':
+          description: '`:id` sai định dạng. Mã theo quy ước HTTP, chấp nhận 400 hoặc 404 (GAP-12).'
+        '401':
+          description: Thiếu header `Authorization` → 401; token có mặt nhưng không hợp lệ (rác, sai chữ ký, `alg none`, rỗng) chấp nhận 401 hoặc 403 (README FR-12, SEC-02). Mã theo quy ước HTTP (GAP-12).
+        '403':
+          description: Token hợp lệ nhưng `role` khác `admin` (README FR-12, SEC-03); hoặc token có mặt nhưng không hợp lệ — chấp nhận 401 hoặc 403 (SEC-02). Mã theo quy ước HTTP (GAP-12).
+        '404':
+          description: Coupon không tồn tại. Mã theo quy ước HTTP (GAP-12); README không yêu cầu.
+
+  /api/coupons:
+    get:
+      tags: [Coupons]
+      operationId: listCoupons
+      summary: Lấy danh sách mã giảm giá (spec 5.2, FR-17)
+      description: |
+        Spec 5.2 ghi "Dành cho Admin" và header `Authorization: Bearer <token>`. Endpoint nằm ngoài
+        `/api/admin`, nhưng README FR-17 xếp chức năng "Xem" vào quyền Admin nên yêu cầu token admin (GAP-02).
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: |
+            Danh sách coupon. Spec 5.2 không mô tả body (GAP-12) nên không đặt schema;
+            báo cáo diễn giải là danh sách coupon, mỗi phần tử có `code` (DG-12). Spec không có ví dụ.
+        '401':
+          description: Thiếu token hoặc token không hợp lệ (spec 5.2, SEC-02). Mã theo quy ước HTTP (GAP-02).
+        '403':
+          description: Token của user không phải admin (README FR-17, SEC-03). Mã theo quy ước HTTP (GAP-02).
+
+  /api/admin/users:
+    get:
+      tags: [Admin Users]
+      operationId: listUsers
+      summary: Lấy danh sách người dùng (spec 6.1, FR-19)
+      description: |
+        Yêu cầu token và quyền Admin (spec mục 6). HW06 dùng endpoint này làm bước kiểm sau cho
+        trường `role` khi đăng ký (GAP-07).
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: |
+            Danh sách người dùng. Spec 6.1 không mô tả body nên không đặt schema; README FR-19 yêu cầu
+            không lộ mật khẩu (báo cáo mục 2.3 không có GAP cho điểm này). Spec không có ví dụ.
+        '401':
+          description: Thiếu token hoặc token không hợp lệ (README FR-12, SEC-02). Mã theo quy ước HTTP; báo cáo mục 2.3 không có GAP riêng.
+        '403':
+          description: Token hợp lệ nhưng `role` khác `admin` (README FR-12, SEC-03). Mã theo quy ước HTTP; báo cáo mục 2.3 không có GAP riêng.
+
+  /api/admin/users/{id}:
+    delete:
+      tags: [Admin Users]
+      operationId: deleteUser
+      summary: Xóa người dùng (spec 6.1, FR-19)
+      description: Yêu cầu token và quyền Admin (spec mục 6). Spec không mô tả response.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: |
+            `id` của người dùng (spec 6.1 `:id`). Kiểu `integer` theo spec 1.1: đăng ký trả `"id": 1`;
+            nhất quán với `/api/admin/coupons/{id}`.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Xóa thành công. Spec không mô tả response; mã 200 theo quy ước HTTP, báo cáo mục 2.3 không có GAP riêng. Spec không có ví dụ.
+        '400':
+          description: |
+            Admin xóa chính tài khoản đang đăng nhập — README FR-19 cấm. Mã theo quy ước HTTP,
+            tài liệu không nêu; báo cáo mục 2.3 không có GAP riêng.
+        '401':
+          description: Thiếu token hoặc token không hợp lệ (README FR-12, SEC-02). Mã theo quy ước HTTP; báo cáo mục 2.3 không có GAP riêng.
+        '403':
+          description: Token hợp lệ nhưng `role` khác `admin` (README FR-12, SEC-03). Mã theo quy ước HTTP; báo cáo mục 2.3 không có GAP riêng.
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'Header `Authorization: Bearer <token>`; token lấy từ `POST /api/login` (spec mục 2, 4, 6; README FR-02).'
