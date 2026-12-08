@@ -58,3 +58,4 @@ PRE TC-FR17-050 Lấy id coupon sc04 qua GET /api/coupons (nếu bước tạo k
 TC-FR17-050 Response xóa thành công
 TC-FR17-EXT-05 Token admin bị sửa chữ ký
 TC-FR17-EXT-05 [kiểm tra sau] coupon không bị tạo thật
+TC-FR17-025 id không tồn tại (999999999)
